@@ -2,6 +2,7 @@ from datetime import date, datetime
 from typing import Annotated, Literal
 from uuid import UUID
 from zoneinfo import ZoneInfo
+import re
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 from pydantic.alias_generators import to_camel
@@ -22,6 +23,13 @@ class Scope(DTO):
     currency: Literal['RUB']
     date_from: date | None = None
     date_to: date | None = None
+
+    @field_validator('date_from', 'date_to', mode='before')
+    @classmethod
+    def iso_dates(cls, value):
+        if value is not None and not isinstance(value, date) and (not isinstance(value, str) or not re.fullmatch(r'\d{4}-\d{2}-\d{2}', value)):
+            raise ValueError('Дата должна иметь формат YYYY-MM-DD')
+        return value
 
     @model_validator(mode='after')
     def dates(self):
@@ -59,6 +67,13 @@ class DealCreate(DTO):
     outcome: Literal['purchase', 'refusal']
     occurred_on: date
     comment: str = Field(default='', max_length=1000)
+
+    @field_validator('occurred_on', mode='before')
+    @classmethod
+    def iso_date(cls, value):
+        if not isinstance(value, str) or not re.fullmatch(r'\d{4}-\d{2}-\d{2}', value):
+            raise ValueError('Дата должна иметь формат YYYY-MM-DD')
+        return value
 
     @field_validator('occurred_on')
     @classmethod

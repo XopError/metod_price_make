@@ -7,7 +7,7 @@ type Data={analysis:Analysis;clients:Client[];products:Product[];deals:Page<Deal
 type Context={mode:'demo'|'api';setMode:(m:'demo'|'api')=>void;scope:Scope;setScope:(s:Scope)=>void;filters:Filters;setFilters:(f:Filters)=>void;data:Data|null;loading:boolean;error:string;gateway:PricingGateway;refresh:()=>Promise<void>;createClient:(name:string)=>Promise<Client>;createDeal:(input:DealCreate,key:string)=>Promise<void>};
 const PricingContext=createContext<Context|null>(null);
 export function PricingProvider({children}:{children:ReactNode}){
-  const [mode,setMode]=useState<'demo'|'api'>(import.meta.env.VITE_DATA_MODE==='api'?'api':'demo');
+  const [mode,setMode]=useState<'demo'|'api'>(import.meta.env.VITE_DATA_MODE==='demo'?'demo':'api');
   const gateway=useMemo<PricingGateway>(()=>mode==='demo'?new DemoGateway():new HttpGateway(),[mode]);
   const [scope,setScopeValue]=useState<Scope>({productKey:'service-package-a',termMonths:12,currency:'RUB'});
   const [filters,setFilters]=useState<Filters>({});

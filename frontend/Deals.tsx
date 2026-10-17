@@ -45,7 +45,7 @@ export function DealsPage(){
       <button type="submit">Применить</button><button type="button" onClick={()=>{setSearch('');setOutcome('');setSegment('');setFrom('');setTo('');setError('');setFilters({});}}>Сбросить</button>
     </form>{error&&<p role="alert" className="error">{error}</p>}
     <div className="table-wrap"><table><thead><tr><th>Клиент</th><th>Цена</th><th>Результат</th><th>Дата</th><th>Комментарий</th></tr></thead><tbody>{data?.deals.items.map(d=><tr key={d.id}><td>{names.get(d.clientId)||d.clientId}</td><td>{money(d.priceMinor)}</td><td>{d.outcome==='purchase'?'Покупка':'Отказ'}</td><td>{d.occurredOn}</td><td>{d.comment||'—'}</td></tr>)}</tbody></table></div>
-    {!data?.deals.total&&<p>По этим фильтрам сделок нет.</p>}
+    {data&&!data.deals.total&&<p>По этим фильтрам сделок нет.</p>}
     <div className="pagination"><span>Найдено: {data?.deals.total??'—'}</span><button disabled={!data||(filters.offset||0)===0} onClick={()=>setFilters({...filters,offset:Math.max(0,(filters.offset||0)-10)})}>Назад</button><button disabled={!data||(filters.offset||0)+10>=data.deals.total} onClick={()=>setFilters({...filters,offset:(filters.offset||0)+10})}>Далее</button></div>
   </section></>;
 }

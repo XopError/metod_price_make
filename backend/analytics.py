@@ -67,8 +67,17 @@ def comparisons(analysis, codes=None, sort_by='purchaseRate', direction='desc'):
 
 
 def get_analysis(db, scope):
-    snapshot = db.snapshot(scope)
     scope_key = hashlib.sha256(json.dumps(scope.public(), sort_keys=True).encode()).hexdigest()
+    # A cached read must not load all deals or acquire the dataset write lock.
+    # Read the revision and the result in the same repeatable-read transaction.
+    from .database import Revision
+    with db.read() as session:
+        revision = session.get(Revision, 1).revision
+        existing = session.scalar(select(AnalysisRun).where(AnalysisRun.scope_key == scope_key,
+            AnalysisRun.data_revision == revision, AnalysisRun.method_version == 'demo-v1'))
+        if existing:
+            return existing.result_json
+    snapshot = db.snapshot(scope)
     with db.write() as (session, _revision):
         existing = session.scalar(select(AnalysisRun).where(AnalysisRun.scope_key == scope_key,
             AnalysisRun.data_revision == snapshot['revision'], AnalysisRun.method_version == 'demo-v1'))

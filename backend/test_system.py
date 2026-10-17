@@ -108,6 +108,37 @@ def test_clients_and_empty(client):
     assert len(result['segmentSummary'])==4
 
 
+def test_cached_analysis_does_not_reload_source_deals(client, monkeypatch):
+    first=client.get('/api/v1/analytics',params=SCOPE).json()
+    def unexpected_snapshot(_):
+        raise AssertionError('Cached reads must not scan the deals table')
+    with monkeypatch.context() as patch:
+        patch.setattr(client.app.state.db,'snapshot',unexpected_snapshot)
+        for endpoint in ['analytics','dashboard','segments','comparisons']:
+            response=client.get('/api/v1/'+endpoint,params=SCOPE)
+            assert response.status_code==200, response.text
+    assert client.post('/api/v1/deals',json=body(),headers={'Idempotency-Key':'cache-refresh'}).status_code==201
+    second=client.get('/api/v1/analytics',params=SCOPE).json()
+    assert second['dataRevision']==first['dataRevision']+1
+    assert second['summary']['dealsCount']==first['summary']['dealsCount']+1
+
+
+@pytest.mark.skipif(not os.getenv('TEST_DATABASE_URL'),reason='Concurrent workers require PostgreSQL')
+def test_concurrent_first_start_migrates_and_seeds_once(client):
+    url=os.environ['TEST_DATABASE_URL']
+    downgrade(client.app.state.db.engine)
+    def initialize(_):
+        db=Database(url)
+        try:
+            db.initialize(seed=True)
+            return db.snapshot(Scope.model_validate(SCOPE))
+        finally:
+            db.engine.dispose()
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        snapshots=list(pool.map(initialize,range(4)))
+    assert all(row['revision']==1 and len(row['deals'])==24 for row in snapshots)
+
+
 def test_migration_and_constraints(tmp_path):
     db=Database(f'sqlite:///{tmp_path / "migration.db"}')
     upgrade(db.engine);upgrade(db.engine)

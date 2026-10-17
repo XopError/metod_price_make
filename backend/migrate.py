@@ -12,7 +12,8 @@ SEGMENTS = [('low', 'Низкая'), ('medium', 'Средняя'), ('high', 'В�
 
 
 def upgrade(engine):
-    with engine.begin() as connection:
+    migration_engine = engine.execution_options(isolation_level='READ COMMITTED') if engine.dialect.name == 'postgresql' else engine
+    with migration_engine.begin() as connection:
         if engine.dialect.name == 'postgresql':
             connection.exec_driver_sql('SELECT pg_advisory_xact_lock(742103)')
         version = Table('schema_migrations', MetaData(), Column('version', Integer, primary_key=True))

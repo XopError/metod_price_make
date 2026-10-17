@@ -9,6 +9,7 @@ from sqlalchemy import (BigInteger, CheckConstraint, Date, DateTime, ForeignKey,
                         Index, Integer, JSON, String, UniqueConstraint, Uuid,
                         create_engine, event, select)
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column
+from sqlalchemy.exc import OperationalError
 
 
 class Base(DeclarativeBase):
@@ -134,7 +135,13 @@ class Database:
         from .migrate import upgrade
         upgrade(self.engine)
         if seed:
-            self.seed()
+            for attempt in range(5):
+                try:
+                    self.seed()
+                    break
+                except OperationalError as exc:
+                    if getattr(exc.orig, 'sqlstate', None) != '40001' or attempt == 4:
+                        raise
 
     def seed(self):
         from .schemas import DealCreate

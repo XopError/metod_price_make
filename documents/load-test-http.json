@@ -1,0 +1,65 @@
+{
+  "testedAt": "2026-10-17T12:28:52.968005+00:00",
+  "client": "Windows-11-10.0.26300-SP0",
+  "baseUrl": "http://127.0.0.1:8080",
+  "notes": "Warm reads; one endpoint at a time. Capacity allows 2% timer/drain tolerance. No write or cold-cache SLA is implied.",
+  "results": [
+    {
+      "endpoint": "dashboard",
+      "requestedRps": 100,
+      "requests": 1000,
+      "elapsedSeconds": 10.012,
+      "achievedRps": 99.88,
+      "errors": 0,
+      "errorExamples": [],
+      "latencyMs": {
+        "p50": 16.147,
+        "p95": 20.939,
+        "p99": 23.602,
+        "max": 26.224
+      },
+      "maxSchedulingLagMs": 14.066,
+      "sourceDeals": 25,
+      "capacityPassed": true,
+      "latency1to3msPassed": false
+    },
+    {
+      "endpoint": "analytics",
+      "requestedRps": 100,
+      "requests": 1000,
+      "elapsedSeconds": 10.011,
+      "achievedRps": 99.89,
+      "errors": 0,
+      "errorExamples": [],
+      "latencyMs": {
+        "p50": 16.615,
+        "p95": 22.632,
+        "p99": 43.988,
+        "max": 108.158
+      },
+      "maxSchedulingLagMs": 19.905,
+      "sourceDeals": 25,
+      "capacityPassed": true,
+      "latency1to3msPassed": false
+    },
+    {
+      "endpoint": "deals",
+      "requestedRps": 100,
+      "requests": 1000,
+      "elapsedSeconds": 10.02,
+      "achievedRps": 99.8,
+      "errors": 0,
+      "errorExamples": [],
+      "latencyMs": {
+        "p50": 19.552,
+        "p95": 26.464,
+        "p99": 37.348,
+        "max": 53.019
+      },
+      "maxSchedulingLagMs": 13.522,
+      "sourceDeals": 25,
+      "capacityPassed": true,
+      "latency1to3msPassed": false
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+from datetime import date, datetime
+from typing import Annotated, Literal
+from uuid import UUID
+from zoneinfo import ZoneInfo
+
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic.alias_generators import to_camel
+
+SegmentCode = Literal['low', 'medium', 'high', 'insufficient_data']
+IntPrice = Annotated[int, Field(strict=True, ge=1, le=10**12)]
+Term = Annotated[int, Field(ge=1, le=120)]
+
+
+class DTO(BaseModel):
+    model_config = ConfigDict(alias_generator=to_camel, populate_by_name=True,
+                              extra='forbid', str_strip_whitespace=True)
+
+
+class Scope(DTO):
+    product_key: str = Field(min_length=1, max_length=64)
+    term_months: Term
+    currency: Literal['RUB']
+    date_from: date | None = None
+    date_to: date | None = None
+
+    @model_validator(mode='after')
+    def dates(self):
+        if self.date_from and self.date_to and self.date_from > self.date_to:
+            raise ValueError('Начало периода позже конца')
+        return self
+
+    def public(self):
+        return self.model_dump(by_alias=True, mode='json', exclude_none=True)
+
+
+class PageQuery(DTO):
+    offset: int = Field(default=0, ge=0)
+    limit: int = Field(default=50, ge=1, le=100)
+
+
+class ClientQuery(PageQuery):
+    search: str = Field(default='', max_length=120)
+
+
+class EmptyQuery(DTO):
+    pass
+
+
+class ClientCreate(DTO):
+    display_name: str = Field(min_length=1, max_length=120)
+
+
+class DealCreate(DTO):
+    client_id: UUID
+    product_key: str = Field(min_length=1, max_length=64)
+    term_months: Annotated[int, Field(strict=True, ge=1, le=120)]
+    currency: Literal['RUB']
+    price_minor: IntPrice
+    outcome: Literal['purchase', 'refusal']
+    occurred_on: date
+    comment: str = Field(default='', max_length=1000)
+
+    @field_validator('occurred_on')
+    @classmethod
+    def not_future(cls, value):
+        if value > datetime.now(ZoneInfo('Europe/Moscow')).date():
+            raise ValueError('Дата сделки не может быть в будущем')
+        return value
+
+
+class DealQuery(Scope, ClientQuery):
+    outcome: Literal['purchase', 'refusal'] | None = None
+    segment_code: SegmentCode | None = None
+    price_from_minor: IntPrice | None = None
+    price_to_minor: IntPrice | None = None
+
+    @model_validator(mode='after')
+    def prices(self):
+        if self.price_from_minor and self.price_to_minor and self.price_from_minor > self.price_to_minor:
+            raise ValueError('Минимальная цена больше максимальной')
+        return self
+
+    @field_validator('price_from_minor', 'price_to_minor', mode='before')
+    @classmethod
+    def query_price(cls, value):
+        # Query strings contain strings, unlike the strict POST body.
+        return int(value) if isinstance(value, str) and value.isascii() and value.isdecimal() else value
+
+
+class SegmentQuery(Scope, PageQuery):
+    pass
+
+
+class CompareQuery(Scope):
+    segment_code: list[SegmentCode] | None = None
+    sort_by: Literal['purchaseRate', 'averagePriceMinor', 'dealsCount'] = 'purchaseRate'
+    direction: Literal['asc', 'desc'] = 'desc'
+
+    @model_validator(mode='after')
+    def groups(self):
+        if self.segment_code is not None and not (2 <= len(self.segment_code) <= 4 and len(set(self.segment_code)) == len(self.segment_code)):
+            raise ValueError('Выберите от двух до четырёх разных сегментов')
+        return self
+
+
+def scope_of(query):
+    return Scope(**{name: getattr(query, name) for name in Scope.model_fields})

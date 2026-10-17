@@ -7,3 +7,6 @@ __pycache__/
 *.db
 .env
 coverage/
+*.crt
+*.key
+*.dump

@@ -20,6 +20,25 @@ docker compose up --build -d
 
 Источник **Демо** хранит данные в памяти и сбрасывается при перезагрузке; **Сервер** сохраняет в PostgreSQL. Кнопка «Показать» применяет пакет/срок/период. Фильтры таблицы не меняют знаменатели аналитики.
 
+По умолчанию включён **Сервер**. Приложение работает без регистрации и авторизации — по решению пользователя.
+
+## HTTPS на localhost
+
+```sh
+docker compose --profile https up --build -d
+docker compose cp https:/data/caddy/pki/authorities/local/root.crt ./pricing-local-ca.crt
+```
+
+Адрес: https://localhost:8443. Caddy создаёт локальный центр сертификатов; его ключи хранятся только в Docker volume. На каждом новом компьютере нужно явно доверить его публичному сертификату. В PowerShell текущего пользователя:
+
+```powershell
+Import-Certificate -FilePath ./pricing-local-ca.crt -CertStoreLocation Cert:\CurrentUser\Root
+```
+
+Подтвердите системное окно доверия, если оно появится. На текущем ПК сертификат уже добавлен с разрешения пользователя и HTTPS проверен в браузере. Для нового Docker volume будет создан другой сертификат. Файлы сертификатов и закрытые ключи не коммитятся. [Как работает локальный HTTPS Caddy](https://caddyserver.com/docs/automatic-https#local-https).
+
+HTTP :8080 остаётся доступен для локальной разработки. Все опубликованные порты привязаны к 127.0.0.1. Внешнего размещения нет: пользователь разрешил localhost, если Sites не поддерживает FastAPI/PostgreSQL.
+
 Остановка без удаления данных: `docker compose stop`.
 
 ## Разработка
@@ -62,7 +81,15 @@ npm run build
 
 По умолчанию API-тесты используют временную SQLite. Для PostgreSQL создайте `docker compose exec db createdb -U pricing pricing_test` и задайте `TEST_DATABASE_URL=postgresql+psycopg://pricing:pricing@127.0.0.1:5441/pricing_test` перед pytest. Разрешены только имена `pricing_test*`: эта база очищается между тестами.
 
-Проверены: 23 серверных теста на SQLite и PostgreSQL, 8 клиентских тестов, 11 общих Python/TypeScript-примеров, production-сборка и добавление сделки в обоих режимах через браузер.
+Проверены: 25 серверных тестов на PostgreSQL; на SQLite 24 прошли, один тест одновременного запуска процессов пропущен. Также прошли 8 клиентских тестов, 11 общих Python/TypeScript-примеров, production-сборка и сохранение сделки из браузера через HTTPS в PostgreSQL.
+
+Повторить проверку нагрузки с установленными Python-зависимостями:
+
+```sh
+python -m backend.load_test --base https://localhost:8443 --ca ./pricing-local-ca.crt --rps 100 --seconds 10 --endpoints dashboard,analytics,deals,segments,comparisons --output load-test.json
+```
+
+Это тест GET-запросов с прогретыми расчётами. Подробности и границы результата: [проверка требований](documents/acceptance.md).
 
 ## Части и коммиты
 
@@ -77,4 +104,4 @@ npm run build
 
 Части сохранены отдельными коммитами; имена обозначают задачи, авторство аккаунтов не подменялось. [Контракты](documents/technical_contracts.md).
 
-Методика demo-v1 требует согласования. Наблюдаемые доли не доказывают влияние цены и не определяют оптимальную цену. Используются только синтетические данные. Авторизация, HTTPS внешнего стенда и подтверждение 100 rps ещё не реализованы. Статус разбора исходных материалов и вопросы указаны в `documents/materials.md` и `documents/open_questions.md`.
+Методика demo-v1 требует согласования. Наблюдаемые доли не доказывают влияние цены и не определяют оптимальную цену. Используются синтетические данные. Требование ответа за 1–3 мс не выполнено; отдельная проверка Яндекс Браузера и нагрузка на большом наборе/при записи остаются открытыми. Статус требований: `documents/acceptance.md`. Статус исходных материалов: `documents/materials.md`, `documents/open_questions.md`.

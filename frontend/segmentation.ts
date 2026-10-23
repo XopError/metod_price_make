@@ -4,9 +4,10 @@ export function binIndex(price:number,low:number,high:number):0|1|2 {
 }
 export function segmentClients(deals:Deal[],p:Parameters=parameters):ClientSegment[] {
   if(!deals.length)return [];
-  const low=Math.min(...deals.map(d=>d.priceMinor)),high=Math.max(...deals.map(d=>d.priceMinor));
+  const low=deals.reduce((n,d)=>Math.min(n,d.priceMinor),Infinity),high=deals.reduce((n,d)=>Math.max(n,d.priceMinor),-Infinity);
+  const grouped=new Map<string,Deal[]>();for(const deal of deals){const rows=grouped.get(deal.clientId)||[];rows.push(deal);grouped.set(deal.clientId,rows);}
   return [...new Set(deals.map(d=>d.clientId))].sort().map(clientId=>{
-    const rows=deals.filter(d=>d.clientId===clientId),bottom=rows.filter(d=>binIndex(d.priceMinor,low,high)===0),top=rows.filter(d=>binIndex(d.priceMinor,low,high)===2);
+    const rows=grouped.get(clientId)!,bottom=rows.filter(d=>binIndex(d.priceMinor,low,high)===0),top=rows.filter(d=>binIndex(d.priceMinor,low,high)===2);
     let reason:ClientSegment['reason']=null,score:number|null=null,code:ClientSegment['code']='insufficient_data';
     if(rows.length<p.minClientDeals)reason='too_few_deals';
     else if(low===high)reason='single_price';

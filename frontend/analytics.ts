@@ -1,22 +1,25 @@
-import {type Analysis,type CompareOptions,type ComparisonRow,type Deal,type Metrics,type PriceBin,type Scope,parameters,segmentCodes} from './contracts';
+import {type Analysis,type CompareOptions,type ComparisonRow,type Deal,type PriceBin,type Scope,parameters,segmentCodes} from './contracts';
 import {binIndex,segmentClients} from './segmentation';
-export function metrics(deals:Deal[]):Metrics {
-  const n=deals.length,p=deals.filter(d=>d.outcome==='purchase').length;
-  const sum=deals.reduce((value,d)=>value+BigInt(d.priceMinor),0n);
-  return {clientsCount:new Set(deals.map(d=>d.clientId)).size,dealsCount:n,purchasesCount:p,refusalsCount:n-p,purchaseRate:n?Math.round(p/n*1e6)/1e6:null,refusalRate:n?Math.round((n-p)/n*1e6)/1e6:null,averagePriceMinor:n?Number((sum*2n+BigInt(n))/(BigInt(n)*2n)):null};
+import {metrics} from './metrics';
+export {metrics} from './metrics';
+export function priceRanges(deals:Deal[],bounds?:[number,number]):PriceBin[] {
+  if(!deals.length&&!bounds)return [];
+  const low=bounds?.[0]??deals.reduce((a,d)=>Math.min(a,d.priceMinor),Infinity),high=bounds?.[1]??deals.reduce((a,d)=>Math.max(a,d.priceMinor),-Infinity);
+  return Array.from({length:low===high?1:3},(_,i)=>({index:i as 0|1|2,fromMinor:low+(high-low)*i/3,toMinor:low+(high-low)*(i+1)/3,upperInclusive:low===high||i===2,...metrics(deals.filter(d=>binIndex(d.priceMinor,low,high)===i))}));
+}
+function increase(bins:PriceBin[],byCount=false):number|null {
+  for(let i=1;i<bins.length;i++){const a=bins[i-1],b=bins[i];if(Math.min(a.dealsCount,b.dealsCount)>=2&&(byCount?b.refusalsCount>a.refusalsCount:b.refusalsCount*a.dealsCount>a.refusalsCount*b.dealsCount))return b.fromMinor;}return null;
 }
 export function analyze(deals:Deal[],scope:Scope,revision:number,id=crypto.randomUUID(),computedAt=new Date().toISOString()):Analysis {
-  const priceBins:PriceBin[]=[],warnings:string[]=[];let refusalIncreaseFromMinor:number|null=null;
-  if(!deals.length)warnings.push('NO_DATA');
-  else {
-    const low=Math.min(...deals.map(d=>d.priceMinor)),high=Math.max(...deals.map(d=>d.priceMinor));
-    if(low===high)warnings.push('SINGLE_PRICE');
-    for(let i=0;i<(low===high?1:3);i++)priceBins.push({index:i as 0|1|2,fromMinor:low+(high-low)*i/3,toMinor:low+(high-low)*(i+1)/3,upperInclusive:low===high||i===2,...metrics(deals.filter(d=>binIndex(d.priceMinor,low,high)===i))});
-    for(let i=1;i<priceBins.length;i++){const a=priceBins[i-1],b=priceBins[i];if(Math.min(a.dealsCount,b.dealsCount)>=2 && b.refusalsCount*a.dealsCount>a.refusalsCount*b.dealsCount){refusalIncreaseFromMinor=b.fromMinor;break;}}
-    if(refusalIncreaseFromMinor===null)warnings.push('NO_SUPPORTED_REFUSAL_INCREASE');
-  }
-  const segments=segmentClients(deals),assignment=new Map(segments.map(s=>[s.clientId,s.code]));
-  return {id,scope,dataRevision:revision,methodVersion:'demo-v1',computedAt,parameters:{...parameters},sourceDealIds:deals.map(d=>d.id).sort(),summary:metrics(deals),priceBins,segments,segmentSummary:segmentCodes.map(code=>({code,...metrics(deals.filter(d=>assignment.get(d.clientId)===code))})),refusalIncreaseFromMinor,warnings};
+  const priceBins=priceRanges(deals),warnings:string[]=[];
+  if(!deals.length)warnings.push('NO_DATA');else if(priceBins.length===1)warnings.push('SINGLE_PRICE');
+  const refusalIncreaseFromMinor=increase(priceBins);
+  if(deals.length&&refusalIncreaseFromMinor===null)warnings.push('NO_SUPPORTED_REFUSAL_INCREASE');
+  const bounds=deals.length?[deals.reduce((a,d)=>Math.min(a,d.priceMinor),Infinity),deals.reduce((a,d)=>Math.max(a,d.priceMinor),-Infinity)] as [number,number]:undefined;
+  const segments=segmentClients(deals).map(s=>{const rows=deals.filter(d=>d.clientId===s.clientId);return {...s,purchaseProbability:metrics(rows).purchaseRate,priceProbabilities:priceRanges(rows,bounds)};});
+  const assignment=new Map(segments.map(s=>[s.clientId,s.code]));
+  const groupAnalyses=segmentCodes.map(code=>{const rows=deals.filter(d=>assignment.get(d.clientId)===code),bins=priceRanges(rows);return {code,summary:{code,...metrics(rows)},priceBins:bins,refusalIncreaseFromMinor:increase(bins),refusalCountIncreaseFromMinor:increase(bins,true)};});
+  return {id,scope,dataRevision:revision,methodVersion:'empirical-v2',computedAt,parameters:{...parameters},sourceDealIds:deals.map(d=>d.id).sort(),summary:metrics(deals),priceBins,segments,segmentSummary:groupAnalyses.map(g=>g.summary),groupAnalyses,refusalIncreaseFromMinor,refusalCountIncreaseFromMinor:increase(priceBins,true),warnings};
 }
 export function compare(analysis:Analysis,options:CompareOptions):ComparisonRow[] {
   const {sortBy:key,direction,segmentCodes:codes}=options;
@@ -26,3 +29,4 @@ export function compare(analysis:Analysis,options:CompareOptions):ComparisonRow[
   for(const row of rows){if(row[key]!==null&&row[key]!==previous)rank++;row.rank=row[key]===null?null:rank;previous=row[key];}
   return rows;
 }
+

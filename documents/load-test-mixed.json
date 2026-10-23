@@ -1,0 +1,30 @@
+{
+  "testedAt": "2026-10-23T11:31:52.289380+00:00",
+  "baseUrl": "http://127.0.0.1:8001",
+  "sourceDeals": 10000,
+  "requests": 1000,
+  "requestedRps": 100,
+  "achievedRps": 98.86,
+  "mix": "90% paginated reads, 10% creates; then own-record deletion",
+  "errors": [],
+  "created": 100,
+  "latencyMs": {
+    "read": {
+      "p50": 36.763,
+      "p95": 53.037,
+      "p99": 66.184,
+      "max": 96.531
+    },
+    "write": {
+      "p50": 79.336,
+      "p95": 193.599,
+      "p99": 335.724,
+      "max": 459.759
+    }
+  },
+  "consistentRevisionAndTotals": true,
+  "cleanupErrors": [],
+  "finalDeals": 10000,
+  "latencySlaMs": null,
+  "passed": true
+}

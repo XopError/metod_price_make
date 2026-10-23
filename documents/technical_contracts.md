@@ -1,13 +1,11 @@
 # Контракты участников
 
-Проект `Vladimir3339/metod_price_make`, ветка **web_prog**.
-
-| Участник | Контракт | Issues |
+| Участник | Контракт | GitHub Issues |
 | --- | --- | --- |
-| alekstur | [Главная страница](contract_alekstur.md) | #2 |
-| mkirillr | [Добавление сделок](contract_mkirillr.md) | #5 |
-| egorfedorov-dev | [Хранение данных](contract_egorfedorov-dev.md) | #4 |
-| XopError | [Материалы и сегментация](contract_XopError.md) | #1, #3; #6 — дубликат |
-| yrikk455-hash | [Аналитика цены](contract_yrikk455-hash.md) | #7 |
+| alekstur | [Интерфейс](contract_alekstur.md) | #2, #8, #9, #10 |
+| mkirillr | [Основная логика](contract_mkirillr.md) | #5, #11, #12, #13 |
+| egorfedorov-dev | [Данные и анализ](contract_egorfedorov-dev.md) | #4, #14, #15, #7 |
+| yrikk455-hash | [Проверки и интеграция](contract_yrikk455-hash.md) | #16, #17, #18, #19 |
+| XopError | [Материалы и алгоритм](contract_XopError.md) | #1, #3; #6 — закрытый дубликат, без изменений |
 
-[Общие типы и правила обмена](contracts_common.md).
+[Обмен данными](contracts_common.md) · [Все файлы и владельцы](../OWNERSHIP.json) · [Результаты проверки](acceptance.md).

@@ -12,9 +12,9 @@
 
 ## #3. Сегментация
 
-**Вход:** `Deal[]` одного `Scope`, общие `PriceBin[]` от yrikk455-hash и параметры методики.
+**Вход:** `Deal[]` одного `Scope`, общие `PriceBin[]` от egorfedorov-dev и параметры методики.
 
-**Выход:** `segmentClients(deals, priceBins, parameters) -> ClientSegment[]`; один клиент — одна запись в расчёте. Передать функцию yrikk455-hash; egorfedorov-dev сохраняет результат. `GET /api/v1/segments?{Scope}&offset=0&limit=50` возвращает `Page<ClientSegment> & {analysisId, dataRevision}` через аналитический модуль.
+**Выход:** `segmentClients(deals, priceBins, parameters) -> ClientSegment[]`; один клиент — одна запись в расчёте. Передать функцию egorfedorov-dev, он сохраняет результат; yrikk455-hash проверяет интеграцию. `GET /api/v1/segments?{Scope}&offset=0&limit=50` возвращает `Page<ClientSegment> & {analysisId, dataRevision}` через аналитический модуль.
 
 **Предложение demo-v1:**
 

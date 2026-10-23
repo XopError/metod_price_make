@@ -17,9 +17,12 @@ def segment_clients(deals, _bins=None, parameters=PARAMETERS):
     if not deals:
         return []
     low, high = min(d['priceMinor'] for d in deals), max(d['priceMinor'] for d in deals)
+    grouped = {}
+    for deal in deals:
+        grouped.setdefault(deal['clientId'], []).append(deal)
     output = []
     for client in sorted({d['clientId'] for d in deals}):
-        rows = [d for d in deals if d['clientId'] == client]
+        rows = grouped[client]
         reason, score, code = None, None, 'insufficient_data'
         bottom = [d for d in rows if bin_index(d['priceMinor'], low, high) == 0]
         top = [d for d in rows if bin_index(d['priceMinor'], low, high) == 2]

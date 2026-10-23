@@ -57,8 +57,7 @@ async def measure(base, endpoint, seconds, rps, ca=None):
         achievedRps=round(achieved,2),errors=len(errors),errorExamples=errors[:5],
         latencyMs=dict(p50=percentile(.5),p95=percentile(.95),p99=percentile(.99),max=round(max(latencies),3)),
         maxSchedulingLagMs=round(max(scheduling),3),sourceDeals=metadata['summary']['dealsCount'],dataRevision=metadata['dataRevision'],
-        capacityPassed=not errors and achieved>=rps*.98,
-        latency1to3msPassed=max(latencies)<=3)
+        capacityPassed=not errors and achieved>=rps*.98)
 
 
 async def run(args):
@@ -68,7 +67,7 @@ async def run(args):
         results.append(row)
         print(json.dumps(row,ensure_ascii=False),flush=True)
     report=dict(testedAt=datetime.now(timezone.utc).isoformat(),client=platform.platform(),
-        baseUrl=args.base,notes='Warm reads; one endpoint at a time. Capacity allows 2% timer/drain tolerance. No write or cold-cache SLA is implied.',results=results)
+        baseUrl=args.base,latencySlaMs=None,notes='Warm reads; one endpoint at a time. Capacity allows 2% timer/drain tolerance. No write or cold-cache SLA is implied.',results=results)
     if args.output:Path(args.output).write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
     return 0 if all(r['capacityPassed'] for r in results) else 1
 

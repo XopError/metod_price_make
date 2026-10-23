@@ -22,4 +22,4 @@ export function validateDeal(input:DealCreate){
   if(!validDate(input.occurredOn)||input.occurredOn>businessDate())invalid('Укажите корректную дату не позже сегодняшней','occurredOn');
   if((input.comment?.trim().length||0)>1000)invalid('Комментарий — до 1000 символов','comment');
 }
-export function message(error:unknown):string {return (error as {error?:{message?:string}})?.error?.message||'Не удалось выполнить запрос. Попробуйте ещё раз.';}
+export function message(error:unknown):string {return (error as {error?:{message?:string}})?.error?.message||(error instanceof Error?error.message:'Не удалось выполнить запрос. Попробуйте ещё раз.');}

@@ -88,6 +88,8 @@ class DealQuery(Scope, ClientQuery):
     segment_code: SegmentCode | None = None
     price_from_minor: IntPrice | None = None
     price_to_minor: IntPrice | None = None
+    sort_by: Literal['occurredOn','createdAt','priceMinor','client','outcome'] = 'occurredOn'
+    direction: Literal['asc','desc'] = 'desc'
 
     @model_validator(mode='after')
     def prices(self):
@@ -104,6 +106,14 @@ class DealQuery(Scope, ClientQuery):
 
 class SegmentQuery(Scope, PageQuery):
     pass
+
+
+class DealUpdate(DealCreate):
+    expected_version: Annotated[int, Field(strict=True, ge=1)]
+
+
+class VersionQuery(DTO):
+    expected_version: int = Field(ge=1)
 
 
 class CompareQuery(Scope):

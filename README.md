@@ -2,7 +2,7 @@
 
 Учебный проект анализа цен на пакеты автоуслуг. Исходное описание: Alex Borisov and Vladimir Vyatkin.
 
-React + TypeScript + Vite; FastAPI + PostgreSQL; графики Plotly. Реализованы главная, создание клиентов/сделок, фильтры, сегменты, ценовые диапазоны и сравнения.
+React + TypeScript + Vite; FastAPI + PostgreSQL; графики Plotly. Реализованы главная, создание клиентов, добавление/изменение/удаление сделок с историей, фильтры, сортировка, сегменты, ценовые диапазоны и сравнения.
 
 ## Запуск
 
@@ -83,29 +83,29 @@ npm run build
 
 По умолчанию API-тесты используют временную SQLite. Для PostgreSQL создайте `docker compose exec db createdb -U pricing pricing_test` и задайте `TEST_DATABASE_URL=postgresql+psycopg://pricing:pricing@127.0.0.1:5441/pricing_test` перед pytest. Разрешены только имена `pricing_test*`: эта база очищается между тестами.
 
-Проверены: 25 серверных тестов на PostgreSQL; на SQLite 24 прошли, один тест одновременного запуска процессов пропущен. Также прошли 8 клиентских тестов, 11 общих Python/TypeScript-примеров, production-сборка и сохранение сделки из браузера через HTTPS в PostgreSQL.
+Проверены 34 серверных теста (PostgreSQL, включая сохранение данных при миграции старой схемы на SQLite), 11 клиентских тестов и 11 общих Python/TypeScript-примеров. Docker production-сборка прошла. Через HTTPS в браузере проверены создание, изменение, удаление, история, комбинированные фильтры, сброс, графики и сравнение групп при 1280×720.
 
 Повторить проверку нагрузки с установленными Python-зависимостями:
 
 ```sh
-python -m backend.load_test --base https://localhost:8443 --ca ./pricing-local-ca.crt --rps 100 --seconds 10 --endpoints dashboard,analytics,deals,segments,comparisons --output load-test.json
+python -m backend.load_test --base https://localhost:8443 --ca ./pricing-local-ca.crt --rps 100 --seconds 10 --endpoints dashboard,analytics,deals --output load-test.json
 ```
 
 Это тест GET-запросов с прогретыми расчётами. Подробности и границы результата: [проверка требований](documents/acceptance.md).
 
-## Части и коммиты
+## Ответственные и передача проекта
 
-**[Кто отвечает за какую задачу — участники, файлы и отдельные коммиты](TASKS.md).** В этом списке разделены персональные задачи и общие работы по интеграции/проверке.
+[TASKS.md](TASKS.md) сопоставляет 16 задач с реальными GitHub Issues. [OWNERSHIP.json](OWNERSHIP.json) задаёт одного ответственного на каждый файл, [CODEOWNERS](CODEOWNERS) — проверяющих. Issues XopError #1/#3/#6 не изменены; его новый файл требований сохранён.
 
-| Задача | Основные файлы |
-| --- | --- |
-| #1, XopError | `documents/materials.md`, словарь, методика, вопросы и план пилота |
-| #2, alekstur | `frontend/App.tsx`, `Provider.tsx`, `main.tsx`, `styles.css` |
-| #3, XopError | `backend/segmentation.py`, `frontend/segmentation.ts`, `Segments.tsx` |
-| #4, egorfedorov-dev | `backend/database.py`, `migrate.py`, `fixture.json` |
-| #5, mkirillr | `backend/main.py`, `schemas.py`, `frontend/Deals.tsx` |
-| #7, yrikk455-hash | `backend/analytics.py`, `frontend/analytics.ts`, `AnalyticsPage.tsx` |
+```text
+python handoff.py --check
+python handoff.py --export ../participant-packs
+```
 
-Части сохранены отдельными коммитами; имена обозначают задачи, авторство аккаунтов не подменялось. [Контракты](documents/technical_contracts.md).
+Получаются отдельные архивы alekstur, mkirillr, egorfedorov-dev, yrikk455-hash и XopError. Текущие коммиты внесены Codex через alekstur. Участники делают дальнейшие коммиты самостоятельно из своих аккаунтов; история и авторство не переписываются.
 
-Методика demo-v1 требует согласования. Наблюдаемые доли не доказывают влияние цены и не определяют оптимальную цену. Используются синтетические данные. Требование ответа за 1–3 мс не выполнено; отдельная проверка Яндекс Браузера и нагрузка на большом наборе/при записи остаются открытыми. Статус требований: `documents/acceptance.md`. Статус исходных материалов: `documents/materials.md`, `documents/open_questions.md`.
+[Краткие контракты](documents/technical_contracts.md) · [Проверка ФТ/НФТ и замеры](documents/acceptance.md) · [Правила расчётов](documents/calculation_rules.md).
+
+Нагрузка проверена на трёх критических GET-эндпойнтах при 100 rps на 10 000 сделок и отдельно через HTTPS на текущей базе. Смешанный тест: 90 чтений и 10 добавлений в секунду. Допустимое время ответа пока не задано: «1–3» означает количество эндпойнтов. Целевые версии выбраны по поручению пользователя: Chrome 155+ и Яндекс Браузер 26.8+, Windows 10/11, 1280×720 и выше. Яндекс 26.8.5.811 проверен; отдельная проверка Chrome заблокирована инструментом запуска. [Подробности](documents/browser_support.md).
+
+Методика empirical-v2 оценивает наблюдаемую вероятность покупки по диапазонам цены. Формулы требуют согласования в исходной задаче XopError; результаты не доказывают причинное влияние цены и не задают оптимальную цену.

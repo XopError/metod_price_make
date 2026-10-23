@@ -303,7 +303,7 @@
         "currency": "RUB"
       },
       "dataRevision": 1,
-      "methodVersion": "demo-v1",
+      "methodVersion": "empirical-v2",
       "computedAt": "2026-10-17T00:00:00Z",
       "sourceDealIds": [
         "72000000-0000-4000-8000-000000000001",
@@ -394,28 +394,196 @@
           "code": "high",
           "score": 1.0,
           "reason": null,
-          "dealsCount": 6
+          "dealsCount": 6,
+          "purchaseProbability": 0.666667,
+          "priceProbabilities": [
+            {
+              "index": 0,
+              "fromMinor": 1000000.0,
+              "toMinor": 2000000.0,
+              "upperInclusive": false,
+              "clientsCount": 1,
+              "dealsCount": 2,
+              "purchasesCount": 2,
+              "refusalsCount": 0,
+              "purchaseRate": 1.0,
+              "refusalRate": 0.0,
+              "averagePriceMinor": 1000000
+            },
+            {
+              "index": 1,
+              "fromMinor": 2000000.0,
+              "toMinor": 3000000.0,
+              "upperInclusive": false,
+              "clientsCount": 1,
+              "dealsCount": 2,
+              "purchasesCount": 2,
+              "refusalsCount": 0,
+              "purchaseRate": 1.0,
+              "refusalRate": 0.0,
+              "averagePriceMinor": 2000000
+            },
+            {
+              "index": 2,
+              "fromMinor": 3000000.0,
+              "toMinor": 4000000.0,
+              "upperInclusive": true,
+              "clientsCount": 1,
+              "dealsCount": 2,
+              "purchasesCount": 0,
+              "refusalsCount": 2,
+              "purchaseRate": 0.0,
+              "refusalRate": 1.0,
+              "averagePriceMinor": 4000000
+            }
+          ]
         },
         {
           "clientId": "71000000-0000-4000-8000-000000000002",
           "code": "medium",
           "score": 0.25,
           "reason": null,
-          "dealsCount": 10
+          "dealsCount": 10,
+          "purchaseProbability": 0.5,
+          "priceProbabilities": [
+            {
+              "index": 0,
+              "fromMinor": 1000000.0,
+              "toMinor": 2000000.0,
+              "upperInclusive": false,
+              "clientsCount": 1,
+              "dealsCount": 4,
+              "purchasesCount": 2,
+              "refusalsCount": 2,
+              "purchaseRate": 0.5,
+              "refusalRate": 0.5,
+              "averagePriceMinor": 1000000
+            },
+            {
+              "index": 1,
+              "fromMinor": 2000000.0,
+              "toMinor": 3000000.0,
+              "upperInclusive": false,
+              "clientsCount": 1,
+              "dealsCount": 2,
+              "purchasesCount": 2,
+              "refusalsCount": 0,
+              "purchaseRate": 1.0,
+              "refusalRate": 0.0,
+              "averagePriceMinor": 2000000
+            },
+            {
+              "index": 2,
+              "fromMinor": 3000000.0,
+              "toMinor": 4000000.0,
+              "upperInclusive": true,
+              "clientsCount": 1,
+              "dealsCount": 4,
+              "purchasesCount": 1,
+              "refusalsCount": 3,
+              "purchaseRate": 0.25,
+              "refusalRate": 0.75,
+              "averagePriceMinor": 4000000
+            }
+          ]
         },
         {
           "clientId": "71000000-0000-4000-8000-000000000003",
           "code": "low",
           "score": 0.0,
           "reason": null,
-          "dealsCount": 6
+          "dealsCount": 6,
+          "purchaseProbability": 0.5,
+          "priceProbabilities": [
+            {
+              "index": 0,
+              "fromMinor": 1000000.0,
+              "toMinor": 2000000.0,
+              "upperInclusive": false,
+              "clientsCount": 1,
+              "dealsCount": 2,
+              "purchasesCount": 1,
+              "refusalsCount": 1,
+              "purchaseRate": 0.5,
+              "refusalRate": 0.5,
+              "averagePriceMinor": 1000000
+            },
+            {
+              "index": 1,
+              "fromMinor": 2000000.0,
+              "toMinor": 3000000.0,
+              "upperInclusive": false,
+              "clientsCount": 1,
+              "dealsCount": 2,
+              "purchasesCount": 1,
+              "refusalsCount": 1,
+              "purchaseRate": 0.5,
+              "refusalRate": 0.5,
+              "averagePriceMinor": 2000000
+            },
+            {
+              "index": 2,
+              "fromMinor": 3000000.0,
+              "toMinor": 4000000.0,
+              "upperInclusive": true,
+              "clientsCount": 1,
+              "dealsCount": 2,
+              "purchasesCount": 1,
+              "refusalsCount": 1,
+              "purchaseRate": 0.5,
+              "refusalRate": 0.5,
+              "averagePriceMinor": 4000000
+            }
+          ]
         },
         {
           "clientId": "71000000-0000-4000-8000-000000000004",
           "code": "insufficient_data",
           "score": null,
           "reason": "too_few_deals",
-          "dealsCount": 2
+          "dealsCount": 2,
+          "purchaseProbability": 0.5,
+          "priceProbabilities": [
+            {
+              "index": 0,
+              "fromMinor": 1000000.0,
+              "toMinor": 2000000.0,
+              "upperInclusive": false,
+              "clientsCount": 1,
+              "dealsCount": 1,
+              "purchasesCount": 1,
+              "refusalsCount": 0,
+              "purchaseRate": 1.0,
+              "refusalRate": 0.0,
+              "averagePriceMinor": 1000000
+            },
+            {
+              "index": 1,
+              "fromMinor": 2000000.0,
+              "toMinor": 3000000.0,
+              "upperInclusive": false,
+              "clientsCount": 0,
+              "dealsCount": 0,
+              "purchasesCount": 0,
+              "refusalsCount": 0,
+              "purchaseRate": null,
+              "refusalRate": null,
+              "averagePriceMinor": null
+            },
+            {
+              "index": 2,
+              "fromMinor": 3000000.0,
+              "toMinor": 4000000.0,
+              "upperInclusive": true,
+              "clientsCount": 1,
+              "dealsCount": 1,
+              "purchasesCount": 0,
+              "refusalsCount": 1,
+              "purchaseRate": 0.0,
+              "refusalRate": 1.0,
+              "averagePriceMinor": 4000000
+            }
+          ]
         }
       ],
       "segmentSummary": [
@@ -460,7 +628,234 @@
           "averagePriceMinor": 2500000
         }
       ],
+      "groupAnalyses": [
+        {
+          "code": "low",
+          "priceBins": [
+            {
+              "index": 0,
+              "fromMinor": 1000000.0,
+              "toMinor": 2000000.0,
+              "upperInclusive": false,
+              "clientsCount": 1,
+              "dealsCount": 2,
+              "purchasesCount": 1,
+              "refusalsCount": 1,
+              "purchaseRate": 0.5,
+              "refusalRate": 0.5,
+              "averagePriceMinor": 1000000
+            },
+            {
+              "index": 1,
+              "fromMinor": 2000000.0,
+              "toMinor": 3000000.0,
+              "upperInclusive": false,
+              "clientsCount": 1,
+              "dealsCount": 2,
+              "purchasesCount": 1,
+              "refusalsCount": 1,
+              "purchaseRate": 0.5,
+              "refusalRate": 0.5,
+              "averagePriceMinor": 2000000
+            },
+            {
+              "index": 2,
+              "fromMinor": 3000000.0,
+              "toMinor": 4000000.0,
+              "upperInclusive": true,
+              "clientsCount": 1,
+              "dealsCount": 2,
+              "purchasesCount": 1,
+              "refusalsCount": 1,
+              "purchaseRate": 0.5,
+              "refusalRate": 0.5,
+              "averagePriceMinor": 4000000
+            }
+          ],
+          "summary": {
+            "code": "low",
+            "clientsCount": 1,
+            "dealsCount": 6,
+            "purchasesCount": 3,
+            "refusalsCount": 3,
+            "purchaseRate": 0.5,
+            "refusalRate": 0.5,
+            "averagePriceMinor": 2333333
+          },
+          "refusalIncreaseFromMinor": null,
+          "refusalCountIncreaseFromMinor": null
+        },
+        {
+          "code": "medium",
+          "priceBins": [
+            {
+              "index": 0,
+              "fromMinor": 1000000.0,
+              "toMinor": 2000000.0,
+              "upperInclusive": false,
+              "clientsCount": 1,
+              "dealsCount": 4,
+              "purchasesCount": 2,
+              "refusalsCount": 2,
+              "purchaseRate": 0.5,
+              "refusalRate": 0.5,
+              "averagePriceMinor": 1000000
+            },
+            {
+              "index": 1,
+              "fromMinor": 2000000.0,
+              "toMinor": 3000000.0,
+              "upperInclusive": false,
+              "clientsCount": 1,
+              "dealsCount": 2,
+              "purchasesCount": 2,
+              "refusalsCount": 0,
+              "purchaseRate": 1.0,
+              "refusalRate": 0.0,
+              "averagePriceMinor": 2000000
+            },
+            {
+              "index": 2,
+              "fromMinor": 3000000.0,
+              "toMinor": 4000000.0,
+              "upperInclusive": true,
+              "clientsCount": 1,
+              "dealsCount": 4,
+              "purchasesCount": 1,
+              "refusalsCount": 3,
+              "purchaseRate": 0.25,
+              "refusalRate": 0.75,
+              "averagePriceMinor": 4000000
+            }
+          ],
+          "summary": {
+            "code": "medium",
+            "clientsCount": 1,
+            "dealsCount": 10,
+            "purchasesCount": 5,
+            "refusalsCount": 5,
+            "purchaseRate": 0.5,
+            "refusalRate": 0.5,
+            "averagePriceMinor": 2400000
+          },
+          "refusalIncreaseFromMinor": 3000000.0,
+          "refusalCountIncreaseFromMinor": 3000000.0
+        },
+        {
+          "code": "high",
+          "priceBins": [
+            {
+              "index": 0,
+              "fromMinor": 1000000.0,
+              "toMinor": 2000000.0,
+              "upperInclusive": false,
+              "clientsCount": 1,
+              "dealsCount": 2,
+              "purchasesCount": 2,
+              "refusalsCount": 0,
+              "purchaseRate": 1.0,
+              "refusalRate": 0.0,
+              "averagePriceMinor": 1000000
+            },
+            {
+              "index": 1,
+              "fromMinor": 2000000.0,
+              "toMinor": 3000000.0,
+              "upperInclusive": false,
+              "clientsCount": 1,
+              "dealsCount": 2,
+              "purchasesCount": 2,
+              "refusalsCount": 0,
+              "purchaseRate": 1.0,
+              "refusalRate": 0.0,
+              "averagePriceMinor": 2000000
+            },
+            {
+              "index": 2,
+              "fromMinor": 3000000.0,
+              "toMinor": 4000000.0,
+              "upperInclusive": true,
+              "clientsCount": 1,
+              "dealsCount": 2,
+              "purchasesCount": 0,
+              "refusalsCount": 2,
+              "purchaseRate": 0.0,
+              "refusalRate": 1.0,
+              "averagePriceMinor": 4000000
+            }
+          ],
+          "summary": {
+            "code": "high",
+            "clientsCount": 1,
+            "dealsCount": 6,
+            "purchasesCount": 4,
+            "refusalsCount": 2,
+            "purchaseRate": 0.666667,
+            "refusalRate": 0.333333,
+            "averagePriceMinor": 2333333
+          },
+          "refusalIncreaseFromMinor": 3000000.0,
+          "refusalCountIncreaseFromMinor": 3000000.0
+        },
+        {
+          "code": "insufficient_data",
+          "priceBins": [
+            {
+              "index": 0,
+              "fromMinor": 1000000.0,
+              "toMinor": 2000000.0,
+              "upperInclusive": false,
+              "clientsCount": 1,
+              "dealsCount": 1,
+              "purchasesCount": 1,
+              "refusalsCount": 0,
+              "purchaseRate": 1.0,
+              "refusalRate": 0.0,
+              "averagePriceMinor": 1000000
+            },
+            {
+              "index": 1,
+              "fromMinor": 2000000.0,
+              "toMinor": 3000000.0,
+              "upperInclusive": false,
+              "clientsCount": 0,
+              "dealsCount": 0,
+              "purchasesCount": 0,
+              "refusalsCount": 0,
+              "purchaseRate": null,
+              "refusalRate": null,
+              "averagePriceMinor": null
+            },
+            {
+              "index": 2,
+              "fromMinor": 3000000.0,
+              "toMinor": 4000000.0,
+              "upperInclusive": true,
+              "clientsCount": 1,
+              "dealsCount": 1,
+              "purchasesCount": 0,
+              "refusalsCount": 1,
+              "purchaseRate": 0.0,
+              "refusalRate": 1.0,
+              "averagePriceMinor": 4000000
+            }
+          ],
+          "summary": {
+            "code": "insufficient_data",
+            "clientsCount": 1,
+            "dealsCount": 2,
+            "purchasesCount": 1,
+            "refusalsCount": 1,
+            "purchaseRate": 0.5,
+            "refusalRate": 0.5,
+            "averagePriceMinor": 2500000
+          },
+          "refusalIncreaseFromMinor": null,
+          "refusalCountIncreaseFromMinor": null
+        }
+      ],
       "refusalIncreaseFromMinor": 3000000.0,
+      "refusalCountIncreaseFromMinor": 3000000.0,
       "warnings": []
     }
   },
@@ -479,7 +874,7 @@
         "currency": "RUB"
       },
       "dataRevision": 1,
-      "methodVersion": "demo-v1",
+      "methodVersion": "empirical-v2",
       "computedAt": "2026-10-17T00:00:00Z",
       "sourceDealIds": [],
       "parameters": {
@@ -542,7 +937,74 @@
           "averagePriceMinor": null
         }
       ],
+      "groupAnalyses": [
+        {
+          "code": "low",
+          "priceBins": [],
+          "summary": {
+            "code": "low",
+            "clientsCount": 0,
+            "dealsCount": 0,
+            "purchasesCount": 0,
+            "refusalsCount": 0,
+            "purchaseRate": null,
+            "refusalRate": null,
+            "averagePriceMinor": null
+          },
+          "refusalIncreaseFromMinor": null,
+          "refusalCountIncreaseFromMinor": null
+        },
+        {
+          "code": "medium",
+          "priceBins": [],
+          "summary": {
+            "code": "medium",
+            "clientsCount": 0,
+            "dealsCount": 0,
+            "purchasesCount": 0,
+            "refusalsCount": 0,
+            "purchaseRate": null,
+            "refusalRate": null,
+            "averagePriceMinor": null
+          },
+          "refusalIncreaseFromMinor": null,
+          "refusalCountIncreaseFromMinor": null
+        },
+        {
+          "code": "high",
+          "priceBins": [],
+          "summary": {
+            "code": "high",
+            "clientsCount": 0,
+            "dealsCount": 0,
+            "purchasesCount": 0,
+            "refusalsCount": 0,
+            "purchaseRate": null,
+            "refusalRate": null,
+            "averagePriceMinor": null
+          },
+          "refusalIncreaseFromMinor": null,
+          "refusalCountIncreaseFromMinor": null
+        },
+        {
+          "code": "insufficient_data",
+          "priceBins": [],
+          "summary": {
+            "code": "insufficient_data",
+            "clientsCount": 0,
+            "dealsCount": 0,
+            "purchasesCount": 0,
+            "refusalsCount": 0,
+            "purchaseRate": null,
+            "refusalRate": null,
+            "averagePriceMinor": null
+          },
+          "refusalIncreaseFromMinor": null,
+          "refusalCountIncreaseFromMinor": null
+        }
+      ],
       "refusalIncreaseFromMinor": null,
+      "refusalCountIncreaseFromMinor": null,
       "warnings": [
         "NO_DATA"
       ]
@@ -852,7 +1314,7 @@
         "currency": "RUB"
       },
       "dataRevision": 1,
-      "methodVersion": "demo-v1",
+      "methodVersion": "empirical-v2",
       "computedAt": "2026-10-17T00:00:00Z",
       "sourceDealIds": [
         "72000000-0000-4000-8000-000000000001",
@@ -917,28 +1379,92 @@
           "code": "insufficient_data",
           "score": null,
           "reason": "single_price",
-          "dealsCount": 6
+          "dealsCount": 6,
+          "purchaseProbability": 0.666667,
+          "priceProbabilities": [
+            {
+              "index": 0,
+              "fromMinor": 101.0,
+              "toMinor": 101.0,
+              "upperInclusive": true,
+              "clientsCount": 1,
+              "dealsCount": 6,
+              "purchasesCount": 4,
+              "refusalsCount": 2,
+              "purchaseRate": 0.666667,
+              "refusalRate": 0.333333,
+              "averagePriceMinor": 101
+            }
+          ]
         },
         {
           "clientId": "71000000-0000-4000-8000-000000000002",
           "code": "insufficient_data",
           "score": null,
           "reason": "single_price",
-          "dealsCount": 10
+          "dealsCount": 10,
+          "purchaseProbability": 0.5,
+          "priceProbabilities": [
+            {
+              "index": 0,
+              "fromMinor": 101.0,
+              "toMinor": 101.0,
+              "upperInclusive": true,
+              "clientsCount": 1,
+              "dealsCount": 10,
+              "purchasesCount": 5,
+              "refusalsCount": 5,
+              "purchaseRate": 0.5,
+              "refusalRate": 0.5,
+              "averagePriceMinor": 101
+            }
+          ]
         },
         {
           "clientId": "71000000-0000-4000-8000-000000000003",
           "code": "insufficient_data",
           "score": null,
           "reason": "single_price",
-          "dealsCount": 6
+          "dealsCount": 6,
+          "purchaseProbability": 0.5,
+          "priceProbabilities": [
+            {
+              "index": 0,
+              "fromMinor": 101.0,
+              "toMinor": 101.0,
+              "upperInclusive": true,
+              "clientsCount": 1,
+              "dealsCount": 6,
+              "purchasesCount": 3,
+              "refusalsCount": 3,
+              "purchaseRate": 0.5,
+              "refusalRate": 0.5,
+              "averagePriceMinor": 101
+            }
+          ]
         },
         {
           "clientId": "71000000-0000-4000-8000-000000000004",
           "code": "insufficient_data",
           "score": null,
           "reason": "too_few_deals",
-          "dealsCount": 2
+          "dealsCount": 2,
+          "purchaseProbability": 0.5,
+          "priceProbabilities": [
+            {
+              "index": 0,
+              "fromMinor": 101.0,
+              "toMinor": 101.0,
+              "upperInclusive": true,
+              "clientsCount": 1,
+              "dealsCount": 2,
+              "purchasesCount": 1,
+              "refusalsCount": 1,
+              "purchaseRate": 0.5,
+              "refusalRate": 0.5,
+              "averagePriceMinor": 101
+            }
+          ]
         }
       ],
       "segmentSummary": [
@@ -983,7 +1509,88 @@
           "averagePriceMinor": 101
         }
       ],
+      "groupAnalyses": [
+        {
+          "code": "low",
+          "priceBins": [],
+          "summary": {
+            "code": "low",
+            "clientsCount": 0,
+            "dealsCount": 0,
+            "purchasesCount": 0,
+            "refusalsCount": 0,
+            "purchaseRate": null,
+            "refusalRate": null,
+            "averagePriceMinor": null
+          },
+          "refusalIncreaseFromMinor": null,
+          "refusalCountIncreaseFromMinor": null
+        },
+        {
+          "code": "medium",
+          "priceBins": [],
+          "summary": {
+            "code": "medium",
+            "clientsCount": 0,
+            "dealsCount": 0,
+            "purchasesCount": 0,
+            "refusalsCount": 0,
+            "purchaseRate": null,
+            "refusalRate": null,
+            "averagePriceMinor": null
+          },
+          "refusalIncreaseFromMinor": null,
+          "refusalCountIncreaseFromMinor": null
+        },
+        {
+          "code": "high",
+          "priceBins": [],
+          "summary": {
+            "code": "high",
+            "clientsCount": 0,
+            "dealsCount": 0,
+            "purchasesCount": 0,
+            "refusalsCount": 0,
+            "purchaseRate": null,
+            "refusalRate": null,
+            "averagePriceMinor": null
+          },
+          "refusalIncreaseFromMinor": null,
+          "refusalCountIncreaseFromMinor": null
+        },
+        {
+          "code": "insufficient_data",
+          "priceBins": [
+            {
+              "index": 0,
+              "fromMinor": 101.0,
+              "toMinor": 101.0,
+              "upperInclusive": true,
+              "clientsCount": 4,
+              "dealsCount": 24,
+              "purchasesCount": 13,
+              "refusalsCount": 11,
+              "purchaseRate": 0.541667,
+              "refusalRate": 0.458333,
+              "averagePriceMinor": 101
+            }
+          ],
+          "summary": {
+            "code": "insufficient_data",
+            "clientsCount": 4,
+            "dealsCount": 24,
+            "purchasesCount": 13,
+            "refusalsCount": 11,
+            "purchaseRate": 0.541667,
+            "refusalRate": 0.458333,
+            "averagePriceMinor": 101
+          },
+          "refusalIncreaseFromMinor": null,
+          "refusalCountIncreaseFromMinor": null
+        }
+      ],
       "refusalIncreaseFromMinor": null,
+      "refusalCountIncreaseFromMinor": null,
       "warnings": [
         "SINGLE_PRICE",
         "NO_SUPPORTED_REFUSAL_INCREASE"
@@ -1018,7 +1625,7 @@
         "currency": "RUB"
       },
       "dataRevision": 1,
-      "methodVersion": "demo-v1",
+      "methodVersion": "empirical-v2",
       "computedAt": "2026-10-17T00:00:00Z",
       "sourceDealIds": [
         "72000000-0000-4000-8000-000000000001"
@@ -1060,7 +1667,23 @@
           "code": "insufficient_data",
           "score": null,
           "reason": "too_few_deals",
-          "dealsCount": 1
+          "dealsCount": 1,
+          "purchaseProbability": 1.0,
+          "priceProbabilities": [
+            {
+              "index": 0,
+              "fromMinor": 1000000000000.0,
+              "toMinor": 1000000000000.0,
+              "upperInclusive": true,
+              "clientsCount": 1,
+              "dealsCount": 1,
+              "purchasesCount": 1,
+              "refusalsCount": 0,
+              "purchaseRate": 1.0,
+              "refusalRate": 0.0,
+              "averagePriceMinor": 1000000000000
+            }
+          ]
         }
       ],
       "segmentSummary": [
@@ -1105,7 +1728,88 @@
           "averagePriceMinor": 1000000000000
         }
       ],
+      "groupAnalyses": [
+        {
+          "code": "low",
+          "priceBins": [],
+          "summary": {
+            "code": "low",
+            "clientsCount": 0,
+            "dealsCount": 0,
+            "purchasesCount": 0,
+            "refusalsCount": 0,
+            "purchaseRate": null,
+            "refusalRate": null,
+            "averagePriceMinor": null
+          },
+          "refusalIncreaseFromMinor": null,
+          "refusalCountIncreaseFromMinor": null
+        },
+        {
+          "code": "medium",
+          "priceBins": [],
+          "summary": {
+            "code": "medium",
+            "clientsCount": 0,
+            "dealsCount": 0,
+            "purchasesCount": 0,
+            "refusalsCount": 0,
+            "purchaseRate": null,
+            "refusalRate": null,
+            "averagePriceMinor": null
+          },
+          "refusalIncreaseFromMinor": null,
+          "refusalCountIncreaseFromMinor": null
+        },
+        {
+          "code": "high",
+          "priceBins": [],
+          "summary": {
+            "code": "high",
+            "clientsCount": 0,
+            "dealsCount": 0,
+            "purchasesCount": 0,
+            "refusalsCount": 0,
+            "purchaseRate": null,
+            "refusalRate": null,
+            "averagePriceMinor": null
+          },
+          "refusalIncreaseFromMinor": null,
+          "refusalCountIncreaseFromMinor": null
+        },
+        {
+          "code": "insufficient_data",
+          "priceBins": [
+            {
+              "index": 0,
+              "fromMinor": 1000000000000.0,
+              "toMinor": 1000000000000.0,
+              "upperInclusive": true,
+              "clientsCount": 1,
+              "dealsCount": 1,
+              "purchasesCount": 1,
+              "refusalsCount": 0,
+              "purchaseRate": 1.0,
+              "refusalRate": 0.0,
+              "averagePriceMinor": 1000000000000
+            }
+          ],
+          "summary": {
+            "code": "insufficient_data",
+            "clientsCount": 1,
+            "dealsCount": 1,
+            "purchasesCount": 1,
+            "refusalsCount": 0,
+            "purchaseRate": 1.0,
+            "refusalRate": 0.0,
+            "averagePriceMinor": 1000000000000
+          },
+          "refusalIncreaseFromMinor": null,
+          "refusalCountIncreaseFromMinor": null
+        }
+      ],
       "refusalIncreaseFromMinor": null,
+      "refusalCountIncreaseFromMinor": null,
       "warnings": [
         "SINGLE_PRICE",
         "NO_SUPPORTED_REFUSAL_INCREASE"
@@ -1152,7 +1856,7 @@
         "currency": "RUB"
       },
       "dataRevision": 1,
-      "methodVersion": "demo-v1",
+      "methodVersion": "empirical-v2",
       "computedAt": "2026-10-17T00:00:00Z",
       "sourceDealIds": [
         "72000000-0000-4000-8000-000000000001",
@@ -1221,14 +1925,98 @@
           "code": "insufficient_data",
           "score": null,
           "reason": "too_few_deals",
-          "dealsCount": 1
+          "dealsCount": 1,
+          "purchaseProbability": 0.0,
+          "priceProbabilities": [
+            {
+              "index": 0,
+              "fromMinor": 100.0,
+              "toMinor": 100.33333333333333,
+              "upperInclusive": false,
+              "clientsCount": 1,
+              "dealsCount": 1,
+              "purchasesCount": 0,
+              "refusalsCount": 1,
+              "purchaseRate": 0.0,
+              "refusalRate": 1.0,
+              "averagePriceMinor": 100
+            },
+            {
+              "index": 1,
+              "fromMinor": 100.33333333333333,
+              "toMinor": 100.66666666666667,
+              "upperInclusive": false,
+              "clientsCount": 0,
+              "dealsCount": 0,
+              "purchasesCount": 0,
+              "refusalsCount": 0,
+              "purchaseRate": null,
+              "refusalRate": null,
+              "averagePriceMinor": null
+            },
+            {
+              "index": 2,
+              "fromMinor": 100.66666666666667,
+              "toMinor": 101.0,
+              "upperInclusive": true,
+              "clientsCount": 0,
+              "dealsCount": 0,
+              "purchasesCount": 0,
+              "refusalsCount": 0,
+              "purchaseRate": null,
+              "refusalRate": null,
+              "averagePriceMinor": null
+            }
+          ]
         },
         {
           "clientId": "71000000-0000-4000-8000-000000000002",
           "code": "insufficient_data",
           "score": null,
           "reason": "too_few_deals",
-          "dealsCount": 1
+          "dealsCount": 1,
+          "purchaseProbability": 1.0,
+          "priceProbabilities": [
+            {
+              "index": 0,
+              "fromMinor": 100.0,
+              "toMinor": 100.33333333333333,
+              "upperInclusive": false,
+              "clientsCount": 0,
+              "dealsCount": 0,
+              "purchasesCount": 0,
+              "refusalsCount": 0,
+              "purchaseRate": null,
+              "refusalRate": null,
+              "averagePriceMinor": null
+            },
+            {
+              "index": 1,
+              "fromMinor": 100.33333333333333,
+              "toMinor": 100.66666666666667,
+              "upperInclusive": false,
+              "clientsCount": 0,
+              "dealsCount": 0,
+              "purchasesCount": 0,
+              "refusalsCount": 0,
+              "purchaseRate": null,
+              "refusalRate": null,
+              "averagePriceMinor": null
+            },
+            {
+              "index": 2,
+              "fromMinor": 100.66666666666667,
+              "toMinor": 101.0,
+              "upperInclusive": true,
+              "clientsCount": 1,
+              "dealsCount": 1,
+              "purchasesCount": 1,
+              "refusalsCount": 0,
+              "purchaseRate": 1.0,
+              "refusalRate": 0.0,
+              "averagePriceMinor": 101
+            }
+          ]
         }
       ],
       "segmentSummary": [
@@ -1273,7 +2061,114 @@
           "averagePriceMinor": 101
         }
       ],
+      "groupAnalyses": [
+        {
+          "code": "low",
+          "priceBins": [],
+          "summary": {
+            "code": "low",
+            "clientsCount": 0,
+            "dealsCount": 0,
+            "purchasesCount": 0,
+            "refusalsCount": 0,
+            "purchaseRate": null,
+            "refusalRate": null,
+            "averagePriceMinor": null
+          },
+          "refusalIncreaseFromMinor": null,
+          "refusalCountIncreaseFromMinor": null
+        },
+        {
+          "code": "medium",
+          "priceBins": [],
+          "summary": {
+            "code": "medium",
+            "clientsCount": 0,
+            "dealsCount": 0,
+            "purchasesCount": 0,
+            "refusalsCount": 0,
+            "purchaseRate": null,
+            "refusalRate": null,
+            "averagePriceMinor": null
+          },
+          "refusalIncreaseFromMinor": null,
+          "refusalCountIncreaseFromMinor": null
+        },
+        {
+          "code": "high",
+          "priceBins": [],
+          "summary": {
+            "code": "high",
+            "clientsCount": 0,
+            "dealsCount": 0,
+            "purchasesCount": 0,
+            "refusalsCount": 0,
+            "purchaseRate": null,
+            "refusalRate": null,
+            "averagePriceMinor": null
+          },
+          "refusalIncreaseFromMinor": null,
+          "refusalCountIncreaseFromMinor": null
+        },
+        {
+          "code": "insufficient_data",
+          "priceBins": [
+            {
+              "index": 0,
+              "fromMinor": 100.0,
+              "toMinor": 100.33333333333333,
+              "upperInclusive": false,
+              "clientsCount": 1,
+              "dealsCount": 1,
+              "purchasesCount": 0,
+              "refusalsCount": 1,
+              "purchaseRate": 0.0,
+              "refusalRate": 1.0,
+              "averagePriceMinor": 100
+            },
+            {
+              "index": 1,
+              "fromMinor": 100.33333333333333,
+              "toMinor": 100.66666666666667,
+              "upperInclusive": false,
+              "clientsCount": 0,
+              "dealsCount": 0,
+              "purchasesCount": 0,
+              "refusalsCount": 0,
+              "purchaseRate": null,
+              "refusalRate": null,
+              "averagePriceMinor": null
+            },
+            {
+              "index": 2,
+              "fromMinor": 100.66666666666667,
+              "toMinor": 101.0,
+              "upperInclusive": true,
+              "clientsCount": 1,
+              "dealsCount": 1,
+              "purchasesCount": 1,
+              "refusalsCount": 0,
+              "purchaseRate": 1.0,
+              "refusalRate": 0.0,
+              "averagePriceMinor": 101
+            }
+          ],
+          "summary": {
+            "code": "insufficient_data",
+            "clientsCount": 2,
+            "dealsCount": 2,
+            "purchasesCount": 1,
+            "refusalsCount": 1,
+            "purchaseRate": 0.5,
+            "refusalRate": 0.5,
+            "averagePriceMinor": 101
+          },
+          "refusalIncreaseFromMinor": null,
+          "refusalCountIncreaseFromMinor": null
+        }
+      ],
       "refusalIncreaseFromMinor": null,
+      "refusalCountIncreaseFromMinor": null,
       "warnings": [
         "NO_SUPPORTED_REFUSAL_INCREASE"
       ]
@@ -1367,7 +2262,7 @@
         "currency": "RUB"
       },
       "dataRevision": 1,
-      "methodVersion": "demo-v1",
+      "methodVersion": "empirical-v2",
       "computedAt": "2026-10-17T00:00:00Z",
       "sourceDealIds": [
         "72000000-0000-4000-8000-000000000001",
@@ -1440,28 +2335,196 @@
           "code": "insufficient_data",
           "score": null,
           "reason": "too_few_deals",
-          "dealsCount": 2
+          "dealsCount": 2,
+          "purchaseProbability": 1.0,
+          "priceProbabilities": [
+            {
+              "index": 0,
+              "fromMinor": 100.0,
+              "toMinor": 333333333400.0,
+              "upperInclusive": false,
+              "clientsCount": 1,
+              "dealsCount": 2,
+              "purchasesCount": 2,
+              "refusalsCount": 0,
+              "purchaseRate": 1.0,
+              "refusalRate": 0.0,
+              "averagePriceMinor": 101
+            },
+            {
+              "index": 1,
+              "fromMinor": 333333333400.0,
+              "toMinor": 666666666700.0,
+              "upperInclusive": false,
+              "clientsCount": 0,
+              "dealsCount": 0,
+              "purchasesCount": 0,
+              "refusalsCount": 0,
+              "purchaseRate": null,
+              "refusalRate": null,
+              "averagePriceMinor": null
+            },
+            {
+              "index": 2,
+              "fromMinor": 666666666700.0,
+              "toMinor": 1000000000000.0,
+              "upperInclusive": true,
+              "clientsCount": 0,
+              "dealsCount": 0,
+              "purchasesCount": 0,
+              "refusalsCount": 0,
+              "purchaseRate": null,
+              "refusalRate": null,
+              "averagePriceMinor": null
+            }
+          ]
         },
         {
           "clientId": "71000000-0000-4000-8000-000000000002",
           "code": "insufficient_data",
           "score": null,
           "reason": "too_few_deals",
-          "dealsCount": 2
+          "dealsCount": 2,
+          "purchaseProbability": 1.0,
+          "priceProbabilities": [
+            {
+              "index": 0,
+              "fromMinor": 100.0,
+              "toMinor": 333333333400.0,
+              "upperInclusive": false,
+              "clientsCount": 1,
+              "dealsCount": 1,
+              "purchasesCount": 1,
+              "refusalsCount": 0,
+              "purchaseRate": 1.0,
+              "refusalRate": 0.0,
+              "averagePriceMinor": 101
+            },
+            {
+              "index": 1,
+              "fromMinor": 333333333400.0,
+              "toMinor": 666666666700.0,
+              "upperInclusive": false,
+              "clientsCount": 0,
+              "dealsCount": 0,
+              "purchasesCount": 0,
+              "refusalsCount": 0,
+              "purchaseRate": null,
+              "refusalRate": null,
+              "averagePriceMinor": null
+            },
+            {
+              "index": 2,
+              "fromMinor": 666666666700.0,
+              "toMinor": 1000000000000.0,
+              "upperInclusive": true,
+              "clientsCount": 1,
+              "dealsCount": 1,
+              "purchasesCount": 1,
+              "refusalsCount": 0,
+              "purchaseRate": 1.0,
+              "refusalRate": 0.0,
+              "averagePriceMinor": 1000000000000
+            }
+          ]
         },
         {
           "clientId": "71000000-0000-4000-8000-000000000003",
           "code": "insufficient_data",
           "score": null,
           "reason": "too_few_deals",
-          "dealsCount": 1
+          "dealsCount": 1,
+          "purchaseProbability": 0.0,
+          "priceProbabilities": [
+            {
+              "index": 0,
+              "fromMinor": 100.0,
+              "toMinor": 333333333400.0,
+              "upperInclusive": false,
+              "clientsCount": 1,
+              "dealsCount": 1,
+              "purchasesCount": 0,
+              "refusalsCount": 1,
+              "purchaseRate": 0.0,
+              "refusalRate": 1.0,
+              "averagePriceMinor": 401
+            },
+            {
+              "index": 1,
+              "fromMinor": 333333333400.0,
+              "toMinor": 666666666700.0,
+              "upperInclusive": false,
+              "clientsCount": 0,
+              "dealsCount": 0,
+              "purchasesCount": 0,
+              "refusalsCount": 0,
+              "purchaseRate": null,
+              "refusalRate": null,
+              "averagePriceMinor": null
+            },
+            {
+              "index": 2,
+              "fromMinor": 666666666700.0,
+              "toMinor": 1000000000000.0,
+              "upperInclusive": true,
+              "clientsCount": 0,
+              "dealsCount": 0,
+              "purchasesCount": 0,
+              "refusalsCount": 0,
+              "purchaseRate": null,
+              "refusalRate": null,
+              "averagePriceMinor": null
+            }
+          ]
         },
         {
           "clientId": "71000000-0000-4000-8000-000000000004",
           "code": "insufficient_data",
           "score": null,
           "reason": "too_few_deals",
-          "dealsCount": 1
+          "dealsCount": 1,
+          "purchaseProbability": 1.0,
+          "priceProbabilities": [
+            {
+              "index": 0,
+              "fromMinor": 100.0,
+              "toMinor": 333333333400.0,
+              "upperInclusive": false,
+              "clientsCount": 1,
+              "dealsCount": 1,
+              "purchasesCount": 1,
+              "refusalsCount": 0,
+              "purchaseRate": 1.0,
+              "refusalRate": 0.0,
+              "averagePriceMinor": 100
+            },
+            {
+              "index": 1,
+              "fromMinor": 333333333400.0,
+              "toMinor": 666666666700.0,
+              "upperInclusive": false,
+              "clientsCount": 0,
+              "dealsCount": 0,
+              "purchasesCount": 0,
+              "refusalsCount": 0,
+              "purchaseRate": null,
+              "refusalRate": null,
+              "averagePriceMinor": null
+            },
+            {
+              "index": 2,
+              "fromMinor": 666666666700.0,
+              "toMinor": 1000000000000.0,
+              "upperInclusive": true,
+              "clientsCount": 0,
+              "dealsCount": 0,
+              "purchasesCount": 0,
+              "refusalsCount": 0,
+              "purchaseRate": null,
+              "refusalRate": null,
+              "averagePriceMinor": null
+            }
+          ]
         }
       ],
       "segmentSummary": [
@@ -1506,7 +2569,114 @@
           "averagePriceMinor": 166666666801
         }
       ],
+      "groupAnalyses": [
+        {
+          "code": "low",
+          "priceBins": [],
+          "summary": {
+            "code": "low",
+            "clientsCount": 0,
+            "dealsCount": 0,
+            "purchasesCount": 0,
+            "refusalsCount": 0,
+            "purchaseRate": null,
+            "refusalRate": null,
+            "averagePriceMinor": null
+          },
+          "refusalIncreaseFromMinor": null,
+          "refusalCountIncreaseFromMinor": null
+        },
+        {
+          "code": "medium",
+          "priceBins": [],
+          "summary": {
+            "code": "medium",
+            "clientsCount": 0,
+            "dealsCount": 0,
+            "purchasesCount": 0,
+            "refusalsCount": 0,
+            "purchaseRate": null,
+            "refusalRate": null,
+            "averagePriceMinor": null
+          },
+          "refusalIncreaseFromMinor": null,
+          "refusalCountIncreaseFromMinor": null
+        },
+        {
+          "code": "high",
+          "priceBins": [],
+          "summary": {
+            "code": "high",
+            "clientsCount": 0,
+            "dealsCount": 0,
+            "purchasesCount": 0,
+            "refusalsCount": 0,
+            "purchaseRate": null,
+            "refusalRate": null,
+            "averagePriceMinor": null
+          },
+          "refusalIncreaseFromMinor": null,
+          "refusalCountIncreaseFromMinor": null
+        },
+        {
+          "code": "insufficient_data",
+          "priceBins": [
+            {
+              "index": 0,
+              "fromMinor": 100.0,
+              "toMinor": 333333333400.0,
+              "upperInclusive": false,
+              "clientsCount": 4,
+              "dealsCount": 5,
+              "purchasesCount": 4,
+              "refusalsCount": 1,
+              "purchaseRate": 0.8,
+              "refusalRate": 0.2,
+              "averagePriceMinor": 161
+            },
+            {
+              "index": 1,
+              "fromMinor": 333333333400.0,
+              "toMinor": 666666666700.0,
+              "upperInclusive": false,
+              "clientsCount": 0,
+              "dealsCount": 0,
+              "purchasesCount": 0,
+              "refusalsCount": 0,
+              "purchaseRate": null,
+              "refusalRate": null,
+              "averagePriceMinor": null
+            },
+            {
+              "index": 2,
+              "fromMinor": 666666666700.0,
+              "toMinor": 1000000000000.0,
+              "upperInclusive": true,
+              "clientsCount": 1,
+              "dealsCount": 1,
+              "purchasesCount": 1,
+              "refusalsCount": 0,
+              "purchaseRate": 1.0,
+              "refusalRate": 0.0,
+              "averagePriceMinor": 1000000000000
+            }
+          ],
+          "summary": {
+            "code": "insufficient_data",
+            "clientsCount": 4,
+            "dealsCount": 6,
+            "purchasesCount": 5,
+            "refusalsCount": 1,
+            "purchaseRate": 0.833333,
+            "refusalRate": 0.166667,
+            "averagePriceMinor": 166666666801
+          },
+          "refusalIncreaseFromMinor": null,
+          "refusalCountIncreaseFromMinor": null
+        }
+      ],
       "refusalIncreaseFromMinor": null,
+      "refusalCountIncreaseFromMinor": null,
       "warnings": [
         "NO_SUPPORTED_REFUSAL_INCREASE"
       ]
@@ -1648,7 +2818,7 @@
         "currency": "RUB"
       },
       "dataRevision": 1,
-      "methodVersion": "demo-v1",
+      "methodVersion": "empirical-v2",
       "computedAt": "2026-10-17T00:00:00Z",
       "sourceDealIds": [
         "72000000-0000-4000-8000-000000000001",
@@ -1725,28 +2895,196 @@
           "code": "insufficient_data",
           "score": null,
           "reason": "too_few_deals",
-          "dealsCount": 3
+          "dealsCount": 3,
+          "purchaseProbability": 1.0,
+          "priceProbabilities": [
+            {
+              "index": 0,
+              "fromMinor": 100.0,
+              "toMinor": 333333333400.0,
+              "upperInclusive": false,
+              "clientsCount": 1,
+              "dealsCount": 3,
+              "purchasesCount": 3,
+              "refusalsCount": 0,
+              "purchaseRate": 1.0,
+              "refusalRate": 0.0,
+              "averagePriceMinor": 201
+            },
+            {
+              "index": 1,
+              "fromMinor": 333333333400.0,
+              "toMinor": 666666666700.0,
+              "upperInclusive": false,
+              "clientsCount": 0,
+              "dealsCount": 0,
+              "purchasesCount": 0,
+              "refusalsCount": 0,
+              "purchaseRate": null,
+              "refusalRate": null,
+              "averagePriceMinor": null
+            },
+            {
+              "index": 2,
+              "fromMinor": 666666666700.0,
+              "toMinor": 1000000000000.0,
+              "upperInclusive": true,
+              "clientsCount": 0,
+              "dealsCount": 0,
+              "purchasesCount": 0,
+              "refusalsCount": 0,
+              "purchaseRate": null,
+              "refusalRate": null,
+              "averagePriceMinor": null
+            }
+          ]
         },
         {
           "clientId": "71000000-0000-4000-8000-000000000002",
           "code": "insufficient_data",
           "score": null,
           "reason": "too_few_deals",
-          "dealsCount": 3
+          "dealsCount": 3,
+          "purchaseProbability": 0.0,
+          "priceProbabilities": [
+            {
+              "index": 0,
+              "fromMinor": 100.0,
+              "toMinor": 333333333400.0,
+              "upperInclusive": false,
+              "clientsCount": 1,
+              "dealsCount": 1,
+              "purchasesCount": 0,
+              "refusalsCount": 1,
+              "purchaseRate": 0.0,
+              "refusalRate": 1.0,
+              "averagePriceMinor": 100
+            },
+            {
+              "index": 1,
+              "fromMinor": 333333333400.0,
+              "toMinor": 666666666700.0,
+              "upperInclusive": false,
+              "clientsCount": 0,
+              "dealsCount": 0,
+              "purchasesCount": 0,
+              "refusalsCount": 0,
+              "purchaseRate": null,
+              "refusalRate": null,
+              "averagePriceMinor": null
+            },
+            {
+              "index": 2,
+              "fromMinor": 666666666700.0,
+              "toMinor": 1000000000000.0,
+              "upperInclusive": true,
+              "clientsCount": 1,
+              "dealsCount": 2,
+              "purchasesCount": 0,
+              "refusalsCount": 2,
+              "purchaseRate": 0.0,
+              "refusalRate": 1.0,
+              "averagePriceMinor": 1000000000000
+            }
+          ]
         },
         {
           "clientId": "71000000-0000-4000-8000-000000000003",
           "code": "insufficient_data",
           "score": null,
           "reason": "too_few_deals",
-          "dealsCount": 2
+          "dealsCount": 2,
+          "purchaseProbability": 0.0,
+          "priceProbabilities": [
+            {
+              "index": 0,
+              "fromMinor": 100.0,
+              "toMinor": 333333333400.0,
+              "upperInclusive": false,
+              "clientsCount": 1,
+              "dealsCount": 2,
+              "purchasesCount": 0,
+              "refusalsCount": 2,
+              "purchaseRate": 0.0,
+              "refusalRate": 1.0,
+              "averagePriceMinor": 102
+            },
+            {
+              "index": 1,
+              "fromMinor": 333333333400.0,
+              "toMinor": 666666666700.0,
+              "upperInclusive": false,
+              "clientsCount": 0,
+              "dealsCount": 0,
+              "purchasesCount": 0,
+              "refusalsCount": 0,
+              "purchaseRate": null,
+              "refusalRate": null,
+              "averagePriceMinor": null
+            },
+            {
+              "index": 2,
+              "fromMinor": 666666666700.0,
+              "toMinor": 1000000000000.0,
+              "upperInclusive": true,
+              "clientsCount": 0,
+              "dealsCount": 0,
+              "purchasesCount": 0,
+              "refusalsCount": 0,
+              "purchaseRate": null,
+              "refusalRate": null,
+              "averagePriceMinor": null
+            }
+          ]
         },
         {
           "clientId": "71000000-0000-4000-8000-000000000004",
           "code": "insufficient_data",
           "score": null,
           "reason": "too_few_deals",
-          "dealsCount": 2
+          "dealsCount": 2,
+          "purchaseProbability": 0.5,
+          "priceProbabilities": [
+            {
+              "index": 0,
+              "fromMinor": 100.0,
+              "toMinor": 333333333400.0,
+              "upperInclusive": false,
+              "clientsCount": 1,
+              "dealsCount": 2,
+              "purchasesCount": 1,
+              "refusalsCount": 1,
+              "purchaseRate": 0.5,
+              "refusalRate": 0.5,
+              "averagePriceMinor": 251
+            },
+            {
+              "index": 1,
+              "fromMinor": 333333333400.0,
+              "toMinor": 666666666700.0,
+              "upperInclusive": false,
+              "clientsCount": 0,
+              "dealsCount": 0,
+              "purchasesCount": 0,
+              "refusalsCount": 0,
+              "purchaseRate": null,
+              "refusalRate": null,
+              "averagePriceMinor": null
+            },
+            {
+              "index": 2,
+              "fromMinor": 666666666700.0,
+              "toMinor": 1000000000000.0,
+              "upperInclusive": true,
+              "clientsCount": 0,
+              "dealsCount": 0,
+              "purchasesCount": 0,
+              "refusalsCount": 0,
+              "purchaseRate": null,
+              "refusalRate": null,
+              "averagePriceMinor": null
+            }
+          ]
         }
       ],
       "segmentSummary": [
@@ -1791,7 +3129,114 @@
           "averagePriceMinor": 200000000141
         }
       ],
+      "groupAnalyses": [
+        {
+          "code": "low",
+          "priceBins": [],
+          "summary": {
+            "code": "low",
+            "clientsCount": 0,
+            "dealsCount": 0,
+            "purchasesCount": 0,
+            "refusalsCount": 0,
+            "purchaseRate": null,
+            "refusalRate": null,
+            "averagePriceMinor": null
+          },
+          "refusalIncreaseFromMinor": null,
+          "refusalCountIncreaseFromMinor": null
+        },
+        {
+          "code": "medium",
+          "priceBins": [],
+          "summary": {
+            "code": "medium",
+            "clientsCount": 0,
+            "dealsCount": 0,
+            "purchasesCount": 0,
+            "refusalsCount": 0,
+            "purchaseRate": null,
+            "refusalRate": null,
+            "averagePriceMinor": null
+          },
+          "refusalIncreaseFromMinor": null,
+          "refusalCountIncreaseFromMinor": null
+        },
+        {
+          "code": "high",
+          "priceBins": [],
+          "summary": {
+            "code": "high",
+            "clientsCount": 0,
+            "dealsCount": 0,
+            "purchasesCount": 0,
+            "refusalsCount": 0,
+            "purchaseRate": null,
+            "refusalRate": null,
+            "averagePriceMinor": null
+          },
+          "refusalIncreaseFromMinor": null,
+          "refusalCountIncreaseFromMinor": null
+        },
+        {
+          "code": "insufficient_data",
+          "priceBins": [
+            {
+              "index": 0,
+              "fromMinor": 100.0,
+              "toMinor": 333333333400.0,
+              "upperInclusive": false,
+              "clientsCount": 4,
+              "dealsCount": 8,
+              "purchasesCount": 4,
+              "refusalsCount": 4,
+              "purchaseRate": 0.5,
+              "refusalRate": 0.5,
+              "averagePriceMinor": 176
+            },
+            {
+              "index": 1,
+              "fromMinor": 333333333400.0,
+              "toMinor": 666666666700.0,
+              "upperInclusive": false,
+              "clientsCount": 0,
+              "dealsCount": 0,
+              "purchasesCount": 0,
+              "refusalsCount": 0,
+              "purchaseRate": null,
+              "refusalRate": null,
+              "averagePriceMinor": null
+            },
+            {
+              "index": 2,
+              "fromMinor": 666666666700.0,
+              "toMinor": 1000000000000.0,
+              "upperInclusive": true,
+              "clientsCount": 1,
+              "dealsCount": 2,
+              "purchasesCount": 0,
+              "refusalsCount": 2,
+              "purchaseRate": 0.0,
+              "refusalRate": 1.0,
+              "averagePriceMinor": 1000000000000
+            }
+          ],
+          "summary": {
+            "code": "insufficient_data",
+            "clientsCount": 4,
+            "dealsCount": 10,
+            "purchasesCount": 4,
+            "refusalsCount": 6,
+            "purchaseRate": 0.4,
+            "refusalRate": 0.6,
+            "averagePriceMinor": 200000000141
+          },
+          "refusalIncreaseFromMinor": null,
+          "refusalCountIncreaseFromMinor": null
+        }
+      ],
       "refusalIncreaseFromMinor": null,
+      "refusalCountIncreaseFromMinor": null,
       "warnings": [
         "NO_SUPPORTED_REFUSAL_INCREASE"
       ]
@@ -2053,7 +3498,7 @@
         "currency": "RUB"
       },
       "dataRevision": 1,
-      "methodVersion": "demo-v1",
+      "methodVersion": "empirical-v2",
       "computedAt": "2026-10-17T00:00:00Z",
       "sourceDealIds": [
         "72000000-0000-4000-8000-000000000001",
@@ -2140,28 +3585,196 @@
           "code": "insufficient_data",
           "score": null,
           "reason": "too_few_deals",
-          "dealsCount": 5
+          "dealsCount": 5,
+          "purchaseProbability": 0.4,
+          "priceProbabilities": [
+            {
+              "index": 0,
+              "fromMinor": 100.0,
+              "toMinor": 333333333400.0,
+              "upperInclusive": false,
+              "clientsCount": 1,
+              "dealsCount": 3,
+              "purchasesCount": 1,
+              "refusalsCount": 2,
+              "purchaseRate": 0.333333,
+              "refusalRate": 0.666667,
+              "averagePriceMinor": 300
+            },
+            {
+              "index": 1,
+              "fromMinor": 333333333400.0,
+              "toMinor": 666666666700.0,
+              "upperInclusive": false,
+              "clientsCount": 0,
+              "dealsCount": 0,
+              "purchasesCount": 0,
+              "refusalsCount": 0,
+              "purchaseRate": null,
+              "refusalRate": null,
+              "averagePriceMinor": null
+            },
+            {
+              "index": 2,
+              "fromMinor": 666666666700.0,
+              "toMinor": 1000000000000.0,
+              "upperInclusive": true,
+              "clientsCount": 1,
+              "dealsCount": 2,
+              "purchasesCount": 1,
+              "refusalsCount": 1,
+              "purchaseRate": 0.5,
+              "refusalRate": 0.5,
+              "averagePriceMinor": 1000000000000
+            }
+          ]
         },
         {
           "clientId": "71000000-0000-4000-8000-000000000002",
           "code": "insufficient_data",
           "score": null,
           "reason": "too_few_deals",
-          "dealsCount": 5
+          "dealsCount": 5,
+          "purchaseProbability": 0.4,
+          "priceProbabilities": [
+            {
+              "index": 0,
+              "fromMinor": 100.0,
+              "toMinor": 333333333400.0,
+              "upperInclusive": false,
+              "clientsCount": 1,
+              "dealsCount": 4,
+              "purchasesCount": 1,
+              "refusalsCount": 3,
+              "purchaseRate": 0.25,
+              "refusalRate": 0.75,
+              "averagePriceMinor": 251
+            },
+            {
+              "index": 1,
+              "fromMinor": 333333333400.0,
+              "toMinor": 666666666700.0,
+              "upperInclusive": false,
+              "clientsCount": 0,
+              "dealsCount": 0,
+              "purchasesCount": 0,
+              "refusalsCount": 0,
+              "purchaseRate": null,
+              "refusalRate": null,
+              "averagePriceMinor": null
+            },
+            {
+              "index": 2,
+              "fromMinor": 666666666700.0,
+              "toMinor": 1000000000000.0,
+              "upperInclusive": true,
+              "clientsCount": 1,
+              "dealsCount": 1,
+              "purchasesCount": 1,
+              "refusalsCount": 0,
+              "purchaseRate": 1.0,
+              "refusalRate": 0.0,
+              "averagePriceMinor": 1000000000000
+            }
+          ]
         },
         {
           "clientId": "71000000-0000-4000-8000-000000000003",
           "code": "insufficient_data",
           "score": null,
           "reason": "too_few_deals",
-          "dealsCount": 5
+          "dealsCount": 5,
+          "purchaseProbability": 0.4,
+          "priceProbabilities": [
+            {
+              "index": 0,
+              "fromMinor": 100.0,
+              "toMinor": 333333333400.0,
+              "upperInclusive": false,
+              "clientsCount": 1,
+              "dealsCount": 4,
+              "purchasesCount": 2,
+              "refusalsCount": 2,
+              "purchaseRate": 0.5,
+              "refusalRate": 0.5,
+              "averagePriceMinor": 176
+            },
+            {
+              "index": 1,
+              "fromMinor": 333333333400.0,
+              "toMinor": 666666666700.0,
+              "upperInclusive": false,
+              "clientsCount": 0,
+              "dealsCount": 0,
+              "purchasesCount": 0,
+              "refusalsCount": 0,
+              "purchaseRate": null,
+              "refusalRate": null,
+              "averagePriceMinor": null
+            },
+            {
+              "index": 2,
+              "fromMinor": 666666666700.0,
+              "toMinor": 1000000000000.0,
+              "upperInclusive": true,
+              "clientsCount": 1,
+              "dealsCount": 1,
+              "purchasesCount": 0,
+              "refusalsCount": 1,
+              "purchaseRate": 0.0,
+              "refusalRate": 1.0,
+              "averagePriceMinor": 1000000000000
+            }
+          ]
         },
         {
           "clientId": "71000000-0000-4000-8000-000000000004",
           "code": "insufficient_data",
           "score": null,
           "reason": "too_few_deals",
-          "dealsCount": 5
+          "dealsCount": 5,
+          "purchaseProbability": 1.0,
+          "priceProbabilities": [
+            {
+              "index": 0,
+              "fromMinor": 100.0,
+              "toMinor": 333333333400.0,
+              "upperInclusive": false,
+              "clientsCount": 1,
+              "dealsCount": 5,
+              "purchasesCount": 5,
+              "refusalsCount": 0,
+              "purchaseRate": 1.0,
+              "refusalRate": 0.0,
+              "averagePriceMinor": 281
+            },
+            {
+              "index": 1,
+              "fromMinor": 333333333400.0,
+              "toMinor": 666666666700.0,
+              "upperInclusive": false,
+              "clientsCount": 0,
+              "dealsCount": 0,
+              "purchasesCount": 0,
+              "refusalsCount": 0,
+              "purchaseRate": null,
+              "refusalRate": null,
+              "averagePriceMinor": null
+            },
+            {
+              "index": 2,
+              "fromMinor": 666666666700.0,
+              "toMinor": 1000000000000.0,
+              "upperInclusive": true,
+              "clientsCount": 0,
+              "dealsCount": 0,
+              "purchasesCount": 0,
+              "refusalsCount": 0,
+              "purchaseRate": null,
+              "refusalRate": null,
+              "averagePriceMinor": null
+            }
+          ]
         }
       ],
       "segmentSummary": [
@@ -2206,7 +3819,114 @@
           "averagePriceMinor": 200000000201
         }
       ],
+      "groupAnalyses": [
+        {
+          "code": "low",
+          "priceBins": [],
+          "summary": {
+            "code": "low",
+            "clientsCount": 0,
+            "dealsCount": 0,
+            "purchasesCount": 0,
+            "refusalsCount": 0,
+            "purchaseRate": null,
+            "refusalRate": null,
+            "averagePriceMinor": null
+          },
+          "refusalIncreaseFromMinor": null,
+          "refusalCountIncreaseFromMinor": null
+        },
+        {
+          "code": "medium",
+          "priceBins": [],
+          "summary": {
+            "code": "medium",
+            "clientsCount": 0,
+            "dealsCount": 0,
+            "purchasesCount": 0,
+            "refusalsCount": 0,
+            "purchaseRate": null,
+            "refusalRate": null,
+            "averagePriceMinor": null
+          },
+          "refusalIncreaseFromMinor": null,
+          "refusalCountIncreaseFromMinor": null
+        },
+        {
+          "code": "high",
+          "priceBins": [],
+          "summary": {
+            "code": "high",
+            "clientsCount": 0,
+            "dealsCount": 0,
+            "purchasesCount": 0,
+            "refusalsCount": 0,
+            "purchaseRate": null,
+            "refusalRate": null,
+            "averagePriceMinor": null
+          },
+          "refusalIncreaseFromMinor": null,
+          "refusalCountIncreaseFromMinor": null
+        },
+        {
+          "code": "insufficient_data",
+          "priceBins": [
+            {
+              "index": 0,
+              "fromMinor": 100.0,
+              "toMinor": 333333333400.0,
+              "upperInclusive": false,
+              "clientsCount": 4,
+              "dealsCount": 16,
+              "purchasesCount": 9,
+              "refusalsCount": 7,
+              "purchaseRate": 0.5625,
+              "refusalRate": 0.4375,
+              "averagePriceMinor": 251
+            },
+            {
+              "index": 1,
+              "fromMinor": 333333333400.0,
+              "toMinor": 666666666700.0,
+              "upperInclusive": false,
+              "clientsCount": 0,
+              "dealsCount": 0,
+              "purchasesCount": 0,
+              "refusalsCount": 0,
+              "purchaseRate": null,
+              "refusalRate": null,
+              "averagePriceMinor": null
+            },
+            {
+              "index": 2,
+              "fromMinor": 666666666700.0,
+              "toMinor": 1000000000000.0,
+              "upperInclusive": true,
+              "clientsCount": 3,
+              "dealsCount": 4,
+              "purchasesCount": 2,
+              "refusalsCount": 2,
+              "purchaseRate": 0.5,
+              "refusalRate": 0.5,
+              "averagePriceMinor": 1000000000000
+            }
+          ],
+          "summary": {
+            "code": "insufficient_data",
+            "clientsCount": 4,
+            "dealsCount": 20,
+            "purchasesCount": 11,
+            "refusalsCount": 9,
+            "purchaseRate": 0.55,
+            "refusalRate": 0.45,
+            "averagePriceMinor": 200000000201
+          },
+          "refusalIncreaseFromMinor": null,
+          "refusalCountIncreaseFromMinor": null
+        }
+      ],
       "refusalIncreaseFromMinor": null,
+      "refusalCountIncreaseFromMinor": null,
       "warnings": [
         "NO_SUPPORTED_REFUSAL_INCREASE"
       ]
@@ -3764,7 +5484,7 @@
         "currency": "RUB"
       },
       "dataRevision": 1,
-      "methodVersion": "demo-v1",
+      "methodVersion": "empirical-v2",
       "computedAt": "2026-10-17T00:00:00Z",
       "sourceDealIds": [
         "72000000-0000-4000-8000-000000000001",
@@ -3959,28 +5679,196 @@
           "code": "high",
           "score": 0.355556,
           "reason": null,
-          "dealsCount": 32
+          "dealsCount": 32,
+          "purchaseProbability": 0.5,
+          "priceProbabilities": [
+            {
+              "index": 0,
+              "fromMinor": 100.0,
+              "toMinor": 333333333400.0,
+              "upperInclusive": false,
+              "clientsCount": 1,
+              "dealsCount": 27,
+              "purchasesCount": 15,
+              "refusalsCount": 12,
+              "purchaseRate": 0.555556,
+              "refusalRate": 0.444444,
+              "averagePriceMinor": 179
+            },
+            {
+              "index": 1,
+              "fromMinor": 333333333400.0,
+              "toMinor": 666666666700.0,
+              "upperInclusive": false,
+              "clientsCount": 0,
+              "dealsCount": 0,
+              "purchasesCount": 0,
+              "refusalsCount": 0,
+              "purchaseRate": null,
+              "refusalRate": null,
+              "averagePriceMinor": null
+            },
+            {
+              "index": 2,
+              "fromMinor": 666666666700.0,
+              "toMinor": 1000000000000.0,
+              "upperInclusive": true,
+              "clientsCount": 1,
+              "dealsCount": 5,
+              "purchasesCount": 1,
+              "refusalsCount": 4,
+              "purchaseRate": 0.2,
+              "refusalRate": 0.8,
+              "averagePriceMinor": 1000000000000
+            }
+          ]
         },
         {
           "clientId": "71000000-0000-4000-8000-000000000002",
           "code": "medium",
           "score": 0.125,
           "reason": null,
-          "dealsCount": 32
+          "dealsCount": 32,
+          "purchaseProbability": 0.34375,
+          "priceProbabilities": [
+            {
+              "index": 0,
+              "fromMinor": 100.0,
+              "toMinor": 333333333400.0,
+              "upperInclusive": false,
+              "clientsCount": 1,
+              "dealsCount": 24,
+              "purchasesCount": 9,
+              "refusalsCount": 15,
+              "purchaseRate": 0.375,
+              "refusalRate": 0.625,
+              "averagePriceMinor": 301
+            },
+            {
+              "index": 1,
+              "fromMinor": 333333333400.0,
+              "toMinor": 666666666700.0,
+              "upperInclusive": false,
+              "clientsCount": 0,
+              "dealsCount": 0,
+              "purchasesCount": 0,
+              "refusalsCount": 0,
+              "purchaseRate": null,
+              "refusalRate": null,
+              "averagePriceMinor": null
+            },
+            {
+              "index": 2,
+              "fromMinor": 666666666700.0,
+              "toMinor": 1000000000000.0,
+              "upperInclusive": true,
+              "clientsCount": 1,
+              "dealsCount": 8,
+              "purchasesCount": 2,
+              "refusalsCount": 6,
+              "purchaseRate": 0.25,
+              "refusalRate": 0.75,
+              "averagePriceMinor": 1000000000000
+            }
+          ]
         },
         {
           "clientId": "71000000-0000-4000-8000-000000000003",
           "code": "insufficient_data",
           "score": null,
           "reason": "non_monotonic",
-          "dealsCount": 32
+          "dealsCount": 32,
+          "purchaseProbability": 0.53125,
+          "priceProbabilities": [
+            {
+              "index": 0,
+              "fromMinor": 100.0,
+              "toMinor": 333333333400.0,
+              "upperInclusive": false,
+              "clientsCount": 1,
+              "dealsCount": 28,
+              "purchasesCount": 14,
+              "refusalsCount": 14,
+              "purchaseRate": 0.5,
+              "refusalRate": 0.5,
+              "averagePriceMinor": 218
+            },
+            {
+              "index": 1,
+              "fromMinor": 333333333400.0,
+              "toMinor": 666666666700.0,
+              "upperInclusive": false,
+              "clientsCount": 0,
+              "dealsCount": 0,
+              "purchasesCount": 0,
+              "refusalsCount": 0,
+              "purchaseRate": null,
+              "refusalRate": null,
+              "averagePriceMinor": null
+            },
+            {
+              "index": 2,
+              "fromMinor": 666666666700.0,
+              "toMinor": 1000000000000.0,
+              "upperInclusive": true,
+              "clientsCount": 1,
+              "dealsCount": 4,
+              "purchasesCount": 3,
+              "refusalsCount": 1,
+              "purchaseRate": 0.75,
+              "refusalRate": 0.25,
+              "averagePriceMinor": 1000000000000
+            }
+          ]
         },
         {
           "clientId": "71000000-0000-4000-8000-000000000004",
           "code": "high",
           "score": 0.435897,
           "reason": null,
-          "dealsCount": 32
+          "dealsCount": 32,
+          "purchaseProbability": 0.6875,
+          "priceProbabilities": [
+            {
+              "index": 0,
+              "fromMinor": 100.0,
+              "toMinor": 333333333400.0,
+              "upperInclusive": false,
+              "clientsCount": 1,
+              "dealsCount": 26,
+              "purchasesCount": 20,
+              "refusalsCount": 6,
+              "purchaseRate": 0.769231,
+              "refusalRate": 0.230769,
+              "averagePriceMinor": 239
+            },
+            {
+              "index": 1,
+              "fromMinor": 333333333400.0,
+              "toMinor": 666666666700.0,
+              "upperInclusive": false,
+              "clientsCount": 0,
+              "dealsCount": 0,
+              "purchasesCount": 0,
+              "refusalsCount": 0,
+              "purchaseRate": null,
+              "refusalRate": null,
+              "averagePriceMinor": null
+            },
+            {
+              "index": 2,
+              "fromMinor": 666666666700.0,
+              "toMinor": 1000000000000.0,
+              "upperInclusive": true,
+              "clientsCount": 1,
+              "dealsCount": 6,
+              "purchasesCount": 2,
+              "refusalsCount": 4,
+              "purchaseRate": 0.333333,
+              "refusalRate": 0.666667,
+              "averagePriceMinor": 1000000000000
+            }
+          ]
         }
       ],
       "segmentSummary": [
@@ -4025,7 +5913,194 @@
           "averagePriceMinor": 125000000191
         }
       ],
+      "groupAnalyses": [
+        {
+          "code": "low",
+          "priceBins": [],
+          "summary": {
+            "code": "low",
+            "clientsCount": 0,
+            "dealsCount": 0,
+            "purchasesCount": 0,
+            "refusalsCount": 0,
+            "purchaseRate": null,
+            "refusalRate": null,
+            "averagePriceMinor": null
+          },
+          "refusalIncreaseFromMinor": null,
+          "refusalCountIncreaseFromMinor": null
+        },
+        {
+          "code": "medium",
+          "priceBins": [
+            {
+              "index": 0,
+              "fromMinor": 100.0,
+              "toMinor": 333333333400.0,
+              "upperInclusive": false,
+              "clientsCount": 1,
+              "dealsCount": 24,
+              "purchasesCount": 9,
+              "refusalsCount": 15,
+              "purchaseRate": 0.375,
+              "refusalRate": 0.625,
+              "averagePriceMinor": 301
+            },
+            {
+              "index": 1,
+              "fromMinor": 333333333400.0,
+              "toMinor": 666666666700.0,
+              "upperInclusive": false,
+              "clientsCount": 0,
+              "dealsCount": 0,
+              "purchasesCount": 0,
+              "refusalsCount": 0,
+              "purchaseRate": null,
+              "refusalRate": null,
+              "averagePriceMinor": null
+            },
+            {
+              "index": 2,
+              "fromMinor": 666666666700.0,
+              "toMinor": 1000000000000.0,
+              "upperInclusive": true,
+              "clientsCount": 1,
+              "dealsCount": 8,
+              "purchasesCount": 2,
+              "refusalsCount": 6,
+              "purchaseRate": 0.25,
+              "refusalRate": 0.75,
+              "averagePriceMinor": 1000000000000
+            }
+          ],
+          "summary": {
+            "code": "medium",
+            "clientsCount": 1,
+            "dealsCount": 32,
+            "purchasesCount": 11,
+            "refusalsCount": 21,
+            "purchaseRate": 0.34375,
+            "refusalRate": 0.65625,
+            "averagePriceMinor": 250000000226
+          },
+          "refusalIncreaseFromMinor": null,
+          "refusalCountIncreaseFromMinor": null
+        },
+        {
+          "code": "high",
+          "priceBins": [
+            {
+              "index": 0,
+              "fromMinor": 100.0,
+              "toMinor": 333333333400.0,
+              "upperInclusive": false,
+              "clientsCount": 2,
+              "dealsCount": 53,
+              "purchasesCount": 35,
+              "refusalsCount": 18,
+              "purchaseRate": 0.660377,
+              "refusalRate": 0.339623,
+              "averagePriceMinor": 208
+            },
+            {
+              "index": 1,
+              "fromMinor": 333333333400.0,
+              "toMinor": 666666666700.0,
+              "upperInclusive": false,
+              "clientsCount": 0,
+              "dealsCount": 0,
+              "purchasesCount": 0,
+              "refusalsCount": 0,
+              "purchaseRate": null,
+              "refusalRate": null,
+              "averagePriceMinor": null
+            },
+            {
+              "index": 2,
+              "fromMinor": 666666666700.0,
+              "toMinor": 1000000000000.0,
+              "upperInclusive": true,
+              "clientsCount": 2,
+              "dealsCount": 11,
+              "purchasesCount": 3,
+              "refusalsCount": 8,
+              "purchaseRate": 0.272727,
+              "refusalRate": 0.727273,
+              "averagePriceMinor": 1000000000000
+            }
+          ],
+          "summary": {
+            "code": "high",
+            "clientsCount": 2,
+            "dealsCount": 64,
+            "purchasesCount": 38,
+            "refusalsCount": 26,
+            "purchaseRate": 0.59375,
+            "refusalRate": 0.40625,
+            "averagePriceMinor": 171875000172
+          },
+          "refusalIncreaseFromMinor": null,
+          "refusalCountIncreaseFromMinor": null
+        },
+        {
+          "code": "insufficient_data",
+          "priceBins": [
+            {
+              "index": 0,
+              "fromMinor": 100.0,
+              "toMinor": 333333333400.0,
+              "upperInclusive": false,
+              "clientsCount": 1,
+              "dealsCount": 28,
+              "purchasesCount": 14,
+              "refusalsCount": 14,
+              "purchaseRate": 0.5,
+              "refusalRate": 0.5,
+              "averagePriceMinor": 218
+            },
+            {
+              "index": 1,
+              "fromMinor": 333333333400.0,
+              "toMinor": 666666666700.0,
+              "upperInclusive": false,
+              "clientsCount": 0,
+              "dealsCount": 0,
+              "purchasesCount": 0,
+              "refusalsCount": 0,
+              "purchaseRate": null,
+              "refusalRate": null,
+              "averagePriceMinor": null
+            },
+            {
+              "index": 2,
+              "fromMinor": 666666666700.0,
+              "toMinor": 1000000000000.0,
+              "upperInclusive": true,
+              "clientsCount": 1,
+              "dealsCount": 4,
+              "purchasesCount": 3,
+              "refusalsCount": 1,
+              "purchaseRate": 0.75,
+              "refusalRate": 0.25,
+              "averagePriceMinor": 1000000000000
+            }
+          ],
+          "summary": {
+            "code": "insufficient_data",
+            "clientsCount": 1,
+            "dealsCount": 32,
+            "purchasesCount": 17,
+            "refusalsCount": 15,
+            "purchaseRate": 0.53125,
+            "refusalRate": 0.46875,
+            "averagePriceMinor": 125000000191
+          },
+          "refusalIncreaseFromMinor": null,
+          "refusalCountIncreaseFromMinor": null
+        }
+      ],
       "refusalIncreaseFromMinor": null,
+      "refusalCountIncreaseFromMinor": null,
       "warnings": [
         "NO_SUPPORTED_REFUSAL_INCREASE"
       ]
@@ -10047,7 +12122,7 @@
         "currency": "RUB"
       },
       "dataRevision": 1,
-      "methodVersion": "demo-v1",
+      "methodVersion": "empirical-v2",
       "computedAt": "2026-10-17T00:00:00Z",
       "sourceDealIds": [
         "72000000-0000-4000-8000-000000000001",
@@ -10614,28 +12689,196 @@
           "code": "low",
           "score": 0.004854,
           "reason": null,
-          "dealsCount": 125
+          "dealsCount": 125,
+          "purchaseProbability": 0.504,
+          "priceProbabilities": [
+            {
+              "index": 0,
+              "fromMinor": 100.0,
+              "toMinor": 333333333400.0,
+              "upperInclusive": false,
+              "clientsCount": 1,
+              "dealsCount": 103,
+              "purchasesCount": 52,
+              "refusalsCount": 51,
+              "purchaseRate": 0.504854,
+              "refusalRate": 0.495146,
+              "averagePriceMinor": 226
+            },
+            {
+              "index": 1,
+              "fromMinor": 333333333400.0,
+              "toMinor": 666666666700.0,
+              "upperInclusive": false,
+              "clientsCount": 0,
+              "dealsCount": 0,
+              "purchasesCount": 0,
+              "refusalsCount": 0,
+              "purchaseRate": null,
+              "refusalRate": null,
+              "averagePriceMinor": null
+            },
+            {
+              "index": 2,
+              "fromMinor": 666666666700.0,
+              "toMinor": 1000000000000.0,
+              "upperInclusive": true,
+              "clientsCount": 1,
+              "dealsCount": 22,
+              "purchasesCount": 11,
+              "refusalsCount": 11,
+              "purchaseRate": 0.5,
+              "refusalRate": 0.5,
+              "averagePriceMinor": 1000000000000
+            }
+          ]
         },
         {
           "clientId": "71000000-0000-4000-8000-000000000002",
           "code": "medium",
           "score": 0.238747,
           "reason": null,
-          "dealsCount": 125
+          "dealsCount": 125,
+          "purchaseProbability": 0.424,
+          "priceProbabilities": [
+            {
+              "index": 0,
+              "fromMinor": 100.0,
+              "toMinor": 333333333400.0,
+              "upperInclusive": false,
+              "clientsCount": 1,
+              "dealsCount": 103,
+              "purchasesCount": 48,
+              "refusalsCount": 55,
+              "purchaseRate": 0.466019,
+              "refusalRate": 0.533981,
+              "averagePriceMinor": 229
+            },
+            {
+              "index": 1,
+              "fromMinor": 333333333400.0,
+              "toMinor": 666666666700.0,
+              "upperInclusive": false,
+              "clientsCount": 0,
+              "dealsCount": 0,
+              "purchasesCount": 0,
+              "refusalsCount": 0,
+              "purchaseRate": null,
+              "refusalRate": null,
+              "averagePriceMinor": null
+            },
+            {
+              "index": 2,
+              "fromMinor": 666666666700.0,
+              "toMinor": 1000000000000.0,
+              "upperInclusive": true,
+              "clientsCount": 1,
+              "dealsCount": 22,
+              "purchasesCount": 5,
+              "refusalsCount": 17,
+              "purchaseRate": 0.227273,
+              "refusalRate": 0.772727,
+              "averagePriceMinor": 1000000000000
+            }
+          ]
         },
         {
           "clientId": "71000000-0000-4000-8000-000000000003",
           "code": "low",
           "score": 0.005051,
           "reason": null,
-          "dealsCount": 125
+          "dealsCount": 125,
+          "purchaseProbability": 0.504,
+          "priceProbabilities": [
+            {
+              "index": 0,
+              "fromMinor": 100.0,
+              "toMinor": 333333333400.0,
+              "upperInclusive": false,
+              "clientsCount": 1,
+              "dealsCount": 99,
+              "purchasesCount": 50,
+              "refusalsCount": 49,
+              "purchaseRate": 0.505051,
+              "refusalRate": 0.494949,
+              "averagePriceMinor": 213
+            },
+            {
+              "index": 1,
+              "fromMinor": 333333333400.0,
+              "toMinor": 666666666700.0,
+              "upperInclusive": false,
+              "clientsCount": 0,
+              "dealsCount": 0,
+              "purchasesCount": 0,
+              "refusalsCount": 0,
+              "purchaseRate": null,
+              "refusalRate": null,
+              "averagePriceMinor": null
+            },
+            {
+              "index": 2,
+              "fromMinor": 666666666700.0,
+              "toMinor": 1000000000000.0,
+              "upperInclusive": true,
+              "clientsCount": 1,
+              "dealsCount": 26,
+              "purchasesCount": 13,
+              "refusalsCount": 13,
+              "purchaseRate": 0.5,
+              "refusalRate": 0.5,
+              "averagePriceMinor": 1000000000000
+            }
+          ]
         },
         {
           "clientId": "71000000-0000-4000-8000-000000000004",
           "code": "insufficient_data",
           "score": null,
           "reason": "non_monotonic",
-          "dealsCount": 125
+          "dealsCount": 125,
+          "purchaseProbability": 0.472,
+          "priceProbabilities": [
+            {
+              "index": 0,
+              "fromMinor": 100.0,
+              "toMinor": 333333333400.0,
+              "upperInclusive": false,
+              "clientsCount": 1,
+              "dealsCount": 97,
+              "purchasesCount": 43,
+              "refusalsCount": 54,
+              "purchaseRate": 0.443299,
+              "refusalRate": 0.556701,
+              "averagePriceMinor": 231
+            },
+            {
+              "index": 1,
+              "fromMinor": 333333333400.0,
+              "toMinor": 666666666700.0,
+              "upperInclusive": false,
+              "clientsCount": 0,
+              "dealsCount": 0,
+              "purchasesCount": 0,
+              "refusalsCount": 0,
+              "purchaseRate": null,
+              "refusalRate": null,
+              "averagePriceMinor": null
+            },
+            {
+              "index": 2,
+              "fromMinor": 666666666700.0,
+              "toMinor": 1000000000000.0,
+              "upperInclusive": true,
+              "clientsCount": 1,
+              "dealsCount": 28,
+              "purchasesCount": 16,
+              "refusalsCount": 12,
+              "purchaseRate": 0.571429,
+              "refusalRate": 0.428571,
+              "averagePriceMinor": 1000000000000
+            }
+          ]
         }
       ],
       "segmentSummary": [
@@ -10680,7 +12923,194 @@
           "averagePriceMinor": 224000000179
         }
       ],
+      "groupAnalyses": [
+        {
+          "code": "low",
+          "priceBins": [
+            {
+              "index": 0,
+              "fromMinor": 100.0,
+              "toMinor": 333333333400.0,
+              "upperInclusive": false,
+              "clientsCount": 2,
+              "dealsCount": 202,
+              "purchasesCount": 102,
+              "refusalsCount": 100,
+              "purchaseRate": 0.50495,
+              "refusalRate": 0.49505,
+              "averagePriceMinor": 220
+            },
+            {
+              "index": 1,
+              "fromMinor": 333333333400.0,
+              "toMinor": 666666666700.0,
+              "upperInclusive": false,
+              "clientsCount": 0,
+              "dealsCount": 0,
+              "purchasesCount": 0,
+              "refusalsCount": 0,
+              "purchaseRate": null,
+              "refusalRate": null,
+              "averagePriceMinor": null
+            },
+            {
+              "index": 2,
+              "fromMinor": 666666666700.0,
+              "toMinor": 1000000000000.0,
+              "upperInclusive": true,
+              "clientsCount": 2,
+              "dealsCount": 48,
+              "purchasesCount": 24,
+              "refusalsCount": 24,
+              "purchaseRate": 0.5,
+              "refusalRate": 0.5,
+              "averagePriceMinor": 1000000000000
+            }
+          ],
+          "summary": {
+            "code": "low",
+            "clientsCount": 2,
+            "dealsCount": 250,
+            "purchasesCount": 126,
+            "refusalsCount": 124,
+            "purchaseRate": 0.504,
+            "refusalRate": 0.496,
+            "averagePriceMinor": 192000000177
+          },
+          "refusalIncreaseFromMinor": null,
+          "refusalCountIncreaseFromMinor": null
+        },
+        {
+          "code": "medium",
+          "priceBins": [
+            {
+              "index": 0,
+              "fromMinor": 100.0,
+              "toMinor": 333333333400.0,
+              "upperInclusive": false,
+              "clientsCount": 1,
+              "dealsCount": 103,
+              "purchasesCount": 48,
+              "refusalsCount": 55,
+              "purchaseRate": 0.466019,
+              "refusalRate": 0.533981,
+              "averagePriceMinor": 229
+            },
+            {
+              "index": 1,
+              "fromMinor": 333333333400.0,
+              "toMinor": 666666666700.0,
+              "upperInclusive": false,
+              "clientsCount": 0,
+              "dealsCount": 0,
+              "purchasesCount": 0,
+              "refusalsCount": 0,
+              "purchaseRate": null,
+              "refusalRate": null,
+              "averagePriceMinor": null
+            },
+            {
+              "index": 2,
+              "fromMinor": 666666666700.0,
+              "toMinor": 1000000000000.0,
+              "upperInclusive": true,
+              "clientsCount": 1,
+              "dealsCount": 22,
+              "purchasesCount": 5,
+              "refusalsCount": 17,
+              "purchaseRate": 0.227273,
+              "refusalRate": 0.772727,
+              "averagePriceMinor": 1000000000000
+            }
+          ],
+          "summary": {
+            "code": "medium",
+            "clientsCount": 1,
+            "dealsCount": 125,
+            "purchasesCount": 53,
+            "refusalsCount": 72,
+            "purchaseRate": 0.424,
+            "refusalRate": 0.576,
+            "averagePriceMinor": 176000000189
+          },
+          "refusalIncreaseFromMinor": null,
+          "refusalCountIncreaseFromMinor": null
+        },
+        {
+          "code": "high",
+          "priceBins": [],
+          "summary": {
+            "code": "high",
+            "clientsCount": 0,
+            "dealsCount": 0,
+            "purchasesCount": 0,
+            "refusalsCount": 0,
+            "purchaseRate": null,
+            "refusalRate": null,
+            "averagePriceMinor": null
+          },
+          "refusalIncreaseFromMinor": null,
+          "refusalCountIncreaseFromMinor": null
+        },
+        {
+          "code": "insufficient_data",
+          "priceBins": [
+            {
+              "index": 0,
+              "fromMinor": 100.0,
+              "toMinor": 333333333400.0,
+              "upperInclusive": false,
+              "clientsCount": 1,
+              "dealsCount": 97,
+              "purchasesCount": 43,
+              "refusalsCount": 54,
+              "purchaseRate": 0.443299,
+              "refusalRate": 0.556701,
+              "averagePriceMinor": 231
+            },
+            {
+              "index": 1,
+              "fromMinor": 333333333400.0,
+              "toMinor": 666666666700.0,
+              "upperInclusive": false,
+              "clientsCount": 0,
+              "dealsCount": 0,
+              "purchasesCount": 0,
+              "refusalsCount": 0,
+              "purchaseRate": null,
+              "refusalRate": null,
+              "averagePriceMinor": null
+            },
+            {
+              "index": 2,
+              "fromMinor": 666666666700.0,
+              "toMinor": 1000000000000.0,
+              "upperInclusive": true,
+              "clientsCount": 1,
+              "dealsCount": 28,
+              "purchasesCount": 16,
+              "refusalsCount": 12,
+              "purchaseRate": 0.571429,
+              "refusalRate": 0.428571,
+              "averagePriceMinor": 1000000000000
+            }
+          ],
+          "summary": {
+            "code": "insufficient_data",
+            "clientsCount": 1,
+            "dealsCount": 125,
+            "purchasesCount": 59,
+            "refusalsCount": 66,
+            "purchaseRate": 0.472,
+            "refusalRate": 0.528,
+            "averagePriceMinor": 224000000179
+          },
+          "refusalIncreaseFromMinor": null,
+          "refusalCountIncreaseFromMinor": null
+        }
+      ],
       "refusalIncreaseFromMinor": null,
+      "refusalCountIncreaseFromMinor": null,
       "warnings": [
         "NO_SUPPORTED_REFUSAL_INCREASE"
       ]
@@ -12238,7 +14668,7 @@
         "currency": "RUB"
       },
       "dataRevision": 1,
-      "methodVersion": "demo-v1",
+      "methodVersion": "empirical-v2",
       "computedAt": "2026-10-17T00:00:00Z",
       "sourceDealIds": [
         "72000000-0000-4000-8000-000000000001",
@@ -12407,7 +14837,23 @@
           "code": "insufficient_data",
           "score": null,
           "reason": "single_price",
-          "dealsCount": 128
+          "dealsCount": 128,
+          "purchaseProbability": 0.007813,
+          "priceProbabilities": [
+            {
+              "index": 0,
+              "fromMinor": 1000000.0,
+              "toMinor": 1000000.0,
+              "upperInclusive": true,
+              "clientsCount": 1,
+              "dealsCount": 128,
+              "purchasesCount": 1,
+              "refusalsCount": 127,
+              "purchaseRate": 0.007813,
+              "refusalRate": 0.992188,
+              "averagePriceMinor": 1000000
+            }
+          ]
         }
       ],
       "segmentSummary": [
@@ -12452,7 +14898,88 @@
           "averagePriceMinor": 1000000
         }
       ],
+      "groupAnalyses": [
+        {
+          "code": "low",
+          "priceBins": [],
+          "summary": {
+            "code": "low",
+            "clientsCount": 0,
+            "dealsCount": 0,
+            "purchasesCount": 0,
+            "refusalsCount": 0,
+            "purchaseRate": null,
+            "refusalRate": null,
+            "averagePriceMinor": null
+          },
+          "refusalIncreaseFromMinor": null,
+          "refusalCountIncreaseFromMinor": null
+        },
+        {
+          "code": "medium",
+          "priceBins": [],
+          "summary": {
+            "code": "medium",
+            "clientsCount": 0,
+            "dealsCount": 0,
+            "purchasesCount": 0,
+            "refusalsCount": 0,
+            "purchaseRate": null,
+            "refusalRate": null,
+            "averagePriceMinor": null
+          },
+          "refusalIncreaseFromMinor": null,
+          "refusalCountIncreaseFromMinor": null
+        },
+        {
+          "code": "high",
+          "priceBins": [],
+          "summary": {
+            "code": "high",
+            "clientsCount": 0,
+            "dealsCount": 0,
+            "purchasesCount": 0,
+            "refusalsCount": 0,
+            "purchaseRate": null,
+            "refusalRate": null,
+            "averagePriceMinor": null
+          },
+          "refusalIncreaseFromMinor": null,
+          "refusalCountIncreaseFromMinor": null
+        },
+        {
+          "code": "insufficient_data",
+          "priceBins": [
+            {
+              "index": 0,
+              "fromMinor": 1000000.0,
+              "toMinor": 1000000.0,
+              "upperInclusive": true,
+              "clientsCount": 1,
+              "dealsCount": 128,
+              "purchasesCount": 1,
+              "refusalsCount": 127,
+              "purchaseRate": 0.007813,
+              "refusalRate": 0.992188,
+              "averagePriceMinor": 1000000
+            }
+          ],
+          "summary": {
+            "code": "insufficient_data",
+            "clientsCount": 1,
+            "dealsCount": 128,
+            "purchasesCount": 1,
+            "refusalsCount": 127,
+            "purchaseRate": 0.007813,
+            "refusalRate": 0.992188,
+            "averagePriceMinor": 1000000
+          },
+          "refusalIncreaseFromMinor": null,
+          "refusalCountIncreaseFromMinor": null
+        }
+      ],
       "refusalIncreaseFromMinor": null,
+      "refusalCountIncreaseFromMinor": null,
       "warnings": [
         "SINGLE_PRICE",
         "NO_SUPPORTED_REFUSAL_INCREASE"

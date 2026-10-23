@@ -17,7 +17,7 @@ export function AnalysisSources(){
     try{
       const result:Deal[]=[];
       for(let offset=0;;offset+=100){
-        const response=await gateway.listDeals({...analysis.scope,offset,limit:100});
+        const response=await gateway.analysisSources(analysis.id,{offset,limit:100});
         if(response.dataRevision!==analysis.dataRevision)throw Error('Исходные данные изменились. Обновите анализ.');
         result.push(...response.items);
         if(offset+response.items.length>=response.total)break;

@@ -1,0 +1,3 @@
+import {usePricing} from './Provider';
+import {money,percent} from './format';
+export function SummaryMetrics(){const {data}=usePricing();if(!data)return null;const m=data.analysis.summary;return <div className="metrics">{[['Клиенты всего',data.clients.length],['Клиенты в выборке',m.clientsCount],['Всего сделок',m.dealsCount],['Средняя цена',money(m.averagePriceMinor)],['Покупки',m.purchasesCount],['Отказы',m.refusalsCount],['Доля покупок',percent(m.purchaseRate)],['Доля отказов',percent(m.refusalRate)]].map(([name,value])=><section className="metric" key={name}><span>{name}</span><strong>{value}</strong></section>)}</div>;}

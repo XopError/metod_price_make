@@ -4,7 +4,8 @@ import sys
 
 from sqlalchemy import Column, Integer, MetaData, Table, inspect, select
 
-from .database import Base, Database, Product, Revision, Segment
+from .database import (Base, Database, Product, Revision, Segment, Client, Deal,
+                       DealVersion, AnalysisRun, Idempotency, deal_dto)
 
 DEFAULT_URL = 'postgresql+psycopg://pricing:pricing@127.0.0.1:5441/pricing'
 PRODUCTS = [('service-package-a', 'Пакет услуг A'), ('service-package-b', 'Пакет услуг B')]
@@ -18,13 +19,38 @@ def upgrade(engine):
             connection.exec_driver_sql('SELECT pg_advisory_xact_lock(742103)')
         version = Table('schema_migrations', MetaData(), Column('version', Integer, primary_key=True))
         version.create(connection, checkfirst=True)
-        if connection.scalar(select(version.c.version).where(version.c.version == 1)):
-            return
-        Base.metadata.create_all(connection)
-        connection.execute(Revision.__table__.insert().values(id=1, revision=0))
-        connection.execute(Product.__table__.insert(), [dict(key=key, name=name) for key, name in PRODUCTS])
-        connection.execute(Segment.__table__.insert(), [dict(code=code, name=name) for code, name in SEGMENTS])
-        connection.execute(version.insert().values(version=1))
+        if not connection.scalar(select(version.c.version).where(version.c.version == 1)):
+            Base.metadata.create_all(connection)
+            connection.execute(Revision.__table__.insert().values(id=1, revision=0))
+            connection.execute(Product.__table__.insert(), [dict(key=key, name=name) for key, name in PRODUCTS])
+            connection.execute(Segment.__table__.insert(), [dict(code=code, name=name) for code, name in SEGMENTS])
+            connection.execute(version.insert().values(version=1))
+        if not connection.scalar(select(version.c.version).where(version.c.version == 2)):
+            from types import SimpleNamespace
+            additions = {
+                'clients': [('search_name', "VARCHAR(360) NOT NULL DEFAULT ''")],
+                'deals': [('version','INTEGER NOT NULL DEFAULT 1'), ('is_deleted','BOOLEAN NOT NULL DEFAULT FALSE'), ('updated_at','TIMESTAMP')],
+                'idempotency_requests': [('response_json','JSON')],
+                'analysis_runs': [('source_snapshot_json','JSON')],
+            }
+            for table, columns in additions.items():
+                existing = {column['name'] for column in inspect(connection).get_columns(table)}
+                for name, definition in columns:
+                    if name not in existing:
+                        connection.exec_driver_sql(f'ALTER TABLE {table} ADD COLUMN {name} {definition}')
+            Base.metadata.create_all(connection)
+            for row in connection.execute(select(Client.__table__)).mappings().all():
+                connection.execute(Client.__table__.update().where(Client.id==row['id']).values(search_name=row['display_name'].casefold()))
+            snapshots = {}
+            for row in connection.execute(select(Deal.__table__)).mappings().all():
+                dto=deal_dto(SimpleNamespace(**row));snapshots[row['id']]=dto
+                connection.execute(DealVersion.__table__.insert().values(deal_id=row['id'],version=row['version'],action='migration',changed_at=row['created_at'],snapshot_json=dto))
+            for row in connection.execute(select(AnalysisRun.__table__)).mappings().all():
+                sources=[snapshots[key] for key in row['result_json']['sourceDealIds'] if key in snapshots]
+                connection.execute(AnalysisRun.__table__.update().where(AnalysisRun.id==row['id']).values(source_snapshot_json=sources))
+            for row in connection.execute(select(Idempotency.__table__)).mappings().all():
+                connection.execute(Idempotency.__table__.update().where(Idempotency.key==row['key']).values(response_json=dict(deal=snapshots[row['deal_id']],dataRevision=row['response_revision'])))
+            connection.execute(version.insert().values(version=2))
 
 
 def downgrade(engine):

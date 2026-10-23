@@ -5,7 +5,7 @@ from pathlib import Path
 from threading import RLock
 from uuid import uuid4
 
-from sqlalchemy import (BigInteger, CheckConstraint, Date, DateTime, ForeignKey,
+from sqlalchemy import (BigInteger, Boolean, CheckConstraint, Date, DateTime, ForeignKey,
                         Index, Integer, JSON, String, UniqueConstraint, Uuid,
                         create_engine, event, select)
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column
@@ -20,6 +20,7 @@ class Client(Base):
     __tablename__ = 'clients'
     id: Mapped[str] = mapped_column(Uuid(as_uuid=False), primary_key=True)
     display_name: Mapped[str] = mapped_column(String(120))
+    search_name: Mapped[str] = mapped_column(String(360), default='', server_default='', index=True)
 
 
 class Product(Base):
@@ -40,6 +41,9 @@ class Deal(Base):
     occurred_on: Mapped[datetime] = mapped_column(Date)
     comment: Mapped[str] = mapped_column(String(1000), default='')
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    updated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    version: Mapped[int] = mapped_column(Integer, default=1, server_default='1')
+    is_deleted: Mapped[bool] = mapped_column(Boolean, default=False, server_default='false', index=True)
     __table_args__ = (
         CheckConstraint('price_minor BETWEEN 1 AND 1000000000000'),
         CheckConstraint('term_months BETWEEN 1 AND 120'),
@@ -63,6 +67,25 @@ class Idempotency(Base):
     payload_hash: Mapped[str] = mapped_column(String(64))
     deal_id: Mapped[str] = mapped_column(ForeignKey('deals.id'))
     response_revision: Mapped[int] = mapped_column(BigInteger)
+    response_json: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+
+
+class DealVersion(Base):
+    __tablename__ = 'deal_versions'
+    deal_id: Mapped[str] = mapped_column(ForeignKey('deals.id'), primary_key=True)
+    version: Mapped[int] = mapped_column(Integer, primary_key=True)
+    action: Mapped[str] = mapped_column(String(20))
+    changed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    snapshot_json: Mapped[dict] = mapped_column(JSON)
+
+
+class AuditEvent(Base):
+    __tablename__ = 'audit_events'
+    id: Mapped[str] = mapped_column(Uuid(as_uuid=False), primary_key=True)
+    action: Mapped[str] = mapped_column(String(40))
+    entity_id: Mapped[str] = mapped_column(String(64))
+    data_revision: Mapped[int] = mapped_column(BigInteger)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
 
 
 class AnalysisRun(Base):
@@ -72,6 +95,7 @@ class AnalysisRun(Base):
     data_revision: Mapped[int] = mapped_column(BigInteger)
     method_version: Mapped[str] = mapped_column(String(30))
     result_json: Mapped[dict] = mapped_column(JSON)
+    source_snapshot_json: Mapped[list | None] = mapped_column(JSON, nullable=True)
     __table_args__ = (UniqueConstraint('scope_key', 'data_revision', 'method_version'),)
 
 
@@ -105,7 +129,9 @@ def deal_dto(row):
     return dict(id=row.id, clientId=row.client_id, productKey=row.product_key,
                 termMonths=row.term_months, currency=row.currency, priceMinor=row.price_minor,
                 outcome=row.outcome, occurredOn=row.occurred_on.isoformat(),
-                comment=row.comment, createdAt=created.isoformat().replace('+00:00', 'Z'))
+                comment=row.comment, createdAt=created.isoformat().replace('+00:00', 'Z'),
+                version=row.version or 1,
+                updatedAt=(row.updated_at or created).replace(tzinfo=timezone.utc).isoformat().replace('+00:00', 'Z'))
 
 
 class Database:
@@ -113,6 +139,10 @@ class Database:
         options = {'connect_args': {'check_same_thread': False}} if url.startswith('sqlite') else {'isolation_level': 'REPEATABLE READ', 'pool_pre_ping': True}
         self.engine = create_engine(url, **options)
         self.write_lock = RLock()
+        from collections import OrderedDict
+        self.analysis_cache = OrderedDict()
+        self.cache_lock = RLock()
+        self.product_keys = set()
         if url.startswith('sqlite'):
             @event.listens_for(self.engine, 'connect')
             def sqlite_fk(connection, _):
@@ -134,6 +164,8 @@ class Database:
     def initialize(self, seed=False):
         from .migrate import upgrade
         upgrade(self.engine)
+        with self.read() as session:
+            self.product_keys = set(session.scalars(select(Product.key)))
         if seed:
             for attempt in range(5):
                 try:
@@ -150,18 +182,21 @@ class Database:
             if session.scalar(select(Client.id).limit(1)):
                 return
             for row in fixture['clients']:
-                session.add(Client(id=row['id'], display_name=row['displayName']))
+                session.add(Client(id=row['id'], display_name=row['displayName'], search_name=row['displayName'].casefold()))
             session.flush()
             for row in fixture['deals']:
                 parsed = DealCreate.model_validate({k: v for k, v in row.items() if k not in ('id', 'createdAt')})
-                session.add(Deal(id=row['id'], **parsed.model_dump(exclude={'client_id'}), client_id=str(parsed.client_id), created_at=datetime.fromisoformat(row['createdAt'].replace('Z', '+00:00'))))
+                deal = Deal(id=row['id'], **parsed.model_dump(exclude={'client_id'}), client_id=str(parsed.client_id), created_at=datetime.fromisoformat(row['createdAt'].replace('Z', '+00:00')), version=1, is_deleted=False)
+                session.add(deal)
+                session.flush()
+                session.add(DealVersion(deal_id=deal.id,version=1,action='seed',changed_at=deal.created_at,snapshot_json=deal_dto(deal)))
             revision.revision += 1
 
     def snapshot(self, scope):
         with self.read() as session:
             revision = session.get(Revision, 1).revision
             statement = select(Deal).where(Deal.product_key == scope.product_key,
-                Deal.term_months == scope.term_months, Deal.currency == scope.currency)
+                Deal.term_months == scope.term_months, Deal.currency == scope.currency, Deal.is_deleted.is_(False))
             if scope.date_from:
                 statement = statement.where(Deal.occurred_on >= scope.date_from)
             if scope.date_to:

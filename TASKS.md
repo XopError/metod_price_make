@@ -29,10 +29,10 @@ XopError: #1, #3 и закрытый дубликат #6 оставлены бе
 
 | Участник | Файлов |
 | --- | --- |
-| alekstur | 17 |
-| mkirillr | 7 |
-| egorfedorov-dev | 8 |
-| yrikk455-hash | 41 |
+| alekstur | 23 |
+| mkirillr | 8 |
+| egorfedorov-dev | 12 |
+| yrikk455-hash | 52 |
 | XopError | 13 |
 
 Проверить покрытие: `python handoff.py --check`. Создать отдельные архивы: `python handoff.py --export ../participant-packs`. Архив каждого содержит только его файлы с исходными путями; объединение пяти архивов даёт весь продукт. В пакет не попадают базы, сертификаты, ключи, зависимости и .git.

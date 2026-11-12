@@ -3,7 +3,7 @@
 React + TypeScript + Vite → PricingProvider → HttpGateway → FastAPI → PostgreSQL.
 DemoGateway реализует тот же интерфейс в памяти. Авторизации нет.
 
-Точные типы: [frontend/contracts.ts](../frontend/contracts.ts). Проверка запросов: [backend/schemas.py](../backend/schemas.py). Интерактивная схема: /docs API.
+Точные типы: [frontend/src/domain/contracts.ts](../frontend/src/domain/contracts.ts). Проверка запросов: [backend/common/schemas.py](../backend/common/schemas.py). Интерактивная схема: /docs API.
 
 - id — UUID. Цена priceMinor — целое число копеек, 1..10¹². Валюта RUB.
 - Scope: productKey, termMonths (1..120), currency, необязательные dateFrom/dateTo.

@@ -43,7 +43,7 @@
 
 Машиночитаемые результаты: [10 000 сделок](load-test-10000.json), [HTTPS](load-test-https-final.json), [смешанный сценарий](load-test-mixed.json). Старые load-test-http/https.json оставлены как исторические отчёты; их поле latency1to3msPassed устарело и не является критерием приёмки.
 
-Повторить чистое чтение: `python -m backend.load_test --base http://127.0.0.1:8001 --rps 100 --seconds 10`. Данные генерирует `backend.benchmark_data` только в пустой базе pricing_test_load. `backend.load_mixed` рассчитан на этот отдельный стенд по адресу 127.0.0.1:8001.
+Повторить чистое чтение: `python -m backend.scripts.load_test --base http://127.0.0.1:8001 --rps 100 --seconds 10`. Данные генерирует `backend.scripts.benchmark_data` только в пустой базе pricing_test_load. `backend.scripts.load_mixed` рассчитан на этот отдельный стенд по адресу 127.0.0.1:8001.
 
 ## Осталось согласовать
 

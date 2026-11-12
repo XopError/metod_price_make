@@ -7,5 +7,5 @@
 | 11 / #15 — интеграция сегментации | Алгоритм #3 и сделки | Уникальные клиенты по сегментам, сохранённые результаты |
 | 12 / #7 — зависимость от цены | Сделки Scope / группы | Диапазоны, доли покупок, рост количества и доли отказов |
 
-Файлы: backend/database.py, migrate.py, analytics.py, fixture.json; frontend/analytics.ts, fixture.json. Полный список — OWNERSHIP.json.
+Файлы: `backend/storage/`, `backend/modules/analytics/calculation.py`, `backend/modules/analytics/service.py`, `frontend/src/domain/analytics.ts`, `frontend/src/data/fixture.json`. Полный список — OWNERSHIP.json.
 Проверка: суммы по диапазонам и группам сходятся; исходники расчёта сохраняются при CRUD. Алгоритм и Issues XopError остаются за ним.

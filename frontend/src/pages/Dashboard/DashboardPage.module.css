@@ -1,0 +1,8 @@
+.segmentList{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:18px 0}
+.segmentList>div{border-left:2px solid #dce5eb;padding-left:12px}
+.segmentList strong{display:block;font-size:25px;font-weight:500}
+.segmentList span{font-size:13px}
+
+@media (max-width: 850px) {
+  .segmentList{grid-template-columns:repeat(2,1fr)}
+}

@@ -7,5 +7,5 @@
 | 15 / #18 — интеграция | React, FastAPI, PostgreSQL | Docker, HTTPS, полный сценарий CRUD → анализ → UI |
 | 16 / #19 — тесты | ФТ/НФТ и модули | Тесты, замеры 100 rps, отчёт соответствия |
 
-Файлы: backend/main.py, schemas.py, errors.py, test_*.py, load_*.py; frontend/validation.ts, тесты; Docker и отчёт. Полный список — OWNERSHIP.json.
+Файлы: `backend/main.py`, `backend/api/`, `backend/common/`, `backend/tests/`, `backend/scripts/`, `frontend/src/domain/validation.ts`, `frontend/tests/`, Docker и отчёт. Полный список — OWNERSHIP.json.
 Проверка: ошибочный запрос не останавливает приложение; данные сохраняются при перезапуске. Время измеряется для трёх эндпойнтов; допустимый порог пока не задан.

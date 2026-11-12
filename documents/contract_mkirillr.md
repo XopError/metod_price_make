@@ -7,5 +7,5 @@
 | 7 / #12 — показатели | Корректные сделки Scope | Количество, покупки/отказы, доли, средняя цена; данные для чувствительности |
 | 8 / #13 — пересчёт | Успешное изменение данных | Новая ревизия, обновление аналитики и интерфейса |
 
-Файлы: backend/deals.py, metrics.py; frontend/DealForm, Provider, gateway, metrics. Полный список — OWNERSHIP.json.
+Файлы: `backend/modules/sales/service.py`, `backend/modules/analytics/metrics.py`, `frontend/src/pages/Deals/DealForm.tsx`, `frontend/src/app/Provider.tsx`, `frontend/src/data/gateway.ts`, `frontend/src/domain/metrics.ts`. Полный список — OWNERSHIP.json.
 Проверка: транзакции атомарны; неверный ввод не меняет данные; повтор создания возвращает исходный ответ даже после редактирования. UI обновляется сразу после записи, при фокусе и раз в 10 секунд.

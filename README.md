@@ -4,6 +4,13 @@
 
 React + TypeScript + Vite; FastAPI + PostgreSQL; графики Plotly. Реализованы главная, создание клиентов, добавление/изменение/удаление сделок с историей, фильтры, сортировка, сегменты, ценовые диапазоны и сравнения.
 
+## Структура проекта
+
+- `backend/main.py` собирает одно приложение FastAPI. В `backend/modules/` три модуля: `sales` (клиенты, пакеты и сделки), `analytics` (расчёты, сегменты и сравнения) и `audit` (журнал действий). У каждого модуля свои маршруты и прикладная логика.
+- `backend/storage/` содержит модели PostgreSQL, общие транзакции и миграции. Сделки записывают события журнала в той же транзакции. Для фильтра по сегменту приложение передаёт модулю сделок функцию чтения аналитики.
+- `backend/tests/` содержит автоматические тесты, а `backend/scripts/` — инструменты проверки нагрузки и сверки расчётов. Эти каталоги не входят в образ API.
+- `frontend/src/pages/` содержит страницы `Dashboard`, `Deals`, `Analytics` и `Segments`. В каждой папке лежат компонент страницы и файл `.module.css`. Общие компоненты находятся в `src/components/`, состояние приложения — в `src/app/`, доступ к данным — в `src/data/`, типы и расчёты деморежима — в `src/domain/`. Тесты находятся в `frontend/tests/`.
+
 ## Запуск
 
 Из корня репозитория:
@@ -18,7 +25,7 @@ docker compose up --build -d
 
 Миграции выполняются при запуске. Синтетический набор загружается один раз в пустую БД (`SEED_DEMO=true`). Порты доступны только на 127.0.0.1.
 
-Начальный набор — **4 вымышленных клиента и 24 предложения** из `backend/fixture.json`. Это учебные данные, а не продажи заказчика. При проверках через интерфейс Codex добавил ещё две синтетические сделки: отказ за 15 500,30 ₽ для пакета A и покупку за 11 500,45 ₽ для пакета B. В серверном режиме они сохраняются в PostgreSQL после перезапуска контейнеров.
+Начальный набор — **4 вымышленных клиента и 24 предложения** из `backend/storage/fixture.json`. Это учебные данные, а не продажи заказчика. При проверках через интерфейс Codex добавил ещё две синтетические сделки: отказ за 15 500,30 ₽ для пакета A и покупку за 11 500,45 ₽ для пакета B. В серверном режиме они сохраняются в PostgreSQL после перезапуска контейнеров.
 
 Источник **Демо** хранит данные в памяти и сбрасывается при перезагрузке; **Сервер** сохраняет в PostgreSQL. Кнопка «Показать» применяет пакет/срок/период. Фильтры таблицы не меняют знаменатели аналитики.
 
@@ -56,7 +63,7 @@ python -m venv .venv
 
 ```sh
 python -m pip install -r backend/requirements.lock
-python -m backend.migrate
+python -m backend.storage.migrate
 uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
@@ -73,8 +80,8 @@ npm run dev
 ## Проверки
 
 ```sh
-python -m pytest backend -q
-python -m backend.export_parity
+python -m pytest backend/tests -q
+python -m backend.scripts.export_parity
 cd frontend
 npm test
 npm run parity
@@ -88,7 +95,7 @@ npm run build
 Повторить проверку нагрузки с установленными Python-зависимостями:
 
 ```sh
-python -m backend.load_test --base https://localhost:8443 --ca ./pricing-local-ca.crt --rps 100 --seconds 10 --endpoints dashboard,analytics,deals --output load-test.json
+python -m backend.scripts.load_test --base https://localhost:8443 --ca ./pricing-local-ca.crt --rps 100 --seconds 10 --endpoints dashboard,analytics,deals --output load-test.json
 ```
 
 Это тест GET-запросов с прогретыми расчётами. Подробности и границы результата: [проверка требований](documents/acceptance.md).

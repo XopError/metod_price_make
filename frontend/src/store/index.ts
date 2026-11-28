@@ -23,7 +23,9 @@ export function createPricingStore(options: {
     reducer: {pricing: pricingReducer},
     preloadedState: {pricing: initialPricingState(options.mode)},
     middleware: getDefaultMiddleware => getDefaultMiddleware({thunk: {extraArgument: services}}),
-    devTools: import.meta.env.DEV,
+    devTools: (import.meta.env.DEV || import.meta.env.VITE_REDUX_DEVTOOLS === 'true')
+      ? {name: 'Методика ценообразования'}
+      : false,
   });
   return Object.assign(configuredStore, {
     getGateway: () => services.gateway(configuredStore.getState().pricing),

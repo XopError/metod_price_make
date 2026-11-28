@@ -17,6 +17,29 @@ function deferred<T>() {
 }
 
 describe('pricing Redux store', () => {
+  it('enables DevTools for the local production build flag and supports disabling it', async () => {
+    const toolkit = await import('@reduxjs/toolkit');
+    const configure = vi.fn(toolkit.configureStore);
+    vi.stubEnv('DEV', false);
+    vi.stubEnv('VITE_REDUX_DEVTOOLS', 'true');
+    vi.resetModules();
+    vi.doMock('@reduxjs/toolkit', () => ({...toolkit, configureStore: configure}));
+    try {
+      const {createPricingStore: createFreshStore} = await import('../src/store');
+      createFreshStore();
+      expect(configure).toHaveBeenLastCalledWith(expect.objectContaining({
+        devTools: {name: 'Методика ценообразования'},
+      }));
+      vi.stubEnv('VITE_REDUX_DEVTOOLS', 'false');
+      createFreshStore();
+      expect(configure).toHaveBeenLastCalledWith(expect.objectContaining({devTools: false}));
+    } finally {
+      vi.doUnmock('@reduxjs/toolkit');
+      vi.unstubAllEnvs();
+      vi.resetModules();
+    }
+  });
+
   it('refreshes deals and all metrics after creating, editing and deleting', async () => {
     const store = createPricingStore({mode: 'demo'});
     await store.dispatch(loadPricing()).unwrap();

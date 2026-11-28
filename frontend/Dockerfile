@@ -3,6 +3,8 @@ WORKDIR /app
 COPY frontend/package*.json ./
 RUN npm ci
 COPY frontend/ ./
+ARG VITE_REDUX_DEVTOOLS=false
+ENV VITE_REDUX_DEVTOOLS=${VITE_REDUX_DEVTOOLS}
 RUN npm run build
 FROM nginx:alpine
 COPY frontend/nginx.conf /etc/nginx/conf.d/default.conf

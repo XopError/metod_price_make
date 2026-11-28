@@ -107,3 +107,7 @@
 /frontend/tsconfig.json @alekstur
 /frontend/vite.config.ts @alekstur
 /handoff.py @yrikk455-hash
+/frontend/src/store/index.ts @mkirillr
+/frontend/src/store/hooks.ts @mkirillr
+/frontend/src/store/pricingSlice.ts @mkirillr
+/frontend/tests/store.test.ts @yrikk455-hash

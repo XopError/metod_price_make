@@ -43,5 +43,5 @@ def test_upgrade_v1_preserves_existing_data_and_is_repeatable(tmp_path):
         assert connection.scalar(select(AnalysisRun.source_snapshot_json))==[snapshot]
         assert connection.scalar(select(Idempotency.response_json))=={'deal':snapshot,'dataRevision':9}
         assert connection.exec_driver_sql('SELECT COUNT(*) FROM deal_versions').scalar()==1
-        assert connection.exec_driver_sql('SELECT MAX(version) FROM schema_migrations').scalar()==2
+        assert connection.exec_driver_sql('SELECT MAX(version) FROM schema_migrations').scalar()==3
     engine.dispose()

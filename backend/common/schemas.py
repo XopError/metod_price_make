@@ -130,3 +130,55 @@ class CompareQuery(Scope):
 
 def scope_of(query):
     return Scope(**{name: getattr(query, name) for name in Scope.model_fields})
+
+
+class EconomicsInput(DTO):
+    lease_margin_minor: int | None = None
+    service_cost_minor: int | None = None
+    gift_cost_minor: int | None = None
+    manager_pay_minor: int | None = None
+    check_cost_minor: int | None = None
+    dealer_min_minor: int | None = None
+    dealer_max_minor: int | None = None
+    concession_minor: int | None = None
+    lease_link: Literal['fixed', 'depends'] | None = None
+    q_lease_with_service: Annotated[float, Field(ge=0, le=1)] | None = None
+    q_lease_only: Annotated[float, Field(ge=0, le=1)] | None = None
+    q_walk_away: Annotated[float, Field(ge=0, le=1)] | None = None
+
+
+class PolicyInput(DTO):
+    agreement_floor: float | None = None
+    min_cell: int | None = None
+    business_lift_minor: int | None = None
+    delta_profit_minor: int | None = None
+    delta_lease: float | None = None
+
+
+class AdviceRequest(DTO):
+    scope: Scope
+    economics: EconomicsInput = Field(default_factory=EconomicsInput)
+    policy: PolicyInput = Field(default_factory=PolicyInput)
+
+
+class PilotRowIn(DTO):
+    group: Literal['advisor', 'current']
+    profit_minor: int | None = None
+    lease_closed: bool
+    followed: bool | None = None
+    manager_id: str | None = Field(default=None, max_length=64)
+    deviation_reason: str = Field(default='', max_length=300)
+    received_advice: bool | None = None
+
+
+class PilotRequest(DTO):
+    rows: list[PilotRowIn] = Field(min_length=1, max_length=20000)
+    policy: PolicyInput = Field(default_factory=PolicyInput)
+    reps: int = Field(default=2000, ge=200, le=10000)
+    seed: int = 20261113
+
+
+class AdviceOutcomeIn(DTO):
+    final_price_minor: IntPrice
+    reason: str = Field(min_length=1, max_length=300)
+    note: str = Field(default='', max_length=1000)

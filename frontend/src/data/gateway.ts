@@ -1,6 +1,7 @@
 import fixture from './fixture.json';
 import {analyze,compare} from '../domain/analytics';
-import type {Analysis,Client,CompareOptions,Deal,DealCreate,DealHistory,DealQuery,Page,PricingGateway,Product,Scope} from '../domain/contracts';
+import {advise} from '../domain/advisor';
+import type {Advice,Analysis,Client,CompareOptions,Deal,DealCreate,DealHistory,DealQuery,Economics,Page,Policy,PricingGateway,Product,Scope} from '../domain/contracts';
 import {invalid,validateDeal,validateScope} from '../domain/validation';
 const paging=<T,>(rows:T[],q:{offset?:number;limit?:number}):Page<T>=>{
   const offset=q.offset??0,limit=q.limit??50;
@@ -17,6 +18,7 @@ export class DemoGateway implements PricingGateway {
   private cache=new Map<string,Analysis>();
   private sources=new Map<string,Deal[]>();
   private history=new Map<string,DealHistory[]>(this.deals.map(d=>[d.id,[{version:1,action:'seed',changedAt:d.createdAt,deal:structuredClone(d)}]]));
+  private advices:Advice[]=[];
   async listProducts(){return {items:structuredClone(this.products),dataRevision:this.revision};}
   async listClients(q:{search?:string;offset?:number;limit?:number}){return {...paging(structuredClone(this.clients).filter(c=>c.displayName.toLowerCase().includes((q.search||'').trim().toLowerCase())).sort((a,b)=>a.id.localeCompare(b.id)),q),dataRevision:this.revision};}
   async createClient(input:{displayName:string}){
@@ -80,6 +82,20 @@ export class DemoGateway implements PricingGateway {
     if(options.segmentCodes.length<2||new Set(options.segmentCodes).size!==options.segmentCodes.length)invalid('Выберите минимум два разных сегмента');
     const analysis=await this.getAnalytics(scope);return {items:compare(analysis,options),analysisId:analysis.id,dataRevision:analysis.dataRevision};
   }
+  private sameScope(left:Scope,right:Scope){return left.productKey===right.productKey&&left.termMonths===right.termMonths&&left.currency===right.currency&&(left.dateFrom||'')===(right.dateFrom||'')&&(left.dateTo||'')===(right.dateTo||'');}
+  async advise(input:{scope:Scope;economics:Partial<Economics>;policy:Partial<Policy>}){
+    validateScope(input.scope);if(!this.products.some(p=>p.key===input.scope.productKey))invalid('Пакет не найден','productKey');
+    const rows=this.deals.filter(d=>d.productKey===input.scope.productKey&&d.termMonths===input.scope.termMonths&&d.currency===input.scope.currency&&(!input.scope.dateFrom||d.occurredOn>=input.scope.dateFrom)&&(!input.scope.dateTo||d.occurredOn<=input.scope.dateTo));
+    const result=await advise(rows.map(d=>({priceMinor:d.priceMinor,outcome:d.outcome})),input.economics,input.policy,input.scope,this.revision,crypto.randomUUID(),new Date().toISOString());
+    this.advices.push(result);return structuredClone(result);
+  }
+  async listAdvices(scope:Scope){return {items:structuredClone(this.advices.filter(item=>this.sameScope(item.scope as Scope,scope)).slice(-20).reverse())};}
+  async recordAdviceOutcome(id:string,input:{finalPriceMinor:number;reason:string;note:string}){
+    const found=this.advices.find(item=>item.id===id);if(!found)fail('NOT_FOUND','Рекомендация не найдена');
+    const reason=input.reason.trim();if(!reason||reason.length>300)invalid('Укажите причину отклонения','reason');
+    const outcome={id:crypto.randomUUID(),adviceId:id,finalPriceMinor:input.finalPriceMinor,reason,note:input.note.trim(),recordedAt:new Date().toISOString()};
+    found.outcomes=[...(found.outcomes??[]),outcome];return outcome;
+  }
 }
 function query(input:object){const search=new URLSearchParams();for(const [key,value] of Object.entries(input)){if(value!==undefined&&value!=='')for(const item of Array.isArray(value)?value:[value])search.append(key,String(item));}return search.toString();}
 export class HttpGateway implements PricingGateway {
@@ -105,5 +121,8 @@ export class HttpGateway implements PricingGateway {
   getDashboard(scope:Scope){return this.request<Awaited<ReturnType<PricingGateway['getDashboard']>>>('/dashboard?'+query(scope));}
   listSegments(scope:Scope,page:{offset?:number;limit?:number}){return this.request<Awaited<ReturnType<PricingGateway['listSegments']>>>('/segments?'+query({...scope,...page}));}
   compareSegments(scope:Scope,options:CompareOptions){return this.request<Awaited<ReturnType<PricingGateway['compareSegments']>>>('/comparisons?'+query({...scope,segmentCode:options.segmentCodes,sortBy:options.sortBy,direction:options.direction}));}
+  advise(input:{scope:Scope;economics:Partial<Economics>;policy:Partial<Policy>}){return this.request<Advice>('/advice',input);}
+  listAdvices(scope:Scope){return this.request<{items:Advice[]}>('/advice?'+query(scope));}
+  recordAdviceOutcome(id:string,input:{finalPriceMinor:number;reason:string;note:string}){return this.request<Awaited<ReturnType<PricingGateway['recordAdviceOutcome']>>>('/advice/'+encodeURIComponent(id)+'/outcome',input);}
 }
 

@@ -1,3 +1,5 @@
+import type {Advice, AdviceOutcome, Economics, Policy} from './advisor'
+export type {Advice, AdviceOutcome, Economics, Policy}
 export type Id = string;
 export type SegmentCode = 'low'|'medium'|'high'|'insufficient_data';
 export type Client = {id:Id;displayName:string};
@@ -33,6 +35,9 @@ export interface PricingGateway {
   getDashboard(scope:Scope):Promise<{analysis:Analysis;dataRevision:number}>;
   listSegments(scope:Scope,page:{offset?:number;limit?:number}):Promise<Page<ClientSegment>&{analysisId:Id;dataRevision:number}>;
   compareSegments(scope:Scope,options:CompareOptions):Promise<{items:ComparisonRow[];analysisId:Id;dataRevision:number}>;
+  advise(input:{scope:Scope;economics:Partial<Economics>;policy:Partial<Policy>}):Promise<Advice>;
+  listAdvices(scope:Scope):Promise<{items:Advice[]}>;
+  recordAdviceOutcome(id:Id,input:{finalPriceMinor:number;reason:string;note:string}):Promise<AdviceOutcome>;
 }
 export const segmentCodes:SegmentCode[]=['low','medium','high','insufficient_data'];
 export const segmentNames:Record<SegmentCode,string>={low:'Низкая',medium:'Средняя',high:'Высокая',insufficient_data:'Недостаточно данных'};

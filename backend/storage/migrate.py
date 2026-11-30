@@ -52,6 +52,9 @@ def upgrade(engine):
             for row in connection.execute(select(Idempotency.__table__)).mappings().all():
                 connection.execute(Idempotency.__table__.update().where(Idempotency.key==row['key']).values(response_json=dict(deal=snapshots[row['deal_id']],dataRevision=row['response_revision'])))
             connection.execute(version.insert().values(version=2))
+        if not connection.scalar(select(version.c.version).where(version.c.version == 3)):
+            Base.metadata.create_all(connection)
+            connection.execute(version.insert().values(version=3))
 
 
 def downgrade(engine):

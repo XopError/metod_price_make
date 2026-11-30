@@ -2,6 +2,7 @@
 /.dockerignore @yrikk455-hash
 /.gitignore @yrikk455-hash
 /CODEOWNERS @yrikk455-hash
+/DATA_AUDIT.md @XopError
 /Caddyfile.local @yrikk455-hash
 /OWNERSHIP.json @yrikk455-hash
 /README.md @yrikk455-hash
@@ -16,6 +17,8 @@
 /backend/main.py @yrikk455-hash
 /backend/modules/__init__.py @yrikk455-hash
 /backend/modules/analytics/__init__.py @egorfedorov-dev
+/backend/modules/analytics/advisor.py @XopError
+/backend/modules/analytics/fitness.py @XopError
 /backend/modules/analytics/calculation.py @egorfedorov-dev
 /backend/modules/analytics/metrics.py @mkirillr
 /backend/modules/analytics/routes.py @yrikk455-hash
@@ -40,6 +43,7 @@
 /backend/storage/migrate.py @egorfedorov-dev
 /backend/storage/models.py @egorfedorov-dev
 /backend/tests/__init__.py @yrikk455-hash
+/backend/tests/test_advisor.py @yrikk455-hash
 /backend/tests/test_crud.py @yrikk455-hash
 /backend/tests/test_migration.py @yrikk455-hash
 /backend/tests/test_system.py @yrikk455-hash
@@ -80,12 +84,15 @@
 /frontend/src/components/SummaryMetrics.tsx @alekstur
 /frontend/src/data/fixture.json @egorfedorov-dev
 /frontend/src/data/gateway.ts @mkirillr
+/frontend/src/domain/advisor.ts @XopError
 /frontend/src/domain/analytics.ts @egorfedorov-dev
 /frontend/src/domain/contracts.ts @yrikk455-hash
 /frontend/src/domain/metrics.ts @mkirillr
 /frontend/src/domain/segmentation.ts @XopError
 /frontend/src/domain/validation.ts @yrikk455-hash
 /frontend/src/main.tsx @alekstur
+/frontend/src/pages/Advice/AdvicePage.module.css @alekstur
+/frontend/src/pages/Advice/AdvicePage.tsx @alekstur
 /frontend/src/pages/Analytics/AnalysisSources.tsx @alekstur
 /frontend/src/pages/Analytics/AnalyticsPage.module.css @alekstur
 /frontend/src/pages/Analytics/AnalyticsPage.tsx @alekstur
@@ -100,6 +107,7 @@
 /frontend/src/shared/format.ts @alekstur
 /frontend/src/styles/global.css @alekstur
 /frontend/src/types/plotly.d.ts @alekstur
+/frontend/tests/advisor.test.ts @yrikk455-hash
 /frontend/tests/crud.test.ts @yrikk455-hash
 /frontend/tests/domain.test.ts @yrikk455-hash
 /frontend/tests/parity-cases.json @yrikk455-hash

@@ -1,0 +1,15 @@
+.groups{display:flex;flex-direction:column;gap:0}
+.hint{margin:0 0 12px;color:#697581;font-size:14px}
+.lead{font-size:20px;line-height:1.4;margin:0 0 8px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+.card{border:1px solid #e0e5ea;border-radius:8px;padding:12px;background:#fafbfc}
+.card span{display:block;color:#687581;font-size:13px}
+.card strong{display:block;margin-top:4px;font-size:18px}
+.picked{border:1px solid #345b76;border-radius:8px;padding:12px;background:#f3f7fa}
+.picked span{display:block;color:#345b76;font-size:13px}
+.picked strong{display:block;margin-top:4px;font-size:22px}
+.lesson{background:#f7f4ea}
+details{margin-top:14px}
+summary{cursor:pointer;color:#345b76}
+@media(max-width:850px){.grid{grid-template-columns:1fr}}

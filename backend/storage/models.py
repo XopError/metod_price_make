@@ -105,6 +105,27 @@ class Segment(Base):
     name: Mapped[str] = mapped_column(String(100))
 
 
+class PriceAdvice(Base):
+    __tablename__ = 'price_advices'
+    id: Mapped[str] = mapped_column(Uuid(as_uuid=False), primary_key=True)
+    scope_key: Mapped[str] = mapped_column(String(64), index=True)
+    rule_version: Mapped[str] = mapped_column(String(64))
+    method_version: Mapped[str] = mapped_column(String(40))
+    data_revision: Mapped[int] = mapped_column(BigInteger)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    result_json: Mapped[dict] = mapped_column(JSON)
+
+
+class AdviceOutcome(Base):
+    __tablename__ = 'advice_outcomes'
+    id: Mapped[str] = mapped_column(Uuid(as_uuid=False), primary_key=True)
+    advice_id: Mapped[str] = mapped_column(ForeignKey('price_advices.id'), index=True)
+    final_price_minor: Mapped[int] = mapped_column(BigInteger)
+    reason: Mapped[str] = mapped_column(String(300))
+    note: Mapped[str] = mapped_column(String(1000), default='')
+    recorded_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
 class ClientSegment(Base):
     __tablename__ = 'client_segments'
     analysis_id: Mapped[str] = mapped_column(ForeignKey('analysis_runs.id'), primary_key=True)

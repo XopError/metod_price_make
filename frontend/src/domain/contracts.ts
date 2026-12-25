@@ -8,16 +8,14 @@ export type Client = {
   id: Id;
   // Поле: имя клиента
   displayName: string;
-// Завершаем текущий блок
-};
+}; // Завершаем текущий блок
 // Описываем допустимую структуру данных
 export type Product = {
-  // Поле: ключ повторной отправки
+  // Код пакета услуг, который связывает предложения с этим пакетом
   key: string;
   // Поле: название
   name: string;
-// Завершаем текущий блок
-};
+}; // Завершаем текущий блок
 // Описываем допустимую структуру данных
 export type Scope = {
   // Поле: код пакета
@@ -30,8 +28,7 @@ export type Scope = {
   dateFrom?: string;
   // Поле: конечная дата периода
   dateTo?: string;
-// Завершаем текущий блок
-};
+}; // Завершаем текущий блок
 // Описываем допустимую структуру данных
 export type DealCreate = {
   // Поле: идентификатор клиента
@@ -42,7 +39,7 @@ export type DealCreate = {
   termMonths: number;
   // Поле: валюта
   currency: 'RUB';
-  // Поле: цена в копейках
+  // Поле: цена в целых копейках, чтобы сохранять точность денежных расчётов
   priceMinor: number;
   // Поле: покупка или отказ
   outcome: 'purchase' | 'refusal';
@@ -50,8 +47,7 @@ export type DealCreate = {
   occurredOn: string;
   // Поле: комментарий к сделке
   comment?: string;
-// Завершаем текущий блок
-};
+}; // Завершаем текущий блок
 // Описываем допустимую структуру данных
 export type Deal = DealCreate & {
   // Поле: идентификатор записи
@@ -62,8 +58,7 @@ export type Deal = DealCreate & {
   version?: number;
   // Поле: дата изменения
   updatedAt?: string;
-// Завершаем текущий блок
-};
+}; // Завершаем текущий блок
 // Описываем допустимую структуру данных
 export type DealSort = 'occurredOn' | 'createdAt' | 'priceMinor' | 'client' | 'outcome';
 // Описываем допустимую структуру данных
@@ -86,8 +81,7 @@ export type DealQuery = Scope & {
   sortBy?: DealSort;
   // Поле: направление сортировки
   direction?: 'asc' | 'desc';
-// Завершаем текущий блок
-};
+}; // Завершаем текущий блок
 // Описываем допустимую структуру данных
 export type Page<T> = {
   // Поле: записи страницы
@@ -98,8 +92,7 @@ export type Page<T> = {
   offset: number;
   // Поле: размер страницы
   limit: number;
-// Завершаем текущий блок
-};
+}; // Завершаем текущий блок
 // Описываем допустимую структуру данных
 export type Metrics = {
   // Поле: количество клиентов
@@ -116,8 +109,7 @@ export type Metrics = {
   refusalRate: number | null;
   // Поле: средняя цена в копейках
   averagePriceMinor: number | null;
-// Завершаем текущий блок
-};
+}; // Завершаем текущий блок
 // Описываем допустимую структуру данных
 export type PriceBin = Metrics & {
   // Поле: номер элемента
@@ -128,8 +120,7 @@ export type PriceBin = Metrics & {
   toMinor: number;
   // Поле: включение верхней границы
   upperInclusive: boolean;
-// Завершаем текущий блок
-};
+}; // Завершаем текущий блок
 // Описываем допустимую структуру данных
 export type ClientSegment = {
   // Поле: идентификатор клиента
@@ -146,20 +137,17 @@ export type ClientSegment = {
   purchaseProbability?: number | null;
   // Поле: вероятности по диапазонам
   priceProbabilities?: PriceBin[];
-// Завершаем текущий блок
-};
+}; // Завершаем текущий блок
 // Описываем допустимую структуру данных
 export type SegmentSummary = Metrics & {
   // Поле: код результата
   code: SegmentCode;
-// Завершаем текущий блок
-};
+}; // Завершаем текущий блок
 // Описываем допустимую структуру данных
 export type ComparisonRow = SegmentSummary & {
-  // Поле: место в рейтинге
+  // Поле: место сегмента в рейтинге; равные показатели получают одинаковое место
   rank: number | null;
-// Завершаем текущий блок
-};
+}; // Завершаем текущий блок
 // Описываем допустимую структуру данных
 export type Parameters = {
   // Поле: число диапазонов
@@ -172,8 +160,7 @@ export type Parameters = {
   mediumScoreFrom: 0.1;
   // Поле: порог высокой чувствительности
   highScoreFrom: 0.3;
-// Завершаем текущий блок
-};
+}; // Завершаем текущий блок
 // Описываем допустимую структуру данных
 export type GroupAnalysis = {
   // Поле: код результата
@@ -186,8 +173,7 @@ export type GroupAnalysis = {
   refusalIncreaseFromMinor: number | null;
   // Поле: граница роста числа отказов
   refusalCountIncreaseFromMinor: number | null;
-// Завершаем текущий блок
-};
+}; // Завершаем текущий блок
 // Описываем допустимую структуру данных
 export type Analysis = {
   // Поле: идентификатор записи
@@ -200,7 +186,7 @@ export type Analysis = {
   methodVersion: string;
   // Поле: время расчёта
   computedAt: string;
-  // Поле: идентификаторы исходных сделок
+  // Поле: идентификаторы сделок, на которых основан этот расчёт
   sourceDealIds: Id[];
   // Поле: основные показатели
   summary: Metrics;
@@ -220,8 +206,7 @@ export type Analysis = {
   warnings: string[];
   // Поле: пороговые значения методики
   parameters: Parameters;
-// Завершаем текущий блок
-};
+}; // Завершаем текущий блок
 // Описываем допустимую структуру данных
 export type DealHistory = {
   // Поле: номер версии сделки
@@ -232,8 +217,7 @@ export type DealHistory = {
   changedAt: string;
   // Поле: сделка
   deal: Deal;
-// Завершаем текущий блок
-};
+}; // Завершаем текущий блок
 // Описываем допустимую структуру данных
 export type ApiError = {
   // Поле: сообщение об ошибке
@@ -252,12 +236,10 @@ export type ApiError = {
       message: string;
     // Поле: ошибки отдельных полей
     }[];
-    // Поле: номер запроса
+    // Поле: номер последней загрузки, чтобы запоздавший ответ не заменил новые данные
     requestId: string;
-  // Завершаем текущий блок
-  };
-// Завершаем текущий блок
-};
+  }; // Завершаем текущий блок
+}; // Завершаем текущий блок
 // Описываем допустимую структуру данных
 export type CompareOptions = {
   // Поле: коды сегментов
@@ -266,8 +248,7 @@ export type CompareOptions = {
   sortBy: 'purchaseRate' | 'averagePriceMinor' | 'dealsCount';
   // Поле: направление сортировки
   direction: 'asc' | 'desc';
-// Завершаем текущий блок
-};
+}; // Завершаем текущий блок
 // Описываем договорённость доступа к данным
 export interface PricingGateway {
   // Получаем пакеты услуг
@@ -284,8 +265,7 @@ export interface PricingGateway {
     Page<Client> & {
       // Поле: версия исходных данных
       dataRevision: number;
-    // Завершаем текущий блок
-    }
+    } // Завершаем текущий блок
   // Сравниваем значения для текущего условия
   >;
   // Создаём клиента
@@ -302,15 +282,14 @@ export interface PricingGateway {
     Page<Deal> & {
       // Поле: версия исходных данных
       dataRevision: number;
-    // Завершаем текущий блок
-    }
+    } // Завершаем текущий блок
   // Сравниваем значения для текущего условия
   >;
   // Создаём сделку
   createDeal(
     // Параметр: входные данные
     input: DealCreate,
-    // Параметр: ключ повторной отправки
+    // Параметр: ключ повторной отправки, защищающий от создания одинаковых сделок
     key: string,
   // Сравниваем значения для текущего условия
   ): Promise<{
@@ -326,7 +305,7 @@ export interface PricingGateway {
     id: Id,
     // Параметр: входные данные
     input: DealCreate,
-    // Параметр: expectedVersion
+    // Параметр: версия сделки, которую пользователь начал редактировать
     expectedVersion: number,
   // Сравниваем значения для текущего условия
   ): Promise<{
@@ -340,7 +319,7 @@ export interface PricingGateway {
   deleteDeal(
     // Параметр: идентификатор записи
     id: Id,
-    // Параметр: expectedVersion
+    // Параметр: версия сделки, которую пользователь начал редактировать
     expectedVersion: number,
   // Сравниваем значения для текущего условия
   ): Promise<{
@@ -366,8 +345,7 @@ export interface PricingGateway {
       offset?: number;
       // Поле: размер страницы
       limit?: number;
-    // Завершаем текущий блок
-    },
+    }, // Завершаем текущий блок
   // Сравниваем значения для текущего условия
   ): Promise<
     // Сравниваем значения для текущего условия
@@ -376,8 +354,7 @@ export interface PricingGateway {
       analysisId: Id;
       // Поле: версия исходных данных
       dataRevision: number;
-    // Завершаем текущий блок
-    }
+    } // Завершаем текущий блок
   // Сравниваем значения для текущего условия
   >;
   // Получаем расчёт аналитики
@@ -400,8 +377,7 @@ export interface PricingGateway {
       offset?: number;
       // Поле: размер страницы
       limit?: number;
-    // Завершаем текущий блок
-    },
+    }, // Завершаем текущий блок
   // Сравниваем значения для текущего условия
   ): Promise<
     // Сравниваем значения для текущего условия
@@ -410,8 +386,7 @@ export interface PricingGateway {
       analysisId: Id;
       // Поле: версия исходных данных
       dataRevision: number;
-    // Завершаем текущий блок
-    }
+    } // Завершаем текущий блок
   // Сравниваем значения для текущего условия
   >;
   // Сравниваем показатели сегментов
@@ -430,8 +405,7 @@ export interface PricingGateway {
     dataRevision: number;
   // Сравниваем значения для текущего условия
   }>;
-// Завершаем текущий блок
-}
+} // Завершаем текущий блок
 // Переменная: коды сегментов
 export const segmentCodes: SegmentCode[] = ['low', 'medium', 'high', 'insufficient_data'];
 // Переменная: названия сегментов
@@ -444,8 +418,7 @@ export const segmentNames: Record<SegmentCode, string> = {
   high: 'Высокая',
   // Поле: недостаток данных
   insufficient_data: 'Недостаточно данных',
-// Завершаем текущий блок
-};
+}; // Завершаем текущий блок
 // Переменная: пороговые значения методики
 export const parameters: Parameters = {
   // Поле: число диапазонов
@@ -458,5 +431,4 @@ export const parameters: Parameters = {
   mediumScoreFrom: 0.1,
   // Поле: порог высокой чувствительности
   highScoreFrom: 0.3,
-// Завершаем текущий блок
-};
+}; // Завершаем текущий блок

@@ -1,23 +1,5 @@
 // Подключаем типы и названия сущностей проекта
-import {
-  // Подключаем тип результата анализа
-  type Analysis,
-  // Подключаем тип параметров сравнения
-  type CompareOptions,
-  // Подключаем тип строки сравнения
-  type ComparisonRow,
-  // Подключаем тип сделки
-  type Deal,
-  // Подключаем PriceBin
-  type PriceBin,
-  // Подключаем тип параметров выборки
-  type Scope,
-  // Подключаем пороговые значения методики
-  parameters,
-  // Подключаем коды сегментов
-  segmentCodes,
-// Завершаем список подключаемых имён
-} from './contracts';
+import { type Analysis, type CompareOptions, type ComparisonRow, type Deal, type PriceBin, type Scope, parameters, segmentCodes, } from './contracts';
 // Подключаем segmentation
 import { binIndex, segmentClients } from './segmentation';
 // Считаем основные показатели
@@ -27,11 +9,7 @@ export { metrics } from './metrics';
 // Разделяем предложения по диапазонам цены
 export function priceRanges(deals: Deal[], bounds?: [number, number]): PriceBin[] {
   // Проверяем условие перед следующим действием
-  if (deals.length === 0 && !bounds) {
-    // Возвращаем пустой список
-    return [];
-  // Завершаем текущий блок
-  }
+  if (deals.length === 0 && !bounds) return [];
   // Переменная: минимальная цена
   const low = bounds?.[0] ?? deals.reduce((minimum, deal) => Math.min(minimum, deal.priceMinor), Infinity);
   // Переменная: максимальная цена
@@ -56,14 +34,11 @@ export function priceRanges(deals: Deal[], bounds?: [number, number]): PriceBin[
       upperInclusive: low === high || index === 2,
       // Добавляем ранее подготовленные поля
       ...metrics(rangeDeals),
-    // Завершаем текущий блок
-    });
-  // Завершаем текущий блок
-  }
+    }); // Завершаем текущий блок
+  } // Завершаем текущий блок
   // Возвращаем результат текущей функции
   return ranges;
-// Завершаем текущий блок
-}
+} // Завершаем текущий блок
 // Ищем первый диапазон роста отказов
 function increase(bins: PriceBin[], byCount = false): number | null {
   // Обрабатываем записи последовательно
@@ -73,11 +48,7 @@ function increase(bins: PriceBin[], byCount = false): number | null {
     // Переменная: текущее значение
     const current = bins[index];
     // Проверяем условие перед следующим действием
-    if (previous.dealsCount < 2 || current.dealsCount < 2) {
-      // Переходим к следующей записи
-      continue;
-    // Завершаем текущий блок
-    }
+    if (previous.dealsCount < 2 || current.dealsCount < 2) continue;
     // Переменная: признак роста отказов
     let refusalsIncreased = current.refusalsCount > previous.refusalsCount;
     // Проверяем условие перед следующим действием
@@ -86,27 +57,20 @@ function increase(bins: PriceBin[], byCount = false): number | null {
       refusalsIncreased =
         // Сравниваем значения для текущего условия
         current.refusalsCount * previous.dealsCount > previous.refusalsCount * current.dealsCount;
-    // Завершаем текущий блок
-    }
+    } // Завершаем текущий блок
     // Проверяем условие перед следующим действием
-    if (refusalsIncreased) {
-      // Возвращаем результат текущей функции
-      return current.fromMinor;
-    // Завершаем текущий блок
-    }
-  // Завершаем текущий блок
-  }
+    if (refusalsIncreased) return current.fromMinor;
+  } // Завершаем текущий блок
   // Пока ничего не выводим
   return null;
-// Завершаем текущий блок
-}
+} // Завершаем текущий блок
 // Рассчитываем показатели для выбранных сделок
 export function analyze(
   // Параметр: список сделок
   deals: Deal[],
   // Параметр: пакет, срок и период выборки
   scope: Scope,
-  // Параметр: revision
+  // Параметр: версия набора данных, которая увеличивается после изменения записей
   revision: number,
   // Обновляем значение: идентификатор записи
   id = crypto.randomUUID(),
@@ -126,16 +90,14 @@ export function analyze(
   } else if (priceBins.length === 1) {
     // Добавляем запись в результат
     warnings.push('SINGLE_PRICE');
-  // Завершаем текущий блок
-  }
+  } // Завершаем текущий блок
   // Переменная: граница роста доли отказов
   const refusalIncreaseFromMinor = increase(priceBins);
   // Проверяем условие перед следующим действием
   if (deals.length > 0 && refusalIncreaseFromMinor === null) {
     // Добавляем запись в результат
     warnings.push('NO_SUPPORTED_REFUSAL_INCREASE');
-  // Завершаем текущий блок
-  }
+  } // Завершаем текущий блок
   // Переменная: границы цен
   let bounds: [number, number] | undefined;
   // Проверяем условие перед следующим действием
@@ -146,8 +108,7 @@ export function analyze(
     const high = deals.reduce((maximum, deal) => Math.max(maximum, deal.priceMinor), -Infinity);
     // Обновляем значение: границы цен
     bounds = [low, high];
-  // Завершаем текущий блок
-  }
+  } // Завершаем текущий блок
   // Переменная: сегменты клиентов
   const segments = segmentClients(deals).map((segment) => {
     // Переменная: сегменты клиентов
@@ -160,18 +121,15 @@ export function analyze(
       purchaseProbability: metrics(clientDeals).purchaseRate,
       // Поле: вероятности по диапазонам
       priceProbabilities: priceRanges(clientDeals, bounds),
-    // Завершаем текущий блок
-    };
-  // Завершаем текущий блок
-  });
+    }; // Завершаем текущий блок
+  }); // Завершаем текущий блок
   // Переменная: анализ отдельных групп
   const groupAnalyses = segmentCodes.map((code) => {
     // Переменная: анализ отдельных групп
     const clientIds = new Set(
       // Продолжаем вычисление: уникальные идентификаторы клиентов
       segments.filter((segment) => segment.code === code).map((segment) => segment.clientId),
-    // Завершаем вызов или выражение
-    );
+    ); // Завершаем вызов или выражение
     // Переменная: анализ отдельных групп
     const groupDeals = deals.filter((deal) => clientIds.has(deal.clientId));
     // Переменная: анализ отдельных групп
@@ -188,10 +146,8 @@ export function analyze(
       refusalIncreaseFromMinor: increase(bins),
       // Поле: граница роста числа отказов
       refusalCountIncreaseFromMinor: increase(bins, true),
-    // Завершаем текущий блок
-    };
-  // Завершаем текущий блок
-  });
+    }; // Завершаем текущий блок
+  }); // Завершаем текущий блок
   // Возвращаем результат текущей функции
   return {
     // Поле: идентификатор записи
@@ -206,7 +162,7 @@ export function analyze(
     computedAt,
     // Поле: пороговые значения методики
     parameters: { ...parameters },
-    // Поле: идентификаторы исходных сделок
+    // Поле: идентификаторы сделок, на которых основан этот расчёт
     sourceDealIds: deals.map((deal) => deal.id).sort(),
     // Поле: основные показатели
     summary: metrics(deals),
@@ -224,10 +180,8 @@ export function analyze(
     refusalCountIncreaseFromMinor: increase(priceBins, true),
     // Поле: предупреждения расчёта
     warnings,
-  // Завершаем текущий блок
-  };
-// Завершаем текущий блок
-}
+  }; // Завершаем текущий блок
+} // Завершаем текущий блок
 // Сортируем сегменты и назначаем места
 export function compare(analysis: Analysis, options: CompareOptions): ComparisonRow[] {
   // Переменная: значение
@@ -247,36 +201,19 @@ export function compare(analysis: Analysis, options: CompareOptions): Comparison
     // Переменная: порядок сегментов при равенстве
     const segmentOrder = segmentCodes.indexOf(first.code) - segmentCodes.indexOf(second.code);
     // Проверяем условие перед следующим действием
-    if (firstValue === null && secondValue === null) {
-      // Возвращаем результат текущей функции
-      return segmentOrder;
-    // Завершаем текущий блок
-    }
+    if (firstValue === null && secondValue === null) return segmentOrder;
     // Проверяем условие перед следующим действием
-    if (firstValue === null) {
-      // Возвращаем результат текущей функции
-      return 1;
-    // Завершаем текущий блок
-    }
+    if (firstValue === null) return 1;
     // Проверяем условие перед следующим действием
-    if (secondValue === null) {
-      // Возвращаем результат текущей функции
-      return -1;
-    // Завершаем текущий блок
-    }
+    if (secondValue === null) return -1;
     // Переменная: разница значений
     const difference = firstValue - secondValue;
     // Проверяем условие перед следующим действием
-    if (difference === 0) {
-      // Возвращаем результат текущей функции
-      return segmentOrder;
-    // Завершаем текущий блок
-    }
+    if (difference === 0) return segmentOrder;
     // Возвращаем результат текущей функции
     return direction === 'desc' ? -difference : difference;
-  // Завершаем текущий блок
-  });
-  // Переменная: место в рейтинге
+  }); // Завершаем текущий блок
+  // Переменная: место сегмента в рейтинге; равные показатели получают одинаковое место
   let rank = 0;
   // Переменная: предыдущее значение
   let previous: number | null | undefined;
@@ -288,15 +225,12 @@ export function compare(analysis: Analysis, options: CompareOptions): Comparison
     if (value !== null && value !== previous) {
       // Переходим к следующему месту рейтинга
       rank++;
-    // Завершаем текущий блок
-    }
+    } // Завершаем текущий блок
     // Назначаем место строки в рейтинге
     row.rank = value === null ? null : rank;
     // Обновляем значение: предыдущее значение
     previous = value;
-  // Завершаем текущий блок
-  }
+  } // Завершаем текущий блок
   // Возвращаем результат текущей функции
   return rows;
-// Завершаем текущий блок
-}
+} // Завершаем текущий блок

@@ -24,8 +24,7 @@ for (const [index, item] of cases.entries()) {
     '73000000-0000-4000-8000-000000000001',
     // Продолжаем вычисление: actual
     '2026-10-17T00:00:00Z',
-  // Завершаем вызов или выражение
-  );
+  ); // Завершаем вызов или выражение
   // Проверяем условие перед следующим действием
   if (JSON.stringify(actual) !== JSON.stringify(item.expected)) {
     // Переменная: canonical
@@ -52,11 +51,8 @@ for (const [index, item] of cases.entries()) {
       throw Error(
         // Используем результат выражения
         `Parity failed for case ${index}:\n${JSON.stringify(actual)}\n${JSON.stringify(item.expected)}`,
-      // Завершаем вызов или выражение
-      );
-  // Завершаем текущий блок
-  }
-// Завершаем текущий блок
-}
+      ); // Завершаем вызов или выражение
+  } // Завершаем текущий блок
+} // Завершаем текущий блок
 // Используем console
 console.log(`${cases.length} Python/TypeScript parity cases passed`);

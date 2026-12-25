@@ -44,8 +44,7 @@ const paging = <T>(
     offset?: number;
     // Поле: размер страницы
     limit?: number;
-  // Завершаем текущий блок
-  },
+  }, // Завершаем текущий блок
 // Продолжаем вычисление: paging
 ): Page<T> => {
   // Выбираем одну страницу записей
@@ -56,18 +55,15 @@ const paging = <T>(
   if (!Number.isInteger(offset) || offset < 0 || !Number.isInteger(limit) || limit < 1 || limit > 100) {
     // Сообщаем об ошибке входных данных
     invalid('Неверная страница');
-  // Завершаем текущий блок
-  }
+  } // Завершаем текущий блок
   // Возвращаем результат текущей функции
   return { items: rows.slice(offset, offset + limit), total: rows.length, offset, limit };
-// Завершаем текущий блок
-};
+}; // Завершаем текущий блок
 // Возвращаем понятную ошибку операции
 function fail(code: string, message: string): never {
   // Прерываем операцию с понятной ошибкой
   throw { error: { code, message, fields: [], requestId: crypto.randomUUID() } };
-// Завершаем текущий блок
-}
+} // Завершаем текущий блок
 // Храним демонстрационные данные в памяти
 export class DemoGateway implements PricingGateway {
   // Храним внутренние данные источника
@@ -100,10 +96,8 @@ export class DemoGateway implements PricingGateway {
         deal: Deal;
         // Поле: версия исходных данных
         dataRevision: number;
-      // Завершаем текущий блок
-      };
-    // Завершаем текущий блок
-    }
+      }; // Завершаем текущий блок
+    } // Завершаем текущий блок
   // Сравниваем значения для текущего условия
   >();
   // Храним внутренние данные источника
@@ -120,14 +114,12 @@ export class DemoGateway implements PricingGateway {
       [{ version: 1, action: 'seed', changedAt: deal.createdAt, deal: structuredClone(deal) }],
     // Завершаем список
     ]),
-  // Завершаем вызов или выражение
-  );
+  ); // Завершаем вызов или выражение
   // Получаем пакеты услуг
   async listProducts() {
     // Возвращаем результат текущей функции
     return { items: structuredClone(this.products), dataRevision: this.revision };
-  // Завершаем текущий блок
-  }
+  } // Завершаем текущий блок
   // Получаем клиентов с поиском и пагинацией
   async listClients(queryOptions: { search?: string; offset?: number; limit?: number }) {
     // Возвращаем результат текущей функции
@@ -150,10 +142,8 @@ export class DemoGateway implements PricingGateway {
       ),
       // Поле: версия исходных данных
       dataRevision: this.revision,
-    // Завершаем текущий блок
-    };
-  // Завершаем текущий блок
-  }
+    }; // Завершаем текущий блок
+  } // Завершаем текущий блок
   // Создаём клиента
   async createClient(input: { displayName: string }) {
     // Переменная: имя клиента
@@ -162,14 +152,12 @@ export class DemoGateway implements PricingGateway {
     if (!displayName || displayName.length > 120) {
       // Сообщаем об ошибке входных данных
       invalid('Имя клиента — от 1 до 120 символов', 'displayName');
-    // Завершаем текущий блок
-    }
+    } // Завершаем текущий блок
     // Проверяем условие перед следующим действием
     if (this.clients.some((client) => client.displayName.toLowerCase() === displayName.toLowerCase())) {
       // Возвращаем понятную ошибку операции
       fail('DUPLICATE_CLIENT', 'Клиент с таким именем уже существует');
-    // Завершаем текущий блок
-    }
+    } // Завершаем текущий блок
     // Переменная: клиент
     const client = { id: crypto.randomUUID(), displayName };
     // Добавляем запись в результат
@@ -178,8 +166,7 @@ export class DemoGateway implements PricingGateway {
     this.revision++;
     // Возвращаем результат текущей функции
     return { client: structuredClone(client), dataRevision: this.revision };
-  // Завершаем текущий блок
-  }
+  } // Завершаем текущий блок
   // Храним внутренние данные источника
   private relations(input: DealCreate) {
     // Проверяем поля сделки
@@ -188,16 +175,13 @@ export class DemoGateway implements PricingGateway {
     if (!this.clients.some((client) => client.id === input.clientId)) {
       // Сообщаем об ошибке входных данных
       invalid('Клиент не найден', 'clientId');
-    // Завершаем текущий блок
-    }
+    } // Завершаем текущий блок
     // Проверяем условие перед следующим действием
     if (!this.products.some((product) => product.key === input.productKey)) {
       // Сообщаем об ошибке входных данных
       invalid('Пакет не найден', 'productKey');
-    // Завершаем текущий блок
-    }
-  // Завершаем текущий блок
-  }
+    } // Завершаем текущий блок
+  } // Завершаем текущий блок
   // Храним внутренние данные источника
   private record(deal: Deal, action: string) {
     // Переменная: выбранные записи
@@ -212,12 +196,10 @@ export class DemoGateway implements PricingGateway {
       changedAt: deal.updatedAt ?? deal.createdAt,
       // Поле: сделка
       deal: structuredClone(deal),
-    // Завершаем текущий блок
-    });
+    }); // Завершаем текущий блок
     // Сохраняем значение по ключу
     this.history.set(deal.id, rows);
-  // Завершаем текущий блок
-  }
+  } // Завершаем текущий блок
   // Создаём сделку
   async createDeal(input: DealCreate, key: string) {
     // Проверяем поля сделки
@@ -226,8 +208,7 @@ export class DemoGateway implements PricingGateway {
     if (!/^[\x21-\x7e]{1,128}$/.test(key)) {
       // Сообщаем об ошибке входных данных
       invalid('Некорректный ключ повторной отправки');
-    // Завершаем текущий блок
-    }
+    } // Завершаем текущий блок
     // Переменная: тело запроса
     const body = { ...input, comment: input.comment?.trim() || '' };
     // Переменная: данные действия или запроса
@@ -240,12 +221,10 @@ export class DemoGateway implements PricingGateway {
       if (saved.payload !== payload) {
         // Возвращаем понятную ошибку операции
         fail('IDEMPOTENCY_CONFLICT', 'Этот ключ уже использован для другой сделки');
-      // Завершаем текущий блок
-      }
+      } // Завершаем текущий блок
       // Возвращаем результат текущей функции
       return structuredClone(saved.response);
-    // Завершаем текущий блок
-    }
+    } // Завершаем текущий блок
     // Проверяем клиента и пакет перед сохранением
     this.relations(input);
     // Переменная: текущее время
@@ -264,28 +243,32 @@ export class DemoGateway implements PricingGateway {
     this.keys.set(key, { payload, response });
     // Возвращаем результат текущей функции
     return structuredClone(response);
-  // Завершаем текущий блок
-  }
-  // Сохраняем изменения сделки
-  async updateDeal(id: string, input: DealCreate, expectedVersion: number) {
-    // Проверяем клиента и пакет перед сохранением
-    this.relations(input);
+  } // Завершаем текущий блок
+  // Храним внутренние данные источника
+  private findEditableDeal(id: string, expectedVersion: number) {
     // Переменная: номер элемента
     const index = this.deals.findIndex((deal) => deal.id === id);
     // Проверяем условие перед следующим действием
     if (index < 0) {
       // Возвращаем понятную ошибку операции
       fail('NOT_FOUND', 'Сделка не найдена');
-    // Завершаем текущий блок
-    }
+    } // Завершаем текущий блок
     // Переменная: предыдущая версия записи
     const old = this.deals[index];
-    // Проверяем версию перед изменением записи
+    // Не разрешаем менять запись, которую уже отредактировал другой запрос
     if ((old.version ?? 1) !== expectedVersion) {
       // Возвращаем понятную ошибку операции
       fail('VERSION_CONFLICT', 'Сделка уже изменена. Обновите данные.');
-    // Завершаем текущий блок
-    }
+    } // Завершаем текущий блок
+    // Возвращаем результат текущей функции
+    return {index, old};
+  } // Завершаем текущий блок
+  // Сохраняем изменения сделки
+  async updateDeal(id: string, input: DealCreate, expectedVersion: number) {
+    // Проверяем клиента и пакет перед сохранением
+    this.relations(input);
+    // Получаем позицию сделки и её проверенную текущую версию
+    const {index, old} = this.findEditableDeal(id, expectedVersion);
     // Переменная: сделка
     const deal: Deal = {
       // Добавляем ранее подготовленные поля
@@ -300,8 +283,7 @@ export class DemoGateway implements PricingGateway {
       updatedAt: new Date().toISOString(),
       // Поле: номер версии сделки
       version: expectedVersion + 1,
-    // Завершаем текущий блок
-    };
+    }; // Завершаем текущий блок
     // Обновляем данные демонстрационного источника
     this.deals[index] = deal;
     // Увеличиваем версию исходных данных
@@ -310,26 +292,11 @@ export class DemoGateway implements PricingGateway {
     this.record(deal, 'updated');
     // Возвращаем результат текущей функции
     return { deal: structuredClone(deal), dataRevision: this.revision };
-  // Завершаем текущий блок
-  }
+  } // Завершаем текущий блок
   // Удаляем сделку из текущих расчётов
   async deleteDeal(id: string, expectedVersion: number) {
-    // Переменная: номер элемента
-    const index = this.deals.findIndex((deal) => deal.id === id);
-    // Проверяем условие перед следующим действием
-    if (index < 0) {
-      // Возвращаем понятную ошибку операции
-      fail('NOT_FOUND', 'Сделка не найдена');
-    // Завершаем текущий блок
-    }
-    // Переменная: предыдущая версия записи
-    const old = this.deals[index];
-    // Проверяем версию перед изменением записи
-    if ((old.version ?? 1) !== expectedVersion) {
-      // Возвращаем понятную ошибку операции
-      fail('VERSION_CONFLICT', 'Сделка уже изменена. Обновите данные.');
-    // Завершаем текущий блок
-    }
+    // Перед удалением проверяем существование сделки и отсутствие чужих изменений
+    const {index, old} = this.findEditableDeal(id, expectedVersion);
     // Записываем изменение в историю сделки
     this.record({ ...old, version: expectedVersion + 1, updatedAt: new Date().toISOString() }, 'deleted');
     // Удаляем сделку из текущего списка
@@ -338,8 +305,7 @@ export class DemoGateway implements PricingGateway {
     this.revision++;
     // Возвращаем результат текущей функции
     return { deletedId: id, dataRevision: this.revision };
-  // Завершаем текущий блок
-  }
+  } // Завершаем текущий блок
   // Получаем версии сделки
   async dealHistory(id: string) {
     // Переменная: выбранные записи
@@ -348,12 +314,10 @@ export class DemoGateway implements PricingGateway {
     if (!rows) {
       // Возвращаем понятную ошибку операции
       fail('NOT_FOUND', 'Сделка не найдена');
-    // Завершаем текущий блок
-    }
+    } // Завершаем текущий блок
     // Возвращаем результат текущей функции
     return { items: structuredClone(rows) };
-  // Завершаем текущий блок
-  }
+  } // Завершаем текущий блок
   // Получаем расчёт аналитики
   async getAnalytics(scope: Scope) {
     // Проверяем параметры выборки
@@ -362,21 +326,20 @@ export class DemoGateway implements PricingGateway {
     if (!this.products.some((product) => product.key === scope.productKey)) {
       // Сообщаем об ошибке входных данных
       invalid('Пакет не найден', 'productKey');
-    // Завершаем текущий блок
-    }
-    // Переменная: ключ повторной отправки
+    } // Завершаем текущий блок
+    // Создаём ключ кеша из параметров выборки и версии исходных данных
     const key = JSON.stringify([
-      // Продолжаем вычисление: ключ повторной отправки
+      // Учитываем пакет, для которого выполняется расчёт
       scope.productKey,
-      // Продолжаем вычисление: ключ повторной отправки
+      // Учитываем срок предложения, чтобы сравнивать сопоставимые сделки
       scope.termMonths,
-      // Продолжаем вычисление: ключ повторной отправки
+      // Учитываем валюту выбранных предложений
       scope.currency,
-      // Продолжаем вычисление: ключ повторной отправки
+      // Добавляем начальную дату или отметку об отсутствии ограничения
       scope.dateFrom || null,
-      // Продолжаем вычисление: ключ повторной отправки
+      // Добавляем конечную дату или отметку об отсутствии ограничения
       scope.dateTo || null,
-      // Обновляем данные демонстрационного источника
+      // После изменения данных новый номер версии потребует нового расчёта
       this.revision,
     // Завершаем список
     ]);
@@ -396,20 +359,17 @@ export class DemoGateway implements PricingGateway {
           (!scope.dateFrom || deal.occurredOn >= scope.dateFrom) &&
           // Продолжаем вычисление: выбранные записи
           (!scope.dateTo || deal.occurredOn <= scope.dateTo),
-      // Завершаем вызов или выражение
-      );
+      ); // Завершаем вызов или выражение
       // Переменная: полученный результат
       const result = analyze(rows, scope, this.revision);
       // Сохраняем значение по ключу
       this.cache.set(key, result);
       // Сохраняем значение по ключу
       this.sources.set(result.id, structuredClone(rows));
-    // Завершаем текущий блок
-    }
+    } // Завершаем текущий блок
     // Возвращаем результат текущей функции
     return structuredClone(this.cache.get(key)!);
-  // Завершаем текущий блок
-  }
+  } // Завершаем текущий блок
   // Получаем снимок исходных сделок
   async analysisSources(
     // Параметр: идентификатор записи
@@ -420,8 +380,7 @@ export class DemoGateway implements PricingGateway {
       offset?: number;
       // Поле: размер страницы
       limit?: number;
-    // Завершаем текущий блок
-    },
+    }, // Завершаем текущий блок
   // Начинаем тело функции или условия
   ) {
     // Переменная: исходные записи
@@ -432,8 +391,7 @@ export class DemoGateway implements PricingGateway {
     if (!source || !analysis) {
       // Возвращаем понятную ошибку операции
       fail('NOT_FOUND', 'Расчёт не найден');
-    // Завершаем текущий блок
-    }
+    } // Завершаем текущий блок
     // Возвращаем результат текущей функции
     return {
       // Добавляем ранее подготовленные поля
@@ -442,18 +400,15 @@ export class DemoGateway implements PricingGateway {
       analysisId: id,
       // Поле: версия исходных данных
       dataRevision: analysis.dataRevision,
-    // Завершаем текущий блок
-    };
-  // Завершаем текущий блок
-  }
+    }; // Завершаем текущий блок
+  } // Завершаем текущий блок
   // Получаем данные обзора
   async getDashboard(scope: Scope) {
     // Переменная: результат анализа
     const analysis = await this.getAnalytics(scope);
     // Возвращаем результат текущей функции
     return { analysis, dataRevision: analysis.dataRevision };
-  // Завершаем текущий блок
-  }
+  } // Завершаем текущий блок
   // Получаем сделки с фильтрами и сортировкой
   async listDeals(queryOptions: DealQuery) {
     // Переменная: пакет, срок и период выборки
@@ -468,8 +423,7 @@ export class DemoGateway implements PricingGateway {
       ...(queryOptions.dateFrom ? { dateFrom: queryOptions.dateFrom } : {}),
       // Добавляем ранее подготовленные поля
       ...(queryOptions.dateTo ? { dateTo: queryOptions.dateTo } : {}),
-    // Завершаем текущий блок
-    };
+    }; // Завершаем текущий блок
     // Переменная: результат анализа
     const analysis = await this.getAnalytics(scope);
     // Переменная: исходные записи
@@ -504,8 +458,7 @@ export class DemoGateway implements PricingGateway {
     ) {
       // Сообщаем об ошибке входных данных
       invalid('Проверьте границы цены');
-    // Завершаем текущий блок
-    }
+    } // Завершаем текущий блок
     // Переменная: текст поиска без лишних пробелов
     const searchText = (queryOptions.search || '').trim().toLowerCase();
     // Переменная: выбранные записи
@@ -528,8 +481,7 @@ export class DemoGateway implements PricingGateway {
       const client = this.clients.find((client) => client.id === deal.clientId)!;
       // Возвращаем результат текущей функции
       return client.displayName.toLowerCase().includes(searchText);
-    // Завершаем текущий блок
-    });
+    }); // Завершаем текущий блок
     // Переменная: поле сортировки
     const sort = queryOptions.sortBy ?? 'occurredOn';
     // Переменная: направление сортировки
@@ -544,8 +496,7 @@ export class DemoGateway implements PricingGateway {
     ) {
       // Сообщаем об ошибке входных данных
       invalid('Некорректная сортировка');
-    // Завершаем текущий блок
-    }
+    } // Завершаем текущий блок
     // Переменная: значение
     const value = (deal: Deal) =>
       // Обновляем значение: поле сортировки
@@ -576,12 +527,10 @@ export class DemoGateway implements PricingGateway {
       if (dateOrder !== 0) return dateOrder;
       // Возвращаем результат текущей функции
       return first.id.localeCompare(second.id);
-    // Завершаем текущий блок
-    });
+    }); // Завершаем текущий блок
     // Возвращаем результат текущей функции
     return { ...paging(structuredClone(rows), queryOptions), dataRevision: analysis.dataRevision };
-  // Завершаем текущий блок
-  }
+  } // Завершаем текущий блок
   // Получаем сегменты клиентов
   async listSegments(
     // Параметр: пакет, срок и период выборки
@@ -592,8 +541,7 @@ export class DemoGateway implements PricingGateway {
       offset?: number;
       // Поле: размер страницы
       limit?: number;
-    // Завершаем текущий блок
-    },
+    }, // Завершаем текущий блок
   // Начинаем тело функции или условия
   ) {
     // Переменная: результат анализа
@@ -606,10 +554,8 @@ export class DemoGateway implements PricingGateway {
       analysisId: analysis.id,
       // Поле: версия исходных данных
       dataRevision: analysis.dataRevision,
-    // Завершаем текущий блок
-    };
-  // Завершаем текущий блок
-  }
+    }; // Завершаем текущий блок
+  } // Завершаем текущий блок
   // Сравниваем показатели сегментов
   async compareSegments(scope: Scope, options: CompareOptions) {
     // Проверяем условие перед следующим действием
@@ -622,8 +568,7 @@ export class DemoGateway implements PricingGateway {
     ) {
       // Сообщаем об ошибке входных данных
       invalid('Выберите минимум два разных сегмента');
-    // Завершаем текущий блок
-    }
+    } // Завершаем текущий блок
     // Переменная: результат анализа
     const analysis = await this.getAnalytics(scope);
     // Возвращаем результат текущей функции
@@ -634,12 +579,9 @@ export class DemoGateway implements PricingGateway {
       analysisId: analysis.id,
       // Поле: версия исходных данных
       dataRevision: analysis.dataRevision,
-    // Завершаем текущий блок
-    };
-  // Завершаем текущий блок
-  }
-// Завершаем текущий блок
-}
+    }; // Завершаем текущий блок
+  } // Завершаем текущий блок
+} // Завершаем текущий блок
 // Собираем параметры URL
 function query(input: object) {
   // Переменная: поиск по имени клиента
@@ -654,16 +596,12 @@ function query(input: object) {
       for (const item of values) {
         // Используем поиск по имени клиента
         search.append(key, String(item));
-      // Завершаем текущий блок
-      }
-    // Завершаем текущий блок
-    }
-  // Завершаем текущий блок
-  }
+      } // Завершаем текущий блок
+    } // Завершаем текущий блок
+  } // Завершаем текущий блок
   // Возвращаем результат текущей функции
   return search.toString();
-// Завершаем текущий блок
-}
+} // Завершаем текущий блок
 // Работаем с серверным API
 export class HttpGateway implements PricingGateway {
   // Сохраняем настройки создаваемого объекта
@@ -676,7 +614,7 @@ export class HttpGateway implements PricingGateway {
     const controller = new AbortController();
     // Переменная: таймер
     const timer = window.setTimeout(() => controller.abort(), 15000);
-    // Выполняем операцию с обработкой ошибок
+    // Выполняем операцию; возможную ошибку обработаем в catch
     try {
       // Ждём завершения операции
       response = await fetch(this.base + path, {
@@ -690,13 +628,11 @@ export class HttpGateway implements PricingGateway {
           ...(body ? { 'Content-Type': 'application/json' } : {}),
           // Добавляем ранее подготовленные поля
           ...(key ? { 'Idempotency-Key': key } : {}),
-        // Завершаем текущий блок
-        },
+        }, // Завершаем текущий блок
         // Добавляем ранее подготовленные поля
         ...(body ? { body: JSON.stringify(body) } : {}),
-      // Завершаем текущий блок
-      });
-    // Обрабатываем ошибку операции
+      }); // Завершаем текущий блок
+    // Перехватываем ошибку, чтобы показать сообщение и сохранить работу страницы
     } catch {
       // Прерываем операцию с понятной ошибкой
       throw {
@@ -708,27 +644,24 @@ export class HttpGateway implements PricingGateway {
           message: 'Сервер недоступен или не ответил вовремя. Повторите запрос.',
           // Поле: ошибки отдельных полей
           fields: [],
-          // Поле: номер запроса
+          // Поле: номер последней загрузки, чтобы запоздавший ответ не заменил новые данные
           requestId: crypto.randomUUID(),
-        // Завершаем текущий блок
-        },
-      // Завершаем текущий блок
-      };
-    // Выполняем очистку при любом результате
+        }, // Завершаем текущий блок
+      }; // Завершаем текущий блок
+    // Выполняем очистку после операции независимо от её результата
     } finally {
       // Останавливаем таймер
       window.clearTimeout(timer);
-    // Завершаем текущий блок
-    }
-    // Проверяем условие перед следующим действием
+    } // Завершаем текущий блок
+    // Проверяем HTTP-статус; при ошибке читаем сообщение сервера
     if (!response.ok) {
       // Переменная: сообщение об ошибке
       let error;
-      // Выполняем операцию с обработкой ошибок
+      // Выполняем операцию; возможную ошибку обработаем в catch
       try {
         // Ждём завершения операции
         error = await response.json();
-      // Обрабатываем ошибку операции
+      // Перехватываем ошибку, чтобы показать сообщение и сохранить работу страницы
       } catch {
         // Обновляем значение: сообщение об ошибке
         error = {
@@ -740,52 +673,42 @@ export class HttpGateway implements PricingGateway {
             message: 'Ошибка сервера',
             // Поле: ошибки отдельных полей
             fields: [],
-            // Поле: номер запроса
+            // Поле: номер последней загрузки, чтобы запоздавший ответ не заменил новые данные
             requestId: response.headers.get('X-Request-Id') || '',
-          // Завершаем текущий блок
-          },
-        // Завершаем текущий блок
-        };
-      // Завершаем текущий блок
-      }
+          }, // Завершаем текущий блок
+        }; // Завершаем текущий блок
+      } // Завершаем текущий блок
       // Прерываем операцию с понятной ошибкой
       throw error;
-    // Завершаем текущий блок
-    }
+    } // Завершаем текущий блок
     // Возвращаем результат текущей функции
     return response.json();
-  // Завершаем текущий блок
-  }
+  } // Завершаем текущий блок
   // Получаем пакеты услуг
   listProducts() {
     // Возвращаем результат текущей функции
     return this.request<{ items: Product[]; dataRevision: number }>('/products');
-  // Завершаем текущий блок
-  }
+  } // Завершаем текущий блок
   // Получаем клиентов с поиском и пагинацией
   listClients(queryOptions: { search?: string; offset?: number; limit?: number }) {
     // Возвращаем результат текущей функции
     return this.request<Page<Client> & { dataRevision: number }>('/clients?' + query(queryOptions));
-  // Завершаем текущий блок
-  }
+  } // Завершаем текущий блок
   // Создаём клиента
   createClient(input: { displayName: string }) {
     // Возвращаем результат текущей функции
     return this.request<{ client: Client; dataRevision: number }>('/clients', input);
-  // Завершаем текущий блок
-  }
+  } // Завершаем текущий блок
   // Получаем сделки с фильтрами и сортировкой
   listDeals(queryOptions: DealQuery) {
     // Возвращаем результат текущей функции
     return this.request<Page<Deal> & { dataRevision: number }>('/deals?' + query(queryOptions));
-  // Завершаем текущий блок
-  }
+  } // Завершаем текущий блок
   // Создаём сделку
   createDeal(input: DealCreate, key: string) {
     // Возвращаем результат текущей функции
     return this.request<{ deal: Deal; dataRevision: number }>('/deals', input, key);
-  // Завершаем текущий блок
-  }
+  } // Завершаем текущий блок
   // Сохраняем изменения сделки
   updateDeal(id: string, input: DealCreate, expectedVersion: number) {
     // Возвращаем результат текущей функции
@@ -798,10 +721,8 @@ export class HttpGateway implements PricingGateway {
       undefined,
       // Передаём указанное текстовое значение
       'PUT',
-    // Завершаем вызов или выражение
-    );
-  // Завершаем текущий блок
-  }
+    ); // Завершаем вызов или выражение
+  } // Завершаем текущий блок
   // Удаляем сделку из текущих расчётов
   deleteDeal(id: string, expectedVersion: number) {
     // Возвращаем результат текущей функции
@@ -814,16 +735,13 @@ export class HttpGateway implements PricingGateway {
       undefined,
       // Передаём указанное текстовое значение
       'DELETE',
-    // Завершаем вызов или выражение
-    );
-  // Завершаем текущий блок
-  }
+    ); // Завершаем вызов или выражение
+  } // Завершаем текущий блок
   // Получаем версии сделки
   dealHistory(id: string) {
     // Возвращаем результат текущей функции
     return this.request<{ items: DealHistory[] }>('/deals/' + encodeURIComponent(id) + '/history');
-  // Завершаем текущий блок
-  }
+  } // Завершаем текущий блок
   // Получаем снимок исходных сделок
   analysisSources(
     // Параметр: идентификатор записи
@@ -834,30 +752,25 @@ export class HttpGateway implements PricingGateway {
       offset?: number;
       // Поле: размер страницы
       limit?: number;
-    // Завершаем текущий блок
-    },
+    }, // Завершаем текущий блок
   // Начинаем тело функции или условия
   ) {
     // Возвращаем результат текущей функции
     return this.request<Page<Deal> & { analysisId: string; dataRevision: number }>(
       // Передаём указанное текстовое значение
       '/analyses/' + encodeURIComponent(id) + '/sources?' + query(queryOptions),
-    // Завершаем вызов или выражение
-    );
-  // Завершаем текущий блок
-  }
+    ); // Завершаем вызов или выражение
+  } // Завершаем текущий блок
   // Получаем расчёт аналитики
   getAnalytics(scope: Scope) {
     // Возвращаем результат текущей функции
     return this.request<Analysis>('/analytics?' + query(scope));
-  // Завершаем текущий блок
-  }
+  } // Завершаем текущий блок
   // Получаем данные обзора
   getDashboard(scope: Scope) {
     // Возвращаем результат текущей функции
     return this.request<{ analysis: Analysis; dataRevision: number }>('/dashboard?' + query(scope));
-  // Завершаем текущий блок
-  }
+  } // Завершаем текущий блок
   // Получаем сегменты клиентов
   listSegments(
     // Параметр: пакет, срок и период выборки
@@ -868,18 +781,15 @@ export class HttpGateway implements PricingGateway {
       offset?: number;
       // Поле: размер страницы
       limit?: number;
-    // Завершаем текущий блок
-    },
+    }, // Завершаем текущий блок
   // Начинаем тело функции или условия
   ) {
     // Возвращаем результат текущей функции
     return this.request<Page<ClientSegment> & { analysisId: string; dataRevision: number }>(
       // Передаём указанное текстовое значение
       '/segments?' + query({ ...scope, ...page }),
-    // Завершаем вызов или выражение
-    );
-  // Завершаем текущий блок
-  }
+    ); // Завершаем вызов или выражение
+  } // Завершаем текущий блок
   // Сравниваем показатели сегментов
   compareSegments(scope: Scope, options: CompareOptions) {
     // Возвращаем результат текущей функции
@@ -898,9 +808,6 @@ export class HttpGateway implements PricingGateway {
           direction: options.direction,
         // Завершаем текущий блок
         }),
-    // Завершаем вызов или выражение
-    );
-  // Завершаем текущий блок
-  }
-// Завершаем текущий блок
-}
+    ); // Завершаем вызов или выражение
+  } // Завершаем текущий блок
+} // Завершаем текущий блок

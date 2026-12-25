@@ -26,8 +26,7 @@ describe('pricing contracts', () => {
     expect(result.segmentSummary.reduce((n, b) => n + b.clientsCount, 0)).toBe(4);
     // Проверяем ожидаемый результат
     expect(result.segments.map((s) => s.code)).toEqual(['high', 'medium', 'low', 'insufficient_data']);
-  // Завершаем текущий блок
-  });
+  }); // Завершаем текущий блок
   // Проверяем описанный сценарий
   it('handles empty and one-price samples', () => {
     // Проверяем ожидаемый результат
@@ -38,8 +37,7 @@ describe('pricing contracts', () => {
     expect(same.priceBins).toHaveLength(1);
     // Проверяем ожидаемый результат
     expect(same.segments[0].reason).toBe('single_price');
-  // Завершаем текущий блок
-  });
+  }); // Завершаем текущий блок
   // Используем it
   it.each([
     // Используем результат выражения
@@ -62,7 +60,7 @@ describe('pricing contracts', () => {
             ...fixture.deals[0],
             // Поле: идентификатор записи
             id: `b${i}`,
-            // Поле: цена в копейках
+            // Поле: цена в целых копейках, чтобы сохранять точность денежных расчётов
             priceMinor: 100,
             // Поле: покупка или отказ
             outcome: i < 6 ? 'purchase' : 'refusal',
@@ -82,18 +80,16 @@ describe('pricing contracts', () => {
             ...fixture.deals[0],
             // Поле: идентификатор записи
             id: `t${i}`,
-            // Поле: цена в копейках
+            // Поле: цена в целых копейках, чтобы сохранять точность денежных расчётов
             priceMinor: 400,
             // Поле: покупка или отказ
             outcome: i < Number(purchases) ? 'purchase' : 'refusal',
           // Продолжаем вычисление: предложения по высокой цене
           }) as Deal,
-      // Завершаем вызов или выражение
-      );
+      ); // Завершаем вызов или выражение
     // Проверяем ожидаемый результат
     expect(segmentClients([...bottom, ...top])[0].code).toBe(code);
-  // Завершаем текущий блок
-  });
+  }); // Завершаем текущий блок
   // Проверяем описанный сценарий
   it('parses decimal currency without float errors', () => {
     // Проверяем ожидаемый результат
@@ -102,8 +98,7 @@ describe('pricing contracts', () => {
     expect(() => moneyInput('0')).toThrow();
     // Проверяем ожидаемый результат
     expect(() => moneyInput('1.001')).toThrow();
-  // Завершаем текущий блок
-  });
+  }); // Завершаем текущий блок
   // Проверяем описанный сценарий
   it('writes once after a retry and updates analytics revision', async () => {
     // Переменная: объект доступа к данным
@@ -116,14 +111,13 @@ describe('pricing contracts', () => {
         ...scope,
         // Поле: идентификатор клиента
         clientId: fixture.clients[0].id,
-        // Поле: цена в копейках
+        // Поле: цена в целых копейках, чтобы сохранять точность денежных расчётов
         priceMinor: 1500000,
         // Поле: покупка или отказ
         outcome: 'purchase',
         // Поле: дата сделки
         occurredOn: '2026-09-01',
-      // Завершаем текущий блок
-      };
+      }; // Завершаем текущий блок
     // Переменная: a
     const a = await gateway.createDeal(body, 'one');
     // Проверяем ожидаемый результат
@@ -132,12 +126,10 @@ describe('pricing contracts', () => {
     await expect(gateway.createDeal({ ...body, priceMinor: 2000000 }, 'one')).rejects.toMatchObject({
       // Поле: сообщение об ошибке
       error: { code: 'IDEMPOTENCY_CONFLICT' },
-    // Завершаем текущий блок
-    });
+    }); // Завершаем текущий блок
     // Проверяем ожидаемый результат
     expect((await gateway.getAnalytics(scope)).summary.dealsCount).toBe(before.summary.dealsCount + 1);
-  // Завершаем текущий блок
-  });
+  }); // Завершаем текущий блок
   // Проверяем описанный сценарий
   it('filters with AND and rejects reversed price bounds', async () => {
     // Переменная: объект доступа к данным
@@ -154,8 +146,7 @@ describe('pricing contracts', () => {
       priceFromMinor: 4000000,
       // Поле: размер страницы
       limit: 1,
-    // Завершаем текущий блок
-    });
+    }); // Завершаем текущий блок
     // Проверяем ожидаемый результат
     expect(rows.total).toBe(2);
     // Проверяем ожидаемый результат
@@ -164,9 +155,6 @@ describe('pricing contracts', () => {
     await expect(gateway.listDeals({ ...scope, priceFromMinor: 2, priceToMinor: 1 })).rejects.toMatchObject({
       // Поле: сообщение об ошибке
       error: { code: 'VALIDATION_ERROR' },
-    // Завершаем текущий блок
-    });
-  // Завершаем текущий блок
-  });
-// Завершаем текущий блок
-});
+    }); // Завершаем текущий блок
+  }); // Завершаем текущий блок
+}); // Завершаем текущий блок

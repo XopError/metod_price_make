@@ -1,27 +1,7 @@
 // Подключаем создание Redux-хранилища и действий
 import { createAsyncThunk, createSlice, type PayloadAction } from '@reduxjs/toolkit';
 // Подключаем типы и названия сущностей проекта
-import type {
-  // Подключаем тип результата анализа
-  Analysis,
-  // Подключаем тип клиента
-  Client,
-  // Подключаем тип сделки
-  Deal,
-  // Подключаем тип полей новой сделки
-  DealCreate,
-  // Подключаем тип фильтров сделки
-  DealQuery,
-  // Подключаем тип страницы записей
-  Page,
-  // Подключаем интерфейс источника данных
-  PricingGateway,
-  // Подключаем тип пакета услуг
-  Product,
-  // Подключаем тип параметров выборки
-  Scope,
-// Завершаем список подключаемых имён
-} from '../domain/contracts';
+import type { Analysis, Client, Deal, DealCreate, DealQuery, Page, PricingGateway, Product, Scope, } from '../domain/contracts';
 // Подключаем проверки ввода и сообщения ошибок
 import { message } from '../domain/validation';
 // Описываем допустимую структуру данных
@@ -44,13 +24,12 @@ export type PricingData = {
   products: Product[];
   // Поле: список сделок
   deals: Page<Deal>;
-// Завершаем текущий блок
-};
+}; // Завершаем текущий блок
 // Описываем допустимую структуру данных
 export type PricingState = {
   // Поле: режим работы
   mode: DataMode;
-  // Поле: номер смены источника данных
+  // Поле: номер смены источника; по нему отбрасываем старые запросы
   generation: number;
   // Поле: пакет, срок и период выборки
   scope: Scope;
@@ -62,29 +41,26 @@ export type PricingState = {
   loading: boolean;
   // Поле: сообщение об ошибке
   error: string;
-  // Поле: номер запроса
+  // Поле: номер последней загрузки, чтобы запоздавший ответ не заменил новые данные
   requestId: string | null;
-// Завершаем текущий блок
-};
+}; // Завершаем текущий блок
 // Описываем допустимую структуру данных
 export type PricingRoot = {
   // Поле: состояние проекта ценообразования
   pricing: PricingState;
-// Завершаем текущий блок
-};
+}; // Завершаем текущий блок
 // Описываем допустимую структуру данных
 export type PricingServices = {
   // Поле: объект доступа к данным
   gateway: (state: PricingState) => PricingGateway;
-// Завершаем текущий блок
-};
+}; // Завершаем текущий блок
 // Создаём начальное состояние Redux
 export function initialPricingState(mode: DataMode = 'api'): PricingState {
   // Возвращаем результат текущей функции
   return {
     // Поле: режим работы
     mode,
-    // Поле: номер смены источника данных
+    // Поле: номер смены источника; по нему отбрасываем старые запросы
     generation: 0,
     // Поле: пакет, срок и период выборки
     scope: { productKey: 'service-package-a', termMonths: 12, currency: 'RUB' },
@@ -96,12 +72,10 @@ export function initialPricingState(mode: DataMode = 'api'): PricingState {
     loading: true,
     // Поле: сообщение об ошибке
     error: '',
-    // Поле: номер запроса
+    // Поле: номер последней загрузки, чтобы запоздавший ответ не заменил новые данные
     requestId: null,
-  // Завершаем текущий блок
-  };
-// Завершаем текущий блок
-}
+  }; // Завершаем текущий блок
+} // Завершаем текущий блок
 // Переменная: pricingThunk
 const pricingThunk = createAsyncThunk.withTypes<{
   // Поле: состояние Redux
@@ -112,7 +86,7 @@ const pricingThunk = createAsyncThunk.withTypes<{
   rejectValue: string;
 // Продолжаем вычисление: pricingThunk
 }>();
-// Загружаем согласованные данные для Redux
+// Загружаем сделки и аналитику одной версии, чтобы показатели совпадали
 export const loadPricing = pricingThunk<
   // Продолжаем вычисление: loadPricing
   PricingData,
@@ -120,8 +94,7 @@ export const loadPricing = pricingThunk<
   | {
       // Поле: фоновое обновление
       background?: boolean;
-    // Завершаем текущий блок
-    }
+    } // Завершаем текущий блок
   // Разрешаем ещё один вариант типа
   | undefined
 // Продолжаем вычисление: loadPricing
@@ -130,15 +103,15 @@ export const loadPricing = pricingThunk<
   'pricing/load',
   // Продолжаем вычисление: loadPricing
   async (_, { getState, extra, rejectWithValue }) => {
-    // Загружаем согласованные данные для Redux
+    // Загружаем сделки и аналитику одной версии, чтобы показатели совпадали
     const state = getState().pricing;
-    // Загружаем согласованные данные для Redux
+    // Загружаем сделки и аналитику одной версии, чтобы показатели совпадали
     const gateway = extra.gateway(state);
-    // Выполняем операцию с обработкой ошибок
+    // Выполняем операцию; возможную ошибку обработаем в catch
     try {
       // Обрабатываем записи последовательно
       for (let attempt = 0; attempt < 3; attempt++) {
-        // Загружаем согласованные данные для Redux
+        // Загружаем сделки и аналитику одной версии, чтобы показатели совпадали
         const [dashboard, products, deals, firstClients] = await Promise.all([
           // Продолжаем вычисление: [dashboard, products, deals, firstClients]
           gateway.getDashboard(state.scope),
@@ -150,9 +123,9 @@ export const loadPricing = pricingThunk<
           gateway.listClients({ limit: 100 }),
         // Завершаем список
         ]);
-        // Загружаем согласованные данные для Redux
+        // Загружаем сделки и аналитику одной версии, чтобы показатели совпадали
         const clients = [...firstClients.items];
-        // Загружаем согласованные данные для Redux
+        // Загружаем сделки и аналитику одной версии, чтобы показатели совпадали
         const revisions = [
           // Продолжаем вычисление: версии загруженных наборов
           products.dataRevision,
@@ -164,40 +137,33 @@ export const loadPricing = pricingThunk<
           dashboard.analysis.dataRevision,
           // Продолжаем вычисление: версии загруженных наборов
           dashboard.dataRevision,
-        // Завершаем список
-        ];
+        ]; // Завершаем список
         // Обрабатываем записи последовательно
         for (let offset = 100; offset < firstClients.total; offset += 100) {
-          // Загружаем согласованные данные для Redux
+          // Загружаем сделки и аналитику одной версии, чтобы показатели совпадали
           const page = await gateway.listClients({ offset, limit: 100 });
           // Добавляем запись в результат
           clients.push(...page.items);
           // Добавляем запись в результат
           revisions.push(page.dataRevision);
-        // Завершаем текущий блок
-        }
+        } // Завершаем текущий блок
         // Сверяем версии загруженных данных
         if (revisions.every((revision) => revision === dashboard.dataRevision)) {
           // Возвращаем результат текущей функции
           return { analysis: dashboard.analysis, products: products.items, clients, deals };
-        // Завершаем текущий блок
-        }
-      // Завершаем текущий блок
-      }
-      // Возвращаем результат текущей функции
+        } // Завершаем текущий блок
+      } // Завершаем текущий блок
+      // Передаём понятный текст ошибки в Redux для отображения на странице
       return rejectWithValue('Данные меняются. Обновите страницу ещё раз.');
-    // Обрабатываем ошибку операции
+    // Перехватываем ошибку, чтобы показать сообщение и сохранить работу страницы
     } catch (error) {
-      // Возвращаем результат текущей функции
+      // Передаём понятный текст ошибки в Redux для отображения на странице
       return rejectWithValue(message(error));
-    // Завершаем текущий блок
-    }
-  // Завершаем текущий блок
-  },
+    } // Завершаем текущий блок
+  }, // Завершаем текущий блок
   // Продолжаем вычисление: loadPricing
   { condition: (options, { getState }) => !(options?.background && getState().pricing.requestId) },
-// Завершаем вызов или выражение
-);
+); // Завершаем вызов или выражение
 // Создаём клиента
 export const createClient = pricingThunk<Client, string>(
   // Продолжаем вычисление: createClient
@@ -206,28 +172,24 @@ export const createClient = pricingThunk<Client, string>(
   async (name, { getState, extra, dispatch, rejectWithValue }) => {
     // Создаём клиента
     const state = getState().pricing;
-    // Выполняем операцию с обработкой ошибок
+    // Выполняем операцию; возможную ошибку обработаем в catch
     try {
       // Создаём клиента
       const result = await extra.gateway(state).createClient({ displayName: name });
-      // Проверяем, не изменился ли источник данных
+      // Обновляем экран только если пользователь ещё не сменил источник данных
       if (getState().pricing.generation === state.generation) {
-        // Ждём выполнения действия Redux
+        // После изменения загружаем свежие сделки и связанные показатели
         await dispatch(loadPricing());
-      // Завершаем текущий блок
-      }
+      } // Завершаем текущий блок
       // Возвращаем результат текущей функции
       return result.client;
-    // Обрабатываем ошибку операции
+    // Перехватываем ошибку, чтобы показать сообщение и сохранить работу страницы
     } catch (error) {
-      // Возвращаем результат текущей функции
+      // Передаём понятный текст ошибки в Redux для отображения на странице
       return rejectWithValue(message(error));
-    // Завершаем текущий блок
-    }
-  // Завершаем текущий блок
-  },
-// Завершаем вызов или выражение
-);
+    } // Завершаем текущий блок
+  }, // Завершаем текущий блок
+); // Завершаем вызов или выражение
 // Создаём сделку
 export const createDeal = pricingThunk<
   // Продолжаем вычисление: createDeal
@@ -236,32 +198,28 @@ export const createDeal = pricingThunk<
   {
     // Поле: входные данные
     input: DealCreate;
-    // Поле: ключ повторной отправки
+    // Поле: ключ повторной отправки, защищающий от создания одинаковых сделок
     key: string;
-  // Завершаем текущий блок
-  }
+  } // Завершаем текущий блок
 // Продолжаем вычисление: createDeal
 >('pricing/createDeal', async ({ input, key }, { getState, extra, dispatch, rejectWithValue }) => {
   // Создаём сделку
   const state = getState().pricing;
-  // Выполняем операцию с обработкой ошибок
+  // Выполняем операцию; возможную ошибку обработаем в catch
   try {
     // Ждём завершения операции
     await extra.gateway(state).createDeal(input, key);
-    // Проверяем, не изменился ли источник данных
+    // Обновляем экран только если пользователь ещё не сменил источник данных
     if (getState().pricing.generation === state.generation) {
-      // Ждём выполнения действия Redux
+      // После изменения загружаем свежие сделки и связанные показатели
       await dispatch(loadPricing());
-    // Завершаем текущий блок
-    }
-  // Обрабатываем ошибку операции
+    } // Завершаем текущий блок
+  // Перехватываем ошибку, чтобы показать сообщение и сохранить работу страницы
   } catch (error) {
-    // Возвращаем результат текущей функции
+    // Передаём понятный текст ошибки в Redux для отображения на странице
     return rejectWithValue(message(error));
-  // Завершаем текущий блок
-  }
-// Завершаем текущий блок
-});
+  } // Завершаем текущий блок
+}); // Завершаем текущий блок
 // Сохраняем изменения сделки
 export const updateDeal = pricingThunk<
   // Продолжаем вычисление: updateDeal
@@ -272,30 +230,26 @@ export const updateDeal = pricingThunk<
     deal: Deal;
     // Поле: входные данные
     input: DealCreate;
-  // Завершаем текущий блок
-  }
+  } // Завершаем текущий блок
 // Продолжаем вычисление: updateDeal
 >('pricing/updateDeal', async ({ deal, input }, { getState, extra, dispatch, rejectWithValue }) => {
   // Сохраняем изменения сделки
   const state = getState().pricing;
-  // Выполняем операцию с обработкой ошибок
+  // Выполняем операцию; возможную ошибку обработаем в catch
   try {
     // Ждём завершения операции
     await extra.gateway(state).updateDeal(deal.id, input, deal.version ?? 1);
-    // Проверяем, не изменился ли источник данных
+    // Обновляем экран только если пользователь ещё не сменил источник данных
     if (getState().pricing.generation === state.generation) {
-      // Ждём выполнения действия Redux
+      // После изменения загружаем свежие сделки и связанные показатели
       await dispatch(loadPricing());
-    // Завершаем текущий блок
-    }
-  // Обрабатываем ошибку операции
+    } // Завершаем текущий блок
+  // Перехватываем ошибку, чтобы показать сообщение и сохранить работу страницы
   } catch (error) {
-    // Возвращаем результат текущей функции
+    // Передаём понятный текст ошибки в Redux для отображения на странице
     return rejectWithValue(message(error));
-  // Завершаем текущий блок
-  }
-// Завершаем текущий блок
-});
+  } // Завершаем текущий блок
+}); // Завершаем текущий блок
 // Удаляем сделку из текущих расчётов
 export const deleteDeal = pricingThunk<void, Deal>(
   // Продолжаем вычисление: deleteDeal
@@ -304,38 +258,33 @@ export const deleteDeal = pricingThunk<void, Deal>(
   async (deal, { getState, extra, dispatch, rejectWithValue }) => {
     // Удаляем сделку из текущих расчётов
     const state = getState().pricing;
-    // Выполняем операцию с обработкой ошибок
+    // Выполняем операцию; возможную ошибку обработаем в catch
     try {
       // Ждём завершения операции
       await extra.gateway(state).deleteDeal(deal.id, deal.version ?? 1);
-      // Проверяем, не изменился ли источник данных
+      // Обновляем экран только если пользователь ещё не сменил источник данных
       if (getState().pricing.generation === state.generation) {
-        // Ждём выполнения действия Redux
+        // После изменения загружаем свежие сделки и связанные показатели
         await dispatch(loadPricing());
-      // Завершаем текущий блок
-      }
-    // Обрабатываем ошибку операции
+      } // Завершаем текущий блок
+    // Перехватываем ошибку, чтобы показать сообщение и сохранить работу страницы
     } catch (error) {
-      // Возвращаем результат текущей функции
+      // Передаём понятный текст ошибки в Redux для отображения на странице
       return rejectWithValue(message(error));
-    // Завершаем текущий блок
-    }
-  // Завершаем текущий блок
-  },
-// Завершаем вызов или выражение
-);
-// Сбрасываем данные предыдущей выборки
+    } // Завершаем текущий блок
+  }, // Завершаем текущий блок
+); // Завершаем вызов или выражение
+// Очищаем прошлую выборку, чтобы не показать её с новыми фильтрами
 function invalidateSelection(state: PricingState) {
-  // Обновляем номер запроса
+  // Обновляем номер последней загрузки, чтобы запоздавший ответ не заменил новые данные
   state.requestId = null;
-  // Обновляем общие данные сайта
+  // Убираем прошлые данные, пока загружается новая выборка
   state.data = null;
   // Обновляем сообщение об ошибке
   state.error = '';
   // Обновляем признак загрузки
   state.loading = true;
-// Завершаем текущий блок
-}
+} // Завершаем текущий блок
 // Переменная: pricingSlice
 const pricingSlice = createSlice({
   // Поле: название
@@ -347,44 +296,36 @@ const pricingSlice = createSlice({
     // Меняем источник данных
     modeChanged(state, action: PayloadAction<DataMode>) {
       // Проверяем условие перед следующим действием
-      if (state.mode === action.payload) {
-        // Заканчиваем функцию без результата
-        return;
-      // Завершаем текущий блок
-      }
+      if (state.mode === action.payload) return;
       // Обновляем режим работы
       state.mode = action.payload;
-      // Поле: обработка обычных действий
+      // Меняем номер источника, чтобы прежние запросы больше не влияли на экран
       state.generation++;
-      // Сбрасываем данные предыдущей выборки
+      // Очищаем прошлую выборку, чтобы не показать её с новыми фильтрами
       invalidateSelection(state);
-    // Завершаем текущий блок
-    },
+    }, // Завершаем текущий блок
     // Меняем пакет, срок и период
     scopeChanged(state, action: PayloadAction<Scope>) {
       // Обновляем пакет, срок и период выборки
       state.scope = action.payload;
-      // Обновляем применённые фильтры
+      // Сбрасываем фильтры при переходе к другой выборке
       state.filters = {};
-      // Сбрасываем данные предыдущей выборки
+      // Очищаем прошлую выборку, чтобы не показать её с новыми фильтрами
       invalidateSelection(state);
-    // Завершаем текущий блок
-    },
+    }, // Завершаем текущий блок
     // Меняем фильтры таблицы
     filtersChanged(state, action: PayloadAction<Filters>) {
       // Обновляем применённые фильтры
       state.filters = action.payload;
-      // Сбрасываем данные предыдущей выборки
+      // Очищаем прошлую выборку, чтобы не показать её с новыми фильтрами
       invalidateSelection(state);
-    // Завершаем текущий блок
-    },
-  // Завершаем текущий блок
-  },
+    }, // Завершаем текущий блок
+  }, // Завершаем текущий блок
   // Поле: обработка результатов асинхронных действий
   extraReducers: (builder) => {
     // Обрабатываем результат асинхронного действия Redux
     builder.addCase(loadPricing.pending, (state, action) => {
-      // Обновляем номер запроса
+      // Обновляем номер последней загрузки, чтобы запоздавший ответ не заменил новые данные
       state.requestId = action.meta.requestId;
       // Обновляем сообщение об ошибке
       state.error = '';
@@ -392,48 +333,34 @@ const pricingSlice = createSlice({
       if (!action.meta.arg?.background) {
         // Обновляем признак загрузки
         state.loading = true;
-        // Обновляем общие данные сайта
+        // Убираем прошлые данные, пока загружается новая выборка
         state.data = null;
-      // Завершаем текущий блок
-      }
-    // Завершаем текущий блок
-    });
+      } // Завершаем текущий блок
+    }); // Завершаем текущий блок
     // Обрабатываем результат асинхронного действия Redux
     builder.addCase(loadPricing.fulfilled, (state, action) => {
-      // Проверяем, относится ли ответ к текущему запросу
-      if (state.requestId !== action.meta.requestId) {
-        // Заканчиваем функцию без результата
-        return;
-      // Завершаем текущий блок
-      }
-      // Обновляем общие данные сайта
+      // Игнорируем ответ старой загрузки, если уже началась новая
+      if (state.requestId !== action.meta.requestId) return;
+      // Записываем свежий результат; подписанные компоненты обновятся
       state.data = action.payload;
       // Обновляем признак загрузки
       state.loading = false;
-      // Обновляем номер запроса
+      // Обновляем номер последней загрузки, чтобы запоздавший ответ не заменил новые данные
       state.requestId = null;
-    // Завершаем текущий блок
-    });
+    }); // Завершаем текущий блок
     // Обрабатываем результат асинхронного действия Redux
     builder.addCase(loadPricing.rejected, (state, action) => {
-      // Проверяем, относится ли ответ к текущему запросу
-      if (state.requestId !== action.meta.requestId) {
-        // Заканчиваем функцию без результата
-        return;
-      // Завершаем текущий блок
-      }
+      // Игнорируем ответ старой загрузки, если уже началась новая
+      if (state.requestId !== action.meta.requestId) return;
       // Обновляем сообщение об ошибке
       state.error = action.payload ?? 'Не удалось загрузить данные';
       // Обновляем признак загрузки
       state.loading = false;
-      // Обновляем номер запроса
+      // Обновляем номер последней загрузки, чтобы запоздавший ответ не заменил новые данные
       state.requestId = null;
-    // Завершаем текущий блок
-    });
-  // Завершаем текущий блок
-  },
-// Завершаем текущий блок
-});
+    }); // Завершаем текущий блок
+  }, // Завершаем текущий блок
+}); // Завершаем текущий блок
 // Переменная: значение
 export const { modeChanged, scopeChanged, filtersChanged } = pricingSlice.actions;
 // Переменная: selectPricing

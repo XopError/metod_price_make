@@ -8,5 +8,4 @@ export default defineConfig({
   plugins: [react()],
   // Поле: server
   server: { port: 5173, proxy: { '/api': 'http://127.0.0.1:8000' } },
-// Завершаем текущий блок
-});
+}); // Завершаем текущий блок

@@ -3,25 +3,16 @@ import { type ClientSegment, type Deal, type Parameters, parameters } from './co
 // Определяем ценовой диапазон предложения
 export function binIndex(price: number, low: number, high: number): 0 | 1 | 2 {
   // Проверяем условие перед следующим действием
-  if (low === high) {
-    // Возвращаем результат текущей функции
-    return 0;
-  // Завершаем текущий блок
-  }
+  if (low === high) return 0;
   // Переменная: номер элемента
   const index = Math.floor((3 * (price - low)) / (high - low));
   // Возвращаем результат текущей функции
   return Math.min(2, index) as 0 | 1 | 2;
-// Завершаем текущий блок
-}
+} // Завершаем текущий блок
 // Определяем чувствительность каждого клиента
 export function segmentClients(deals: Deal[], settings: Parameters = parameters): ClientSegment[] {
   // Проверяем условие перед следующим действием
-  if (deals.length === 0) {
-    // Возвращаем пустой список
-    return [];
-  // Завершаем текущий блок
-  }
+  if (deals.length === 0) return [];
   // Переменная: минимальная цена
   const low = deals.reduce((minimum, deal) => Math.min(minimum, deal.priceMinor), Infinity);
   // Переменная: максимальная цена
@@ -36,8 +27,7 @@ export function segmentClients(deals: Deal[], settings: Parameters = parameters)
     clientDeals.push(deal);
     // Сохраняем значение по ключу
     grouped.set(deal.clientId, clientDeals);
-  // Завершаем текущий блок
-  }
+  } // Завершаем текущий блок
   // Переменная: полученный результат
   const result: ClientSegment[] = [];
   // Переменная: уникальные идентификаторы клиентов
@@ -74,9 +64,9 @@ export function segmentClients(deals: Deal[], settings: Parameters = parameters)
       const bottomPurchases = BigInt(bottom.filter((deal) => deal.outcome === 'purchase').length);
       // Переменная: число покупок по высокой цене
       const topPurchases = BigInt(top.filter((deal) => deal.outcome === 'purchase').length);
-      // Переменная: точная разность долей без деления
+      // Переменная: точная разность вероятностей без промежуточного округления
       const numerator = bottomPurchases * BigInt(top.length) - topPurchases * BigInt(bottom.length);
-      // Переменная: общий знаменатель долей
+      // Переменная: общий знаменатель для точного сравнения долей покупок
       const denominator = BigInt(bottom.length) * BigInt(top.length);
       // Проверяем условие перед следующим действием
       if (numerator < 0n) {
@@ -96,19 +86,14 @@ export function segmentClients(deals: Deal[], settings: Parameters = parameters)
         } else {
           // Обновляем значение: код результата
           code = 'low';
-        // Завершаем текущий блок
-        }
+        } // Завершаем текущий блок
         // Округляем снижение вероятности до шести знаков
         score = Math.round((Number(numerator) / Number(denominator)) * 1000000) / 1000000;
-      // Завершаем текущий блок
-      }
-    // Завершаем текущий блок
-    }
+      } // Завершаем текущий блок
+    } // Завершаем текущий блок
     // Добавляем запись в результат
     result.push({ clientId, code, score, reason, dealsCount: clientDeals.length });
-  // Завершаем текущий блок
-  }
+  } // Завершаем текущий блок
   // Возвращаем результат текущей функции
   return result;
-// Завершаем текущий блок
-}
+} // Завершаем текущий блок

@@ -6,7 +6,7 @@ import { DemoGateway, HttpGateway } from '../data/gateway';
 import type { PricingGateway } from '../domain/contracts';
 // Подключаем состояние и действия проекта
 import pricingReducer, { initialPricingState, type DataMode, type PricingServices } from './pricingSlice';
-// Создаём хранилище Redux
+// Создаём общее хранилище и подключаем обработку асинхронных действий
 export function createPricingStore(
   // Параметр: настройки
   options: {
@@ -18,7 +18,7 @@ export function createPricingStore(
   } = {},
 // Начинаем тело функции или условия
 ) {
-  // Переменная: номер смены источника данных
+  // Переменная: номер смены источника; по нему отбрасываем старые запросы
   let generation = -1;
   // Переменная: объект доступа к данным
   let gateway: PricingGateway;
@@ -34,16 +34,13 @@ export function createPricingStore(
       if (generation !== state.generation) {
         // Обновляем значение: объект доступа к данным
         gateway = factory(state.mode);
-        // Обновляем значение: номер смены источника данных
+        // Обновляем значение: номер смены источника; по нему отбрасываем старые запросы
         generation = state.generation;
-      // Завершаем текущий блок
-      }
+      } // Завершаем текущий блок
       // Возвращаем результат текущей функции
       return gateway;
-    // Завершаем текущий блок
-    },
-  // Завершаем текущий блок
-  };
+    }, // Завершаем текущий блок
+  }; // Завершаем текущий блок
   // Переменная: настроенное хранилище
   const configuredStore = configureStore({
     // Поле: обработчики изменения состояния
@@ -60,16 +57,13 @@ export function createPricingStore(
         ? { name: 'Методика ценообразования' }
         // Поле: подключение расширения Redux DevTools
         : false,
-  // Завершаем текущий блок
-  });
+  }); // Завершаем текущий блок
   // Возвращаем результат текущей функции
   return Object.assign(configuredStore, {
     // Поле: получение текущего источника данных
     getGateway: () => services.gateway(configuredStore.getState().pricing),
-  // Завершаем текущий блок
-  });
-// Завершаем текущий блок
-}
+  }); // Завершаем текущий блок
+} // Завершаем текущий блок
 // Переменная: хранилище Redux
 export const store = createPricingStore({ mode: import.meta.env.VITE_DATA_MODE === 'demo' ? 'demo' : 'api' });
 // Описываем допустимую структуру данных

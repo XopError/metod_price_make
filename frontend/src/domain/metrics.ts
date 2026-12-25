@@ -16,8 +16,7 @@ export function metrics(deals: Deal[]): Metrics {
   for (const deal of deals) {
     // Прибавляем цену сделки к общей сумме
     priceSum += BigInt(deal.priceMinor);
-  // Завершаем текущий блок
-  }
+  } // Завершаем текущий блок
   // Переменная: доля покупок
   let purchaseRate: number | null = null;
   // Переменная: доля отказов
@@ -34,8 +33,7 @@ export function metrics(deals: Deal[]): Metrics {
     const count = BigInt(dealsCount);
     // Обновляем значение: средняя цена в копейках
     averagePriceMinor = Number((priceSum * 2n + count) / (count * 2n));
-  // Завершаем текущий блок
-  }
+  } // Завершаем текущий блок
   // Возвращаем результат текущей функции
   return {
     // Поле: количество клиентов
@@ -52,7 +50,5 @@ export function metrics(deals: Deal[]): Metrics {
     refusalRate,
     // Поле: средняя цена в копейках
     averagePriceMinor,
-  // Завершаем текущий блок
-  };
-// Завершаем текущий блок
-}
+  }; // Завершаем текущий блок
+} // Завершаем текущий блок

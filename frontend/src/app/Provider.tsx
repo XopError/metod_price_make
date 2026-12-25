@@ -14,7 +14,7 @@ import {
   deleteDeal,
   // Меняем фильтры таблицы
   filtersChanged,
-  // Загружаем согласованные данные для Redux
+  // Загружаем сделки и аналитику одной версии, чтобы показатели совпадали
   loadPricing,
   // Меняем источник данных
   modeChanged,
@@ -36,7 +36,7 @@ export function PricingProvider({ children }: { children: ReactNode }) {
   const dispatch = useAppDispatch();
   // Читаем общее состояние Redux
   const { mode, scope, filters } = useAppSelector(selectPricing);
-  // Запускаем действие при изменении зависимостей
+  // Запускаем действие при открытии компонента или изменении зависимостей
   useEffect(() => {
     // Отправляем HTTP-запрос
     const request = dispatch(loadPricing());
@@ -44,7 +44,7 @@ export function PricingProvider({ children }: { children: ReactNode }) {
     return () => request.abort();
   // Используем результат выражения
   }, [dispatch, mode, scope, filters]);
-  // Запускаем действие при изменении зависимостей
+  // Запускаем действие при открытии компонента или изменении зависимостей
   useEffect(() => {
     // Обновляем данные открытой страницы
     const update = () => {
@@ -52,13 +52,11 @@ export function PricingProvider({ children }: { children: ReactNode }) {
       if (!document.hidden) {
         // Передаём действие в Redux
         void dispatch(loadPricing({ background: true }));
-      // Завершаем текущий блок
-      }
-    // Завершаем текущий блок
-    };
-    // Переменная: таймер
+      } // Завершаем текущий блок
+    }; // Завершаем текущий блок
+    // Проверяем обновления каждые десять секунд, пока страница открыта
     const timer = window.setInterval(update, 10000);
-    // Подписываемся на событие окна
+    // Обновляем данные, когда пользователь возвращается к окну браузера
     window.addEventListener('focus', update);
     // Задаём очистку при уходе со страницы
     return () => {
@@ -66,15 +64,13 @@ export function PricingProvider({ children }: { children: ReactNode }) {
       window.clearInterval(timer);
       // Удаляем подписку на событие
       window.removeEventListener('focus', update);
-    // Завершаем текущий блок
-    };
+    }; // Завершаем текущий блок
   // Используем результат выражения
   }, [dispatch]);
   // Возвращаем результат текущей функции
   return children;
-// Завершаем текущий блок
-}
-// Даём компонентам доступ к данным и действиям Redux
+} // Завершаем текущий блок
+// Даём страницам доступ к общим данным и действиям Redux
 export function usePricing() {
   // Читаем общее состояние Redux
   const state = useAppSelector(selectPricing);
@@ -84,7 +80,7 @@ export function usePricing() {
   const store = useAppStore();
   // Переменная: повторная загрузка данных
   const refresh = useCallback(async () => {
-    // Ждём выполнения действия Redux
+    // После изменения загружаем свежие сделки и связанные показатели
     await dispatch(loadPricing());
   // Продолжаем вычисление: повторная загрузка данных
   }, [dispatch]);
@@ -100,20 +96,17 @@ export function usePricing() {
     setMode: (mode: DataMode) => {
       // Передаём действие в Redux
       dispatch(modeChanged(mode));
-    // Завершаем текущий блок
-    },
+    }, // Завершаем текущий блок
     // Поле: изменение: пакет, срок и период выборки
     setScope: (scope: Scope) => {
       // Передаём действие в Redux
       dispatch(scopeChanged(scope));
-    // Завершаем текущий блок
-    },
+    }, // Завершаем текущий блок
     // Поле: изменение: применённые фильтры
     setFilters: (filters: Filters) => {
       // Передаём действие в Redux
       dispatch(filtersChanged(filters));
-    // Завершаем текущий блок
-    },
+    }, // Завершаем текущий блок
     // Передаём действие в Redux
     createClient: (name: string) => dispatch(createClient(name)).unwrap(),
     // Передаём действие в Redux
@@ -122,7 +115,5 @@ export function usePricing() {
     updateDeal: (deal: Deal, input: DealCreate) => dispatch(updateDeal({ deal, input })).unwrap(),
     // Передаём действие в Redux
     deleteDeal: (deal: Deal) => dispatch(deleteDeal(deal)).unwrap(),
-  // Завершаем текущий блок
-  };
-// Завершаем текущий блок
-}
+  }; // Завершаем текущий блок
+} // Завершаем текущий блок

@@ -3,25 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 // Подключаем store
 import { createPricingStore } from '../src/store';
 // Подключаем состояние и действия проекта
-import {
-  // Создаём клиента
-  createClient,
-  // Создаём сделку
-  createDeal,
-  // Удаляем сделку из текущих расчётов
-  deleteDeal,
-  // Меняем фильтры таблицы
-  filtersChanged,
-  // Загружаем согласованные данные для Redux
-  loadPricing,
-  // Меняем источник данных
-  modeChanged,
-  // Меняем пакет, срок и период
-  scopeChanged,
-  // Сохраняем изменения сделки
-  updateDeal,
-// Завершаем список подключаемых имён
-} from '../src/store/pricingSlice';
+import { createClient, createDeal, deleteDeal, filtersChanged, loadPricing, modeChanged, scopeChanged, updateDeal, } from '../src/store/pricingSlice';
 // Подключаем источники серверных и демоданных
 import { DemoGateway } from '../src/data/gateway';
 // Подключаем готовые данные для примера
@@ -39,14 +21,13 @@ const input: DealCreate = {
   ...scope,
   // Поле: идентификатор клиента
   clientId: fixture.clients[0].id,
-  // Поле: цена в копейках
+  // Поле: цена в целых копейках, чтобы сохранять точность денежных расчётов
   priceMinor: 1550030,
   // Поле: покупка или отказ
   outcome: 'purchase',
   // Поле: дата сделки
   occurredOn: '2026-09-01',
-// Завершаем текущий блок
-};
+}; // Завершаем текущий блок
 
 // Сравниваем значения для текущего условия
 function deferred<T>() {
@@ -56,12 +37,10 @@ function deferred<T>() {
   const promise = new Promise<T>((done) => {
     // Обновляем значение: resolve
     resolve = done;
-  // Завершаем текущий блок
-  });
+  }); // Завершаем текущий блок
   // Возвращаем результат текущей функции
   return { promise, resolve };
-// Завершаем текущий блок
-}
+} // Завершаем текущий блок
 
 // Группируем проверки поведения
 describe('pricing Redux store', () => {
@@ -79,7 +58,7 @@ describe('pricing Redux store', () => {
     vi.resetModules();
     // Настраиваем окружение проверки
     vi.doMock('@reduxjs/toolkit', () => ({ ...toolkit, configureStore: configure }));
-    // Выполняем операцию с обработкой ошибок
+    // Выполняем операцию; возможную ошибку обработаем в catch
     try {
       // Переменная: значение
       const { createPricingStore: createFreshStore } = await import('../src/store');
@@ -93,15 +72,14 @@ describe('pricing Redux store', () => {
           devTools: { name: 'Методика ценообразования' },
         // Завершаем текущий блок
         }),
-      // Завершаем вызов или выражение
-      );
+      ); // Завершаем вызов или выражение
       // Настраиваем окружение проверки
       vi.stubEnv('VITE_REDUX_DEVTOOLS', 'false');
       // Используем createFreshStore
       createFreshStore();
       // Проверяем ожидаемый результат
       expect(configure).toHaveBeenLastCalledWith(expect.objectContaining({ devTools: false }));
-    // Выполняем очистку при любом результате
+    // Выполняем очистку после операции независимо от её результата
     } finally {
       // Настраиваем окружение проверки
       vi.doUnmock('@reduxjs/toolkit');
@@ -109,10 +87,8 @@ describe('pricing Redux store', () => {
       vi.unstubAllEnvs();
       // Настраиваем окружение проверки
       vi.resetModules();
-    // Завершаем текущий блок
-    }
-  // Завершаем текущий блок
-  });
+    } // Завершаем текущий блок
+  }); // Завершаем текущий блок
 
   // Проверяем описанный сценарий
   it('refreshes deals and all metrics after creating, editing and deleting', async () => {
@@ -142,8 +118,7 @@ describe('pricing Redux store', () => {
     await store.dispatch(deleteDeal({ ...created, version: 2 })).unwrap();
     // Проверяем ожидаемый результат
     expect(store.getState().pricing.data!.analysis.summary).toEqual(original);
-  // Завершаем текущий блок
-  });
+  }); // Завершаем текущий блок
 
   // Проверяем описанный сценарий
   it('combines and resets filters, and clears them when the scope changes', async () => {
@@ -175,8 +150,7 @@ describe('pricing Redux store', () => {
     store.dispatch(scopeChanged({ ...scope, productKey: 'service-package-b' }));
     // Проверяем ожидаемый результат
     expect(store.getState().pricing.filters).toEqual({});
-  // Завершаем текущий блок
-  });
+  }); // Завершаем текущий блок
 
   // Проверяем описанный сценарий
   it('discards an older response and an invalidated selection response', async () => {
@@ -203,7 +177,7 @@ describe('pricing Redux store', () => {
     // Проверяем ожидаемый результат
     expect(store.getState().pricing.data!.analysis.scope.productKey).toBe('service-package-b');
 
-    // Переменная: признак выполняемой операции
+    // Переменная: признак уже запущенной операции, защищающий от двойного нажатия
     const pending = deferred<typeof first>();
     // Настраиваем окружение проверки
     vi.spyOn(gateway, 'getDashboard').mockReturnValueOnce(pending.promise);
@@ -211,14 +185,13 @@ describe('pricing Redux store', () => {
     const invalidated = store.dispatch(loadPricing());
     // Передаём действие в Redux
     store.dispatch(filtersChanged({ outcome: 'purchase' }));
-    // Используем признак выполняемой операции
+    // Используем признак уже запущенной операции, защищающий от двойного нажатия
     pending.resolve(first);
     // Ждём завершения операции
     await invalidated;
     // Проверяем ожидаемый результат
     expect(store.getState().pricing.data).toBeNull();
-  // Завершаем текущий блок
-  });
+  }); // Завершаем текущий блок
 
   // Проверяем описанный сценарий
   it('retries mixed revisions and reports actionable load and mutation errors', async () => {
@@ -254,8 +227,7 @@ describe('pricing Redux store', () => {
     await store.dispatch(loadPricing()).unwrap();
     // Проверяем ожидаемый результат
     expect(store.getState().pricing.error).toBe('');
-  // Завершаем текущий блок
-  });
+  }); // Завершаем текущий блок
 
   // Проверяем описанный сценарий
   it('isolates a mutation finishing after a mode switch and resets demo sessions', async () => {
@@ -263,7 +235,7 @@ describe('pricing Redux store', () => {
     const gateway = new DemoGateway();
     // Переменная: полученный результат
     const result = await gateway.createClient({ displayName: 'Отложенный клиент' });
-    // Переменная: признак выполняемой операции
+    // Переменная: признак уже запущенной операции, защищающий от двойного нажатия
     const pending = deferred<typeof result>();
     // Настраиваем окружение проверки
     vi.spyOn(gateway, 'createClient').mockReturnValueOnce(pending.promise);
@@ -279,7 +251,7 @@ describe('pricing Redux store', () => {
     await store.dispatch(loadPricing()).unwrap();
     // Переменная: before
     const before = store.getState().pricing.data;
-    // Используем признак выполняемой операции
+    // Используем признак уже запущенной операции, защищающий от двойного нажатия
     pending.resolve(result);
     // Ждём завершения операции
     await mutation.unwrap();
@@ -291,8 +263,7 @@ describe('pricing Redux store', () => {
     store.getGateway();
     // Проверяем ожидаемый результат
     expect(factory.mock.calls.map((call) => call[0])).toEqual(['demo', 'api', 'demo']);
-  // Завершаем текущий блок
-  });
+  }); // Завершаем текущий блок
 
   // Проверяем описанный сценарий
   it('loads all client pages and suppresses overlapping background polls', async () => {
@@ -304,7 +275,7 @@ describe('pricing Redux store', () => {
       await gateway.createClient({ displayName: 'Пагинация ' + index });
     // Переменная: данные обзора
     const dashboard = await gateway.getDashboard(scope);
-    // Переменная: признак выполняемой операции
+    // Переменная: признак уже запущенной операции, защищающий от двойного нажатия
     const pending = deferred<typeof dashboard>();
     // Настраиваем окружение проверки
     vi.spyOn(gateway, 'getDashboard').mockReturnValueOnce(pending.promise);
@@ -316,7 +287,7 @@ describe('pricing Redux store', () => {
     const skipped = await store.dispatch(loadPricing({ background: true }));
     // Проверяем ожидаемый результат
     expect(loadPricing.rejected.match(skipped) && skipped.meta.condition).toBe(true);
-    // Используем признак выполняемой операции
+    // Используем признак уже запущенной операции, защищающий от двойного нажатия
     pending.resolve(dashboard);
     // Ждём завершения операции
     await request.unwrap();
@@ -324,7 +295,5 @@ describe('pricing Redux store', () => {
     expect(store.getState().pricing.data!.clients).toHaveLength(104);
     // Проверяем ожидаемый результат
     expect(JSON.parse(JSON.stringify(store.getState()))).toEqual(store.getState());
-  // Завершаем текущий блок
-  });
-// Завершаем текущий блок
-});
+  }); // Завершаем текущий блок
+}); // Завершаем текущий блок

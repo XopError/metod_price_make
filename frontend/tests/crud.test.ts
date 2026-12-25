@@ -14,14 +14,13 @@ const input: DealCreate = {
   ...scope,
   // Поле: идентификатор клиента
   clientId: fixture.clients[0].id,
-  // Поле: цена в копейках
+  // Поле: цена в целых копейках, чтобы сохранять точность денежных расчётов
   priceMinor: 1550030,
   // Поле: покупка или отказ
   outcome: 'purchase',
   // Поле: дата сделки
   occurredOn: '2026-09-01',
-// Завершаем текущий блок
-};
+}; // Завершаем текущий блок
 // Группируем проверки поведения
 describe('deal lifecycle', () => {
   // Проверяем описанный сценарий
@@ -62,8 +61,7 @@ describe('deal lifecycle', () => {
     ]);
     // Проверяем ожидаемый результат
     expect(await gateway.createDeal(input, 'lifecycle')).toEqual(created);
-  // Завершаем текущий блок
-  });
+  }); // Завершаем текущий блок
   // Проверяем описанный сценарий
   it('rejects stale edits and invalid input without changing data', async () => {
     // Переменная: объект доступа к данным
@@ -78,24 +76,20 @@ describe('deal lifecycle', () => {
     await expect(gateway.updateDeal(created.deal.id, input, 1)).rejects.toMatchObject({
       // Поле: сообщение об ошибке
       error: { code: 'VERSION_CONFLICT' },
-    // Завершаем текущий блок
-    });
+    }); // Завершаем текущий блок
     // Ждём завершения операции
     await expect(gateway.deleteDeal(created.deal.id, 1)).rejects.toMatchObject({
       // Поле: сообщение об ошибке
       error: { code: 'VERSION_CONFLICT' },
-    // Завершаем текущий блок
-    });
+    }); // Завершаем текущий блок
     // Ждём завершения операции
     await expect(gateway.updateDeal(created.deal.id, { ...input, priceMinor: 0 }, 2)).rejects.toMatchObject({
       // Поле: сообщение об ошибке
       error: { code: 'VALIDATION_ERROR' },
-    // Завершаем текущий блок
-    });
+    }); // Завершаем текущий блок
     // Проверяем ожидаемый результат
     expect(await gateway.getAnalytics(scope)).toEqual(before);
-  // Завершаем текущий блок
-  });
+  }); // Завершаем текущий блок
   // Проверяем описанный сценарий
   it('sorts before paging and combines segment, outcome, price and client filters', async () => {
     // Переменная: объект доступа к данным
@@ -106,8 +100,7 @@ describe('deal lifecycle', () => {
     expect(all.items.map((d) => d.priceMinor)).toEqual(
       // Преобразуем элементы списка
       all.items.map((d) => d.priceMinor).sort((a, b) => a - b),
-    // Завершаем вызов или выражение
-    );
+    ); // Завершаем вызов или выражение
     // Переменная: номер страницы
     const page = await gateway.listDeals({
       // Добавляем ранее подготовленные поля
@@ -120,8 +113,7 @@ describe('deal lifecycle', () => {
       offset: 10,
       // Поле: размер страницы
       limit: 10,
-    // Завершаем текущий блок
-    });
+    }); // Завершаем текущий блок
     // Проверяем ожидаемый результат
     expect(page.items).toEqual(all.items.slice(10, 20));
     // Переменная: filtered
@@ -138,17 +130,13 @@ describe('deal lifecycle', () => {
       priceFromMinor: 4000000,
       // Поле: максимальная цена в копейках
       priceToMinor: 4000000,
-    // Завершаем текущий блок
-    });
+    }); // Завершаем текущий блок
     // Проверяем ожидаемый результат
     expect(filtered.total).toBe(2);
     // Ждём завершения операции
     await expect(gateway.createClient({ displayName: ' КЛИЕНТ СЕВЕР ' })).rejects.toMatchObject({
       // Поле: сообщение об ошибке
       error: { code: 'DUPLICATE_CLIENT' },
-    // Завершаем текущий блок
-    });
-  // Завершаем текущий блок
-  });
-// Завершаем текущий блок
-});
+    }); // Завершаем текущий блок
+  }); // Завершаем текущий блок
+}); // Завершаем текущий блок

@@ -1,12 +1,168 @@
-import {useEffect,useState} from 'react';
-import {usePricing} from '../../app/Provider';
-import type {DealHistory as History} from '../../domain/contracts';
-import {money} from '../../shared/format';
-import {message} from '../../domain/validation';
-const actions:Record<string,string>={seed:'Начальные данные',migration:'Начальная версия',created:'Создание',updated:'Изменение',deleted:'Удаление'};
-export function DealHistory({id,onClose}:{id:string;onClose:()=>void}){
-  const {gateway}=usePricing(),[items,setItems]=useState<History[]>([]),[error,setError]=useState(''),[loading,setLoading]=useState(true);
-  useEffect(()=>{let active=true;setLoading(true);void gateway.dealHistory(id).then(r=>{if(active)setItems(r.items);}).catch(e=>{if(active)setError(message(e));}).finally(()=>{if(active)setLoading(false);});return()=>{active=false;};},[gateway,id]);
-  return <section className="panel" aria-label="История сделки"><div className="section-heading"><h2>История сделки</h2><button onClick={onClose}>Закрыть историю</button></div>{loading&&<p role="status">Загружаем историю…</p>}{error&&<p className="error" role="alert">{error}</p>}<div className="table-wrap"><table><thead><tr><th>Версия</th><th>Действие</th><th>Когда</th><th>Цена</th><th>Результат</th><th>Дата сделки</th><th>Комментарий</th></tr></thead><tbody>{items.map(row=><tr key={row.version}><td>{row.version}</td><td>{actions[row.action]||row.action}</td><td>{new Date(row.changedAt).toLocaleString('ru-RU')}</td><td>{money(row.deal.priceMinor)}</td><td>{row.deal.outcome==='purchase'?'Покупка':'Отказ'}</td><td>{row.deal.occurredOn}</td><td>{row.deal.comment||'—'}</td></tr>)}</tbody></table></div></section>;
+// Подключаем состояние, эффекты и типы React
+import { useEffect, useState } from 'react';
+// Подключаем доступ к общим данным приложения
+import { usePricing } from '../../app/Provider';
+// Подключаем типы и названия сущностей проекта
+import type { DealHistory as History } from '../../domain/contracts';
+// Подключаем форматирование рублей и процентов
+import { money } from '../../shared/format';
+// Подключаем проверки ввода и сообщения ошибок
+import { message } from '../../domain/validation';
+// Переменная: названия действий истории
+const actions: Record<string, string> = {
+  // Поле: начальная запись
+  seed: 'Начальные данные',
+  // Поле: версия после миграции
+  migration: 'Начальная версия',
+  // Поле: создание записи
+  created: 'Создание',
+  // Поле: изменение записи
+  updated: 'Изменение',
+  // Поле: удаление записи
+  deleted: 'Удаление',
+// Завершаем текущий блок
+};
+// Показываем версии сделки
+export function DealHistory({ id, onClose }: { id: string; onClose: () => void }) {
+  // Получаем данные и действия приложения
+  const { gateway } = usePricing();
+  // Состояние: записи страницы
+  const [items, setItems] = useState<History[]>([]);
+  // Состояние: сообщение об ошибке
+  const [error, setError] = useState('');
+  // Состояние: признак загрузки
+  const [loading, setLoading] = useState(true);
+  // Запускаем действие при изменении зависимостей
+  useEffect(() => {
+    // Переменная: актуальность запроса
+    let active = true;
+    // Обновляем признак загрузки
+    setLoading(true);
+    // Запускаем асинхронное чтение данных
+    void gateway
+      // Продолжаем обработку полученных данных
+      .dealHistory(id)
+      // Продолжаем обработку полученных данных
+      .then((r) => {
+        // Проверяем, открыта ли ещё эта страница
+        if (active) {
+          // Обновляем записи страницы
+          setItems(r.items);
+        // Завершаем текущий блок
+        }
+      // Завершаем текущий блок
+      })
+      // Продолжаем обработку полученных данных
+      .catch((e) => {
+        // Проверяем, открыта ли ещё эта страница
+        if (active) {
+          // Обновляем сообщение об ошибке
+          setError(message(e));
+        // Завершаем текущий блок
+        }
+      // Завершаем текущий блок
+      })
+      // Продолжаем обработку полученных данных
+      .finally(() => {
+        // Проверяем, открыта ли ещё эта страница
+        if (active) {
+          // Обновляем признак загрузки
+          setLoading(false);
+        // Завершаем текущий блок
+        }
+      // Завершаем текущий блок
+      });
+    // Задаём очистку при уходе со страницы
+    return () => {
+      // Обновляем значение: актуальность запроса
+      active = false;
+    // Завершаем текущий блок
+    };
+  // Используем результат выражения
+  }, [gateway, id]);
+  // Возвращаем результат текущей функции
+  return (
+    // Выводим раздел
+    <section className="panel" aria-label="История сделки">
+      {/* Выводим блок */}
+      <div className="section-heading">
+        {/* Выводим заголовок раздела */}
+        <h2>История сделки</h2>
+        {/* Выводим кнопку */}
+        <button onClick={onClose}>Закрыть историю</button>
+      {/* Завершаем блок */}
+      </div>
+      {/* Подставляем данные в интерфейс */}
+      {loading && <p role="status">Загружаем историю…</p>}
+      {/* Подставляем данные в интерфейс */}
+      {error && (
+        // Выводим пояснение
+        <p className="error" role="alert">
+          {/* Подставляем данные в интерфейс */}
+          {error}
+        {/* Завершаем пояснение */}
+        </p>
+      // Завершаем вызов или выражение
+      )}
+      {/* Выводим блок */}
+      <div className="table-wrap">
+        {/* Выводим таблицу */}
+        <table>
+          {/* Выводим заголовок таблицы */}
+          <thead>
+            {/* Выводим строку таблицы */}
+            <tr>
+              {/* Выводим заголовок столбца */}
+              <th>Версия</th>
+              {/* Выводим заголовок столбца */}
+              <th>Действие</th>
+              {/* Выводим заголовок столбца */}
+              <th>Когда</th>
+              {/* Выводим заголовок столбца */}
+              <th>Цена</th>
+              {/* Выводим заголовок столбца */}
+              <th>Результат</th>
+              {/* Выводим заголовок столбца */}
+              <th>Дата сделки</th>
+              {/* Выводим заголовок столбца */}
+              <th>Комментарий</th>
+            {/* Завершаем строку таблицы */}
+            </tr>
+          {/* Завершаем заголовок таблицы */}
+          </thead>
+          {/* Выводим строки таблицы */}
+          <tbody>
+            {/* Подставляем данные в интерфейс */}
+            {items.map((row) => (
+              // Выводим строку таблицы
+              <tr key={row.version}>
+                {/* Выводим ячейку */}
+                <td>{row.version}</td>
+                {/* Выводим ячейку */}
+                <td>{actions[row.action] || row.action}</td>
+                {/* Выводим ячейку */}
+                <td>{new Date(row.changedAt).toLocaleString('ru-RU')}</td>
+                {/* Выводим ячейку */}
+                <td>{money(row.deal.priceMinor)}</td>
+                {/* Выводим ячейку */}
+                <td>{row.deal.outcome === 'purchase' ? 'Покупка' : 'Отказ'}</td>
+                {/* Выводим ячейку */}
+                <td>{row.deal.occurredOn}</td>
+                {/* Выводим ячейку */}
+                <td>{row.deal.comment || '—'}</td>
+              {/* Завершаем строку таблицы */}
+              </tr>
+            // Завершаем вызов или выражение
+            ))}
+          {/* Завершаем строки таблицы */}
+          </tbody>
+        {/* Завершаем таблицу */}
+        </table>
+      {/* Завершаем блок */}
+      </div>
+    {/* Завершаем раздел */}
+    </section>
+  // Завершаем вызов или выражение
+  );
+// Завершаем текущий блок
 }
-

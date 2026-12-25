@@ -1,20 +1,254 @@
-import {useState,type FormEvent} from 'react';
-import {NavLink,Route,Routes,Link} from 'react-router-dom';
-import {usePricing} from './Provider';
-import {DashboardPage} from '../pages/Dashboard/DashboardPage';
-import {DealsPage} from '../pages/Deals/DealsPage';
-import {AnalyticsPage} from '../pages/Analytics/AnalyticsPage';
-import {SegmentsPage} from '../pages/Segments/SegmentsPage';
-
-export default function App(){
-  const {mode,setMode,scope,setScope,data,loading,error,refresh}=usePricing();
-  const [product,setProduct]=useState(scope.productKey),[term,setTerm]=useState(String(scope.termMonths)),[from,setFrom]=useState(''),[to,setTo]=useState(''),[scopeError,setScopeError]=useState('');
-  function apply(e:FormEvent){e.preventDefault();if(!Number.isInteger(Number(term))||Number(term)<1||Number(term)>120||(from&&to&&from>to)){setScopeError('Проверьте срок и границы периода');return;}setScopeError('');setScope({productKey:product,termMonths:Number(term),currency:'RUB',...(from?{dateFrom:from}:{}),...(to?{dateTo:to}:{})});}
-  return <><header className="top"><Link to="/" className="brand">Методика ценообразования</Link><label className="mode">Источник данных<select value={mode} onChange={e=>setMode(e.target.value as 'demo'|'api')}><option value="demo">Демо</option><option value="api">Сервер</option></select></label></header>
-    <nav aria-label="Разделы">{[['/','Обзор'],['/deals','Сделки'],['/analytics','Аналитика'],['/segments','Сегменты']].map(([to,label])=><NavLink key={to} to={to} end={to==='/'}>{label}</NavLink>)}</nav>
-    <main><div className="notice">{mode==='demo'?'Демо: синтетические данные в памяти. После перезагрузки изменения сбрасываются.':'Сервер: данные сохраняются в базе. Стенд предназначен для синтетических данных.'}</div>
-    <form className="panel scope filters" onSubmit={apply}><label>Пакет<select value={product} onChange={e=>setProduct(e.target.value)}>{(data?.products||[{key:'service-package-a',name:'Пакет услуг A'},{key:'service-package-b',name:'Пакет услуг B'}]).map(p=><option key={p.key} value={p.key}>{p.name}</option>)}</select></label><label>Срок, мес.<input type="number" min={1} max={120} required value={term} onChange={e=>setTerm(e.target.value)}/></label><label>Период с<input type="date" value={from} onChange={e=>setFrom(e.target.value)}/></label><label>Период по<input type="date" value={to} onChange={e=>setTo(e.target.value)}/></label><button type="submit">Показать</button><button type="button" onClick={()=>void refresh()}>Обновить</button></form>
-    {scopeError&&<p className="error" role="alert">{scopeError}</p>}{loading&&<p role="status">Загружаем данные…</p>}{error&&<section className="panel"><p role="alert" className="error">{error}</p><button onClick={()=>void refresh()}>Повторить запрос</button></section>}
-    <Routes><Route path="/" element={<DashboardPage/>}/><Route path="/deals" element={<DealsPage key={mode}/>}/><Route path="/analytics" element={<AnalyticsPage/>}/><Route path="/segments" element={<SegmentsPage/>}/><Route path="*" element={<p>Страница не найдена. <Link to="/">Перейти к обзору</Link></p>}/></Routes>
-    <footer>{data?`Ревизия ${data.analysis.dataRevision} · Методика ${data.analysis.methodVersion}`:'Методика empirical-v2'} · Оценки по наблюдаемым данным; методика требует согласования с заказчиком</footer></main></>;
+// Подключаем состояние, эффекты и типы React
+import { useState, type FormEvent } from 'react';
+// Подключаем навигацию между страницами
+import { NavLink, Route, Routes, Link } from 'react-router-dom';
+// Подключаем доступ к общим данным приложения
+import { usePricing } from './Provider';
+// Подключаем обзор проекта
+import { DashboardPage } from '../pages/Dashboard/DashboardPage';
+// Подключаем таблицу и управление сделками
+import { DealsPage } from '../pages/Deals/DealsPage';
+// Подключаем аналитические результаты
+import { AnalyticsPage } from '../pages/Analytics/AnalyticsPage';
+// Подключаем сегменты клиентов
+import { SegmentsPage } from '../pages/Segments/SegmentsPage';
+// Показываем навигацию и страницы приложения
+export default function App() {
+  // Получаем данные и действия приложения
+  const { mode, setMode, scope, setScope, data, loading, error, refresh } = usePricing();
+  // Состояние: пакет услуг
+  const [product, setProduct] = useState(scope.productKey);
+  // Состояние: срок из поля ввода
+  const [term, setTerm] = useState(String(scope.termMonths));
+  // Состояние: нижняя граница
+  const [from, setFrom] = useState('');
+  // Состояние: верхняя граница
+  const [to, setTo] = useState('');
+  // Состояние: ошибка параметров выборки
+  const [scopeError, setScopeError] = useState('');
+  // Применяем значения полей
+  function apply(e: FormEvent) {
+    // Предотвращаем перезагрузку при отправке формы
+    e.preventDefault();
+    // Проверяем условие перед следующим действием
+    if (
+      // Проверяем числовое значение срока
+      !Number.isInteger(Number(term)) ||
+      // Проверяем числовое значение срока
+      Number(term) < 1 ||
+      // Проверяем числовое значение срока
+      Number(term) > 120 ||
+      // Сравниваем значения для текущего условия
+      (from && to && from > to)
+    // Начинаем тело функции или условия
+    ) {
+      // Обновляем ошибка параметров выборки
+      setScopeError('Проверьте срок и границы периода');
+      // Заканчиваем функцию без результата
+      return;
+    // Завершаем текущий блок
+    }
+    // Обновляем ошибка параметров выборки
+    setScopeError('');
+    // Обновляем пакет, срок и период выборки
+    setScope({
+      // Поле: код пакета
+      productKey: product,
+      // Поле: срок в месяцах
+      termMonths: Number(term),
+      // Поле: валюта
+      currency: 'RUB',
+      // Добавляем ранее подготовленные поля
+      ...(from ? { dateFrom: from } : {}),
+      // Добавляем ранее подготовленные поля
+      ...(to ? { dateTo: to } : {}),
+    // Завершаем текущий блок
+    });
+  // Завершаем текущий блок
+  }
+  // Возвращаем результат текущей функции
+  return (
+    // Объединяем элементы страницы
+    <>
+      {/* Выводим шапку */}
+      <header className="top">
+        {/* Выводим ссылку на раздел */}
+        <Link to="/" className="brand">Методика ценообразования</Link>
+        {/* Выводим подпись поля */}
+        <label className="mode">Источник данных<select value={mode} onChange={(e) => setMode(e.target.value as 'demo' | 'api')}>
+            {/* Выводим вариант выбора */}
+            <option value="demo">Демо</option>
+            {/* Выводим вариант выбора */}
+            <option value="api">Сервер</option>
+          {/* Завершаем список выбора */}
+          </select>
+        {/* Завершаем подпись поля */}
+        </label>
+      {/* Завершаем шапку */}
+      </header>
+      {/* Выводим навигацию */}
+      <nav aria-label="Разделы">
+        {/* Подставляем данные в интерфейс */}
+        {[
+          // Используем результат выражения
+          ['/', 'Обзор'],
+          // Используем результат выражения
+          ['/deals', 'Сделки'],
+          // Используем результат выражения
+          ['/analytics', 'Аналитика'],
+          // Используем результат выражения
+          ['/segments', 'Сегменты'],
+        // Преобразуем элементы списка
+        ].map(([to, label]) => (
+          // Выводим ссылку с активным состоянием
+          <NavLink key={to} to={to} end={to === '/'}>
+            {/* Подставляем данные в интерфейс */}
+            {label}
+          {/* Завершаем ссылку с активным состоянием */}
+          </NavLink>
+        // Завершаем вызов или выражение
+        ))}
+      {/* Завершаем навигацию */}
+      </nav>
+      {/* Выводим основную область */}
+      <main>
+        {/* Выводим блок */}
+        <div className="notice">
+          {/* Подставляем данные в интерфейс */}
+          {mode === 'demo'
+            // Выбираем значение при выполнении условия
+            ? 'Демо: синтетические данные в памяти. После перезагрузки изменения сбрасываются.'
+            // Выбираем значение для оставшегося варианта
+            : 'Сервер: данные сохраняются в базе. Стенд предназначен для синтетических данных.'}
+        {/* Завершаем блок */}
+        </div>
+        {/* Выводим форму */}
+        <form className="panel scope filters" onSubmit={apply}>
+          {/* Выводим подпись поля */}
+          <label>Пакет<select value={product} onChange={(e) => setProduct(e.target.value)}>
+              {/* Подставляем данные в интерфейс */}
+              {(
+                // Используем общие данные сайта
+                data?.products || [
+                  // Подставляем данные в интерфейс
+                  { key: 'service-package-a', name: 'Пакет услуг A' },
+                  // Подставляем данные в интерфейс
+                  { key: 'service-package-b', name: 'Пакет услуг B' },
+                // Завершаем список
+                ]
+              // Преобразуем элементы списка
+              ).map((product) => (
+                // Выводим вариант выбора
+                <option key={product.key} value={product.key}>
+                  {/* Подставляем данные в интерфейс */}
+                  {product.name}
+                {/* Завершаем вариант выбора */}
+                </option>
+              // Завершаем вызов или выражение
+              ))}
+            {/* Завершаем список выбора */}
+            </select>
+          {/* Завершаем подпись поля */}
+          </label>
+          {/* Выводим подпись поля */}
+          <label>Срок, мес.<input
+              // Задаём тип поля или кнопки
+              type="number"
+              // Ограничиваем минимальное значение
+              min={1}
+              // Ограничиваем максимальное значение
+              max={120}
+              // Делаем поле обязательным
+              required
+              // Связываем значение с состоянием
+              value={term}
+              // Обновляем состояние при вводе
+              onChange={(e) => setTerm(e.target.value)}
+            // Завершаем настройки элемента
+            />
+          {/* Завершаем подпись поля */}
+          </label>
+          {/* Выводим подпись поля */}
+          <label>Период с<input type="date" value={from} onChange={(e) => setFrom(e.target.value)} />
+          {/* Завершаем подпись поля */}
+          </label>
+          {/* Выводим подпись поля */}
+          <label>Период по<input type="date" value={to} onChange={(e) => setTo(e.target.value)} />
+          {/* Завершаем подпись поля */}
+          </label>
+          {/* Выводим кнопку */}
+          <button type="submit">Показать</button>
+          {/* Выводим кнопку */}
+          <button type="button" onClick={() => void refresh()}>Обновить</button>
+        {/* Завершаем форму */}
+        </form>
+        {/* Подставляем данные в интерфейс */}
+        {scopeError && (
+          // Выводим пояснение
+          <p className="error" role="alert">
+            {/* Подставляем данные в интерфейс */}
+            {scopeError}
+          {/* Завершаем пояснение */}
+          </p>
+        // Завершаем вызов или выражение
+        )}
+        {/* Подставляем данные в интерфейс */}
+        {loading && <p role="status">Загружаем данные…</p>}
+        {/* Подставляем данные в интерфейс */}
+        {error && (
+          // Выводим раздел
+          <section className="panel">
+            {/* Выводим пояснение */}
+            <p role="alert" className="error">
+              {/* Подставляем данные в интерфейс */}
+              {error}
+            {/* Завершаем пояснение */}
+            </p>
+            {/* Выводим кнопку */}
+            <button onClick={() => void refresh()}>Повторить запрос</button>
+          {/* Завершаем раздел */}
+          </section>
+        // Завершаем вызов или выражение
+        )}
+        {/* Выводим маршруты приложения */}
+        <Routes>
+          {/* Выводим маршрут страницы */}
+          <Route path="/" element={<DashboardPage />} />
+          {/* Выводим маршрут страницы */}
+          <Route path="/deals" element={<DealsPage key={mode} />} />
+          {/* Выводим маршрут страницы */}
+          <Route path="/analytics" element={<AnalyticsPage />} />
+          {/* Выводим маршрут страницы */}
+          <Route path="/segments" element={<SegmentsPage />} />
+          {/* Выводим маршрут страницы */}
+          <Route
+            // Задаём адрес страницы
+            path="*"
+            // Указываем компонент страницы
+            element={
+              // Выводим пояснение
+              <p>Страница не найдена. <Link to="/">Перейти к обзору</Link>
+              {/* Завершаем пояснение */}
+              </p>
+            // Указываем компонент страницы
+            }
+          // Завершаем настройки элемента
+          />
+        {/* Завершаем маршруты приложения */}
+        </Routes>
+        {/* Выводим подвал */}
+        <footer>
+          {/* Подставляем данные в интерфейс */}
+          {data
+            // Выбираем значение при выполнении условия
+            ? `Ревизия ${data.analysis.dataRevision} · Методика ${data.analysis.methodVersion}`
+            // Выбираем значение для оставшегося варианта
+            : 'Методика empirical-v2'}{' '}· Оценки по наблюдаемым данным; методика требует согласования с заказчиком</footer>
+      {/* Завершаем основную область */}
+      </main>
+    {/* Завершаем блок интерфейса */}
+    </>
+  // Завершаем вызов или выражение
+  );
+// Завершаем текущий блок
 }

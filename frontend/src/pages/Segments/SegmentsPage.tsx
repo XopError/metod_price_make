@@ -1,12 +1,164 @@
-import {usePricing} from '../../app/Provider';
-import {segmentNames} from '../../domain/contracts';
-import {money,percent} from '../../shared/format';
+// Подключаем доступ к общим данным приложения
+import { usePricing } from '../../app/Provider';
+// Подключаем типы и названия сущностей проекта
+import { segmentNames } from '../../domain/contracts';
+// Подключаем форматирование рублей и процентов
+import { money, percent } from '../../shared/format';
+// Подключаем стили этого компонента
 import styles from './SegmentsPage.module.css';
-
-const reasons:Record<string,string>={too_few_deals:'Меньше 6 сделок',single_price:'Все предложения по одной цене',too_few_extreme_bin_deals:'Мало наблюдений по низким или высоким ценам',non_monotonic:'Доля покупок при высокой цене больше'};
-export function SegmentsPage(){
-  const {data}=usePricing(),names=new Map(data?.clients.map(c=>[c.id,c.displayName]));
-  return <><h1>Сегменты клиентов</h1><p className="muted">Вероятность покупки оценивается долей согласий в наблюдавшихся предложениях. Чувствительность — падение этой доли при переходе от низкой цены к высокой. Один клиент показан один раз.</p>
-    <section className="panel"><div className="table-wrap"><table><thead><tr><th>Клиент</th><th>Чувствительность</th><th>Вероятность покупки, оценка</th><th>Снижение при росте цены</th><th>Сделки</th><th>Пояснение и диапазоны</th></tr></thead><tbody>{data?.analysis.segments.map(s=><tr key={s.clientId}><td>{names.get(s.clientId)||s.clientId}</td><td>{segmentNames[s.code]}</td><td>{percent(s.purchaseProbability??null)}</td><td>{s.score===null?'Нет данных':(s.score*100).toLocaleString('ru-RU',{maximumFractionDigits:1})+' п.п.'}</td><td>{s.dealsCount}</td><td>{s.reason?reasons[s.reason]:'Разница вероятностей покупки при низкой и высокой цене'}<details className={styles.priceDetails}><summary>Вероятность по ценам</summary><table><thead><tr><th>Цена</th><th>Предложения</th><th>Покупки</th><th>Оценка вероятности</th></tr></thead><tbody>{s.priceProbabilities?.map(b=><tr key={b.index}><td>{money(b.fromMinor)} — {money(b.toMinor)}</td><td>{b.dealsCount}</td><td>{b.purchasesCount}</td><td>{percent(b.purchaseRate)}</td></tr>)}</tbody></table></details></td></tr>)}</tbody></table></div>{data&&!data.analysis.segments.length&&<p>Клиентов со сделками в этой выборке нет.</p>}</section></>;
+// Переменная: reasons
+const reasons: Record<string, string> = {
+  // Поле: недостаточно сделок
+  too_few_deals: 'Меньше 6 сделок',
+  // Поле: одинаковая цена всех предложений
+  single_price: 'Все предложения по одной цене',
+  // Поле: недостаточно крайних наблюдений
+  too_few_extreme_bin_deals: 'Мало наблюдений по низким или высоким ценам',
+  // Поле: рост покупок при высокой цене
+  non_monotonic: 'Доля покупок при высокой цене больше',
+// Завершаем текущий блок
+};
+// Показываем сегменты клиентов
+export function SegmentsPage() {
+  // Получаем данные и действия приложения
+  const { data } = usePricing();
+  // Переменная: имена клиентов по идентификаторам
+  const names = new Map(data?.clients.map((client) => [client.id, client.displayName]));
+  // Возвращаем результат текущей функции
+  return (
+    // Объединяем элементы страницы
+    <>
+      {/* Выводим заголовок страницы */}
+      <h1>Сегменты клиентов</h1>
+      {/* Выводим пояснение */}
+      <p className="muted">Вероятность покупки оценивается долей согласий в наблюдавшихся предложениях. Чувствительность — падение этой доли при переходе от низкой цены к высокой. Один клиент показан один раз.</p>
+      {/* Выводим раздел */}
+      <section className="panel">
+        {/* Выводим блок */}
+        <div className="table-wrap">
+          {/* Выводим таблицу */}
+          <table>
+            {/* Выводим заголовок таблицы */}
+            <thead>
+              {/* Выводим строку таблицы */}
+              <tr>
+                {/* Выводим заголовок столбца */}
+                <th>Клиент</th>
+                {/* Выводим заголовок столбца */}
+                <th>Чувствительность</th>
+                {/* Выводим заголовок столбца */}
+                <th>Вероятность покупки, оценка</th>
+                {/* Выводим заголовок столбца */}
+                <th>Снижение при росте цены</th>
+                {/* Выводим заголовок столбца */}
+                <th>Сделки</th>
+                {/* Выводим заголовок столбца */}
+                <th>Пояснение и диапазоны</th>
+              {/* Завершаем строку таблицы */}
+              </tr>
+            {/* Завершаем заголовок таблицы */}
+            </thead>
+            {/* Выводим строки таблицы */}
+            <tbody>
+              {/* Подставляем данные в интерфейс */}
+              {data?.analysis.segments.map((segment) => (
+                // Выводим строку таблицы
+                <tr key={segment.clientId}>
+                  {/* Выводим ячейку */}
+                  <td>{names.get(segment.clientId) || segment.clientId}</td>
+                  {/* Выводим ячейку */}
+                  <td>{segmentNames[segment.code]}</td>
+                  {/* Выводим ячейку */}
+                  <td>{percent(segment.purchaseProbability ?? null)}</td>
+                  {/* Выводим ячейку */}
+                  <td>
+                    {/* Подставляем данные в интерфейс */}
+                    {segment.score === null
+                      // Выбираем значение при выполнении условия
+                      ? 'Нет данных'
+                      // Выбираем значение для оставшегося варианта
+                      : (segment.score * 100).toLocaleString('ru-RU', { maximumFractionDigits: 1 }) + ' п.п.'}
+                  {/* Завершаем ячейку */}
+                  </td>
+                  {/* Выводим ячейку */}
+                  <td>{segment.dealsCount}</td>
+                  {/* Выводим ячейку */}
+                  <td>
+                    {/* Подставляем данные в интерфейс */}
+                    {segment.reason
+                      // Выбираем значение при выполнении условия
+                      ? reasons[segment.reason]
+                      // Выбираем значение для оставшегося варианта
+                      : 'Разница вероятностей покупки при низкой и высокой цене'}
+                    {/* Выводим раскрываемый блок */}
+                    <details className={styles.priceDetails}>
+                      {/* Выводим кнопку раскрытия */}
+                      <summary>Вероятность по ценам</summary>
+                      {/* Выводим таблицу */}
+                      <table>
+                        {/* Выводим заголовок таблицы */}
+                        <thead>
+                          {/* Выводим строку таблицы */}
+                          <tr>
+                            {/* Выводим заголовок столбца */}
+                            <th>Цена</th>
+                            {/* Выводим заголовок столбца */}
+                            <th>Предложения</th>
+                            {/* Выводим заголовок столбца */}
+                            <th>Покупки</th>
+                            {/* Выводим заголовок столбца */}
+                            <th>Оценка вероятности</th>
+                          {/* Завершаем строку таблицы */}
+                          </tr>
+                        {/* Завершаем заголовок таблицы */}
+                        </thead>
+                        {/* Выводим строки таблицы */}
+                        <tbody>
+                          {/* Подставляем данные в интерфейс */}
+                          {segment.priceProbabilities?.map((second) => (
+                            // Выводим строку таблицы
+                            <tr key={second.index}>
+                              {/* Выводим ячейку */}
+                              <td>
+                                {/* Подставляем данные в интерфейс */}
+                                {money(second.fromMinor)} — {money(second.toMinor)}
+                              {/* Завершаем ячейку */}
+                              </td>
+                              {/* Выводим ячейку */}
+                              <td>{second.dealsCount}</td>
+                              {/* Выводим ячейку */}
+                              <td>{second.purchasesCount}</td>
+                              {/* Выводим ячейку */}
+                              <td>{percent(second.purchaseRate)}</td>
+                            {/* Завершаем строку таблицы */}
+                            </tr>
+                          // Завершаем вызов или выражение
+                          ))}
+                        {/* Завершаем строки таблицы */}
+                        </tbody>
+                      {/* Завершаем таблицу */}
+                      </table>
+                    {/* Завершаем раскрываемый блок */}
+                    </details>
+                  {/* Завершаем ячейку */}
+                  </td>
+                {/* Завершаем строку таблицы */}
+                </tr>
+              // Завершаем вызов или выражение
+              ))}
+            {/* Завершаем строки таблицы */}
+            </tbody>
+          {/* Завершаем таблицу */}
+          </table>
+        {/* Завершаем блок */}
+        </div>
+        {/* Подставляем данные в интерфейс */}
+        {data && !data.analysis.segments.length && <p>Клиентов со сделками в этой выборке нет.</p>}
+      {/* Завершаем раздел */}
+      </section>
+    {/* Завершаем блок интерфейса */}
+    </>
+  // Завершаем вызов или выражение
+  );
+// Завершаем текущий блок
 }
-

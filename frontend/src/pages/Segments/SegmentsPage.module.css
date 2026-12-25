@@ -1,2 +1,9 @@
-.priceDetails{margin-top:18px;border-top:1px solid #edf0f2;padding-top:14px}
-.priceDetails > summary{cursor:pointer;font-size:14px}
+.priceDetails { /* Применяем стили к указанным элементам */
+  margin-top: 18px; /* Задаём верхний отступ */
+  border-top: 1px solid #edf0f2; /* Задаём верхняя граница */
+  padding-top: 14px; /* Задаём верхний внутренний отступ */
+} /* Завершаем набор стилей */
+.priceDetails > summary { /* Применяем стили к указанным элементам */
+  cursor: pointer; /* Задаём вид курсора */
+  font-size: 14px; /* Задаём размер текста */
+} /* Завершаем набор стилей */

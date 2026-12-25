@@ -1,1 +1,275 @@
-:root{font-family:Arial,Helvetica,sans-serif;color:#27323c;background:#f6f7f9;font-synthesis:none;line-height:1.5}*{box-sizing:border-box}body{margin:0}a{color:#345b76;text-decoration:none}a:hover{text-decoration:underline}button,input,select{font:inherit}button,.button{padding:9px 15px;border:1px solid #cbd2d9;border-radius:6px;background:white;color:#34424f;cursor:pointer;white-space:nowrap}button:hover{background:#f0f3f6}button:disabled{opacity:.5;cursor:default}.primary{background:#345b76;color:white;border-color:#345b76}.primary:hover{background:#284b64}.top{background:white;padding:22px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e3e7eb}.brand{font-size:20px;font-weight:700;color:#253746}.mode{display:flex;align-items:center;gap:10px;font-size:13px}nav{background:white;display:flex;padding:0 5%;gap:30px;border-bottom:1px solid #dfe4e9}nav a{padding:14px 0;color:#667480;border-bottom:2px solid transparent}nav a.active{border-color:#345b76;color:#253746}main{max-width:1400px;margin:auto;padding:24px 5%}h1{font-size:27px;font-weight:600;margin:22px 0 5px}h2{font-size:18px;font-weight:600;margin:0 0 12px}p{margin:10px 0}.muted,small{color:#697581;font-size:13px}.notice{font-size:13px;color:#65717d;margin-bottom:16px}.panel,.metric{background:white;border:1px solid #e0e5ea;border-radius:8px;padding:22px;margin-bottom:20px}.scope{padding:15px 18px}.filters{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px}label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:#53616d}input,select{min-width:0;padding:9px 10px;border:1px solid #cbd2d9;border-radius:5px;background:white;color:#27323c}input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid #7c9cb3;outline-offset:2px}.filters label{flex:1;min-width:125px}.scope label:nth-child(2){max-width:120px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0}.metric{margin:0;padding:19px}.metric span{font-size:13px;color:#687581}.metric strong{display:block;font-size:27px;font-weight:600;margin-top:5px}.section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}.section-heading a{font-size:14px}.error{color:#853b35;background:#fbf4f3;padding:10px;border-radius:5px}.success{color:#315e4e;background:#f1f6f3;padding:10px}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;margin-top:18px;text-align:left;font-size:14px}th{font-weight:600;color:#65717d;background:#fafbfc}th,td{padding:13px 11px;border-bottom:1px solid #e8ecef;vertical-align:top}td{max-width:360px;overflow-wrap:anywhere}.pagination{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:17px}.pagination span{margin-right:auto;color:#697581;font-size:13px}footer{color:#7b858f;font-size:12px;padding:20px 0}@media(max-width:850px){.metrics{grid-template-columns:repeat(2,1fr)}.top{flex-wrap:wrap;gap:15px}nav{gap:20px}.section-heading{flex-wrap:wrap}}@media(max-width:480px){main{padding:15px}.metrics{grid-template-columns:1fr}.panel{padding:16px}nav{gap:14px;font-size:14px}.brand{font-size:17px}}
+:root { /* Применяем стили к указанным элементам */
+  font-family: Arial, Helvetica, sans-serif; /* Задаём шрифт */
+  color: #27323c; /* Задаём цвет текста */
+  background: #f6f7f9; /* Задаём фон */
+  font-synthesis: none; /* Задаём синтез шрифта */
+  line-height: 1.5; /* Задаём межстрочный интервал */
+} /* Завершаем набор стилей */
+* { /* Применяем стили к указанным элементам */
+  box-sizing: border-box; /* Задаём расчёт размеров */
+} /* Завершаем набор стилей */
+body { /* Применяем стили к указанным элементам */
+  margin: 0; /* Задаём внешние отступы */
+} /* Завершаем набор стилей */
+a { /* Применяем стили к указанным элементам */
+  color: #345b76; /* Задаём цвет текста */
+  text-decoration: none; /* Задаём оформление ссылки */
+} /* Завершаем набор стилей */
+a:hover { /* Применяем стили к указанным элементам */
+  text-decoration: underline; /* Задаём оформление ссылки */
+} /* Завершаем набор стилей */
+button, /* Применяем стили к указанным элементам */
+input, /* Применяем стили к указанным элементам */
+select { /* Применяем стили к указанным элементам */
+  font: inherit; /* Задаём шрифт */
+} /* Завершаем набор стилей */
+button, /* Применяем стили к указанным элементам */
+.button { /* Применяем стили к указанным элементам */
+  padding: 9px 15px; /* Задаём внутренние отступы */
+  border: 1px solid #cbd2d9; /* Задаём граница */
+  border-radius: 6px; /* Задаём скругление углов */
+  background: white; /* Задаём фон */
+  color: #34424f; /* Задаём цвет текста */
+  cursor: pointer; /* Задаём вид курсора */
+  white-space: nowrap; /* Задаём перенос текста */
+} /* Завершаем набор стилей */
+button:hover { /* Применяем стили к указанным элементам */
+  background: #f0f3f6; /* Задаём фон */
+} /* Завершаем набор стилей */
+button:disabled { /* Применяем стили к указанным элементам */
+  opacity: 0.5; /* Задаём прозрачность */
+  cursor: default; /* Задаём вид курсора */
+} /* Завершаем набор стилей */
+.primary { /* Применяем стили к указанным элементам */
+  background: #345b76; /* Задаём фон */
+  color: white; /* Задаём цвет текста */
+  border-color: #345b76; /* Задаём цвет границы */
+} /* Завершаем набор стилей */
+.primary:hover { /* Применяем стили к указанным элементам */
+  background: #284b64; /* Задаём фон */
+} /* Завершаем набор стилей */
+.top { /* Применяем стили к указанным элементам */
+  background: white; /* Задаём фон */
+  padding: 22px 5%; /* Задаём внутренние отступы */
+  display: flex; /* Задаём способ размещения */
+  align-items: center; /* Задаём выравнивание элементов */
+  justify-content: space-between; /* Задаём распределение элементов */
+  border-bottom: 1px solid #e3e7eb; /* Задаём нижняя граница */
+} /* Завершаем набор стилей */
+.brand { /* Применяем стили к указанным элементам */
+  font-size: 20px; /* Задаём размер текста */
+  font-weight: 700; /* Задаём толщина текста */
+  color: #253746; /* Задаём цвет текста */
+} /* Завершаем набор стилей */
+.mode { /* Применяем стили к указанным элементам */
+  display: flex; /* Задаём способ размещения */
+  align-items: center; /* Задаём выравнивание элементов */
+  gap: 10px; /* Задаём промежутки между элементами */
+  font-size: 13px; /* Задаём размер текста */
+} /* Завершаем набор стилей */
+nav { /* Применяем стили к указанным элементам */
+  background: white; /* Задаём фон */
+  display: flex; /* Задаём способ размещения */
+  padding: 0 5%; /* Задаём внутренние отступы */
+  gap: 30px; /* Задаём промежутки между элементами */
+  border-bottom: 1px solid #dfe4e9; /* Задаём нижняя граница */
+} /* Завершаем набор стилей */
+nav a { /* Применяем стили к указанным элементам */
+  padding: 14px 0; /* Задаём внутренние отступы */
+  color: #667480; /* Задаём цвет текста */
+  border-bottom: 2px solid transparent; /* Задаём нижняя граница */
+} /* Завершаем набор стилей */
+nav a.active { /* Применяем стили к указанным элементам */
+  border-color: #345b76; /* Задаём цвет границы */
+  color: #253746; /* Задаём цвет текста */
+} /* Завершаем набор стилей */
+main { /* Применяем стили к указанным элементам */
+  max-width: 1400px; /* Задаём максимальная ширина */
+  margin: auto; /* Задаём внешние отступы */
+  padding: 24px 5%; /* Задаём внутренние отступы */
+} /* Завершаем набор стилей */
+h1 { /* Применяем стили к указанным элементам */
+  font-size: 27px; /* Задаём размер текста */
+  font-weight: 600; /* Задаём толщина текста */
+  margin: 22px 0 5px; /* Задаём внешние отступы */
+} /* Завершаем набор стилей */
+h2 { /* Применяем стили к указанным элементам */
+  font-size: 18px; /* Задаём размер текста */
+  font-weight: 600; /* Задаём толщина текста */
+  margin: 0 0 12px; /* Задаём внешние отступы */
+} /* Завершаем набор стилей */
+p { /* Применяем стили к указанным элементам */
+  margin: 10px 0; /* Задаём внешние отступы */
+} /* Завершаем набор стилей */
+.muted, /* Применяем стили к указанным элементам */
+small { /* Применяем стили к указанным элементам */
+  color: #697581; /* Задаём цвет текста */
+  font-size: 13px; /* Задаём размер текста */
+} /* Завершаем набор стилей */
+.notice { /* Применяем стили к указанным элементам */
+  font-size: 13px; /* Задаём размер текста */
+  color: #65717d; /* Задаём цвет текста */
+  margin-bottom: 16px; /* Задаём нижний отступ */
+} /* Завершаем набор стилей */
+.panel, /* Применяем стили к указанным элементам */
+.metric { /* Применяем стили к указанным элементам */
+  background: white; /* Задаём фон */
+  border: 1px solid #e0e5ea; /* Задаём граница */
+  border-radius: 8px; /* Задаём скругление углов */
+  padding: 22px; /* Задаём внутренние отступы */
+  margin-bottom: 20px; /* Задаём нижний отступ */
+} /* Завершаем набор стилей */
+.scope { /* Применяем стили к указанным элементам */
+  padding: 15px 18px; /* Задаём внутренние отступы */
+} /* Завершаем набор стилей */
+.filters { /* Применяем стили к указанным элементам */
+  display: flex; /* Задаём способ размещения */
+  flex-wrap: wrap; /* Задаём перенос элементов */
+  align-items: flex-end; /* Задаём выравнивание элементов */
+  gap: 12px; /* Задаём промежутки между элементами */
+} /* Завершаем набор стилей */
+label { /* Применяем стили к указанным элементам */
+  display: flex; /* Задаём способ размещения */
+  flex-direction: column; /* Задаём направление элементов */
+  gap: 5px; /* Задаём промежутки между элементами */
+  font-size: 13px; /* Задаём размер текста */
+  color: #53616d; /* Задаём цвет текста */
+} /* Завершаем набор стилей */
+input, /* Применяем стили к указанным элементам */
+select { /* Применяем стили к указанным элементам */
+  min-width: 0; /* Задаём минимальная ширина */
+  padding: 9px 10px; /* Задаём внутренние отступы */
+  border: 1px solid #cbd2d9; /* Задаём граница */
+  border-radius: 5px; /* Задаём скругление углов */
+  background: white; /* Задаём фон */
+  color: #27323c; /* Задаём цвет текста */
+} /* Завершаем набор стилей */
+input:focus, /* Применяем стили к указанным элементам */
+select:focus, /* Применяем стили к указанным элементам */
+button:focus-visible, /* Применяем стили к указанным элементам */
+a:focus-visible { /* Применяем стили к указанным элементам */
+  outline: 2px solid #7c9cb3; /* Задаём контур фокуса */
+  outline-offset: 2px; /* Задаём отступ контура */
+} /* Завершаем набор стилей */
+.filters label { /* Применяем стили к указанным элементам */
+  flex: 1; /* Задаём распределение свободного места */
+  min-width: 125px; /* Задаём минимальная ширина */
+} /* Завершаем набор стилей */
+.scope label:nth-child(2) { /* Применяем стили к указанным элементам */
+  max-width: 120px; /* Задаём максимальная ширина */
+} /* Завершаем набор стилей */
+.metrics { /* Применяем стили к указанным элементам */
+  display: grid; /* Задаём способ размещения */
+  grid-template-columns: repeat(3, 1fr); /* Задаём столбцы сетки */
+  gap: 14px; /* Задаём промежутки между элементами */
+  margin: 20px 0; /* Задаём внешние отступы */
+} /* Завершаем набор стилей */
+.metric { /* Применяем стили к указанным элементам */
+  margin: 0; /* Задаём внешние отступы */
+  padding: 19px; /* Задаём внутренние отступы */
+} /* Завершаем набор стилей */
+.metric span { /* Применяем стили к указанным элементам */
+  font-size: 13px; /* Задаём размер текста */
+  color: #687581; /* Задаём цвет текста */
+} /* Завершаем набор стилей */
+.metric strong { /* Применяем стили к указанным элементам */
+  display: block; /* Задаём способ размещения */
+  font-size: 27px; /* Задаём размер текста */
+  font-weight: 600; /* Задаём толщина текста */
+  margin-top: 5px; /* Задаём верхний отступ */
+} /* Завершаем набор стилей */
+.section-heading { /* Применяем стили к указанным элементам */
+  display: flex; /* Задаём способ размещения */
+  align-items: center; /* Задаём выравнивание элементов */
+  justify-content: space-between; /* Задаём распределение элементов */
+  gap: 12px; /* Задаём промежутки между элементами */
+} /* Завершаем набор стилей */
+.section-heading a { /* Применяем стили к указанным элементам */
+  font-size: 14px; /* Задаём размер текста */
+} /* Завершаем набор стилей */
+.error { /* Применяем стили к указанным элементам */
+  color: #853b35; /* Задаём цвет текста */
+  background: #fbf4f3; /* Задаём фон */
+  padding: 10px; /* Задаём внутренние отступы */
+  border-radius: 5px; /* Задаём скругление углов */
+} /* Завершаем набор стилей */
+.success { /* Применяем стили к указанным элементам */
+  color: #315e4e; /* Задаём цвет текста */
+  background: #f1f6f3; /* Задаём фон */
+  padding: 10px; /* Задаём внутренние отступы */
+} /* Завершаем набор стилей */
+.table-wrap { /* Применяем стили к указанным элементам */
+  overflow: auto; /* Задаём поведение при переполнении */
+} /* Завершаем набор стилей */
+table { /* Применяем стили к указанным элементам */
+  border-collapse: collapse; /* Задаём границы таблицы */
+  width: 100%; /* Задаём ширина */
+  margin-top: 18px; /* Задаём верхний отступ */
+  text-align: left; /* Задаём выравнивание текста */
+  font-size: 14px; /* Задаём размер текста */
+} /* Завершаем набор стилей */
+th { /* Применяем стили к указанным элементам */
+  font-weight: 600; /* Задаём толщина текста */
+  color: #65717d; /* Задаём цвет текста */
+  background: #fafbfc; /* Задаём фон */
+} /* Завершаем набор стилей */
+th, /* Применяем стили к указанным элементам */
+td { /* Применяем стили к указанным элементам */
+  padding: 13px 11px; /* Задаём внутренние отступы */
+  border-bottom: 1px solid #e8ecef; /* Задаём нижняя граница */
+  vertical-align: top; /* Задаём вертикальное выравнивание */
+} /* Завершаем набор стилей */
+td { /* Применяем стили к указанным элементам */
+  max-width: 360px; /* Задаём максимальная ширина */
+  overflow-wrap: anywhere; /* Задаём перенос длинного текста */
+} /* Завершаем набор стилей */
+.pagination { /* Применяем стили к указанным элементам */
+  display: flex; /* Задаём способ размещения */
+  align-items: center; /* Задаём выравнивание элементов */
+  justify-content: flex-end; /* Задаём распределение элементов */
+  gap: 10px; /* Задаём промежутки между элементами */
+  margin-top: 17px; /* Задаём верхний отступ */
+} /* Завершаем набор стилей */
+.pagination span { /* Применяем стили к указанным элементам */
+  margin-right: auto; /* Задаём правый отступ */
+  color: #697581; /* Задаём цвет текста */
+  font-size: 13px; /* Задаём размер текста */
+} /* Завершаем набор стилей */
+footer { /* Применяем стили к указанным элементам */
+  color: #7b858f; /* Задаём цвет текста */
+  font-size: 12px; /* Задаём размер текста */
+  padding: 20px 0; /* Задаём внутренние отступы */
+} /* Завершаем набор стилей */
+@media (max-width: 850px) { /* Настраиваем вид для указанного размера экрана */
+  .metrics { /* Применяем стили к указанным элементам */
+    grid-template-columns: repeat(2, 1fr); /* Задаём столбцы сетки */
+  } /* Завершаем набор стилей */
+  .top { /* Применяем стили к указанным элементам */
+    flex-wrap: wrap; /* Задаём перенос элементов */
+    gap: 15px; /* Задаём промежутки между элементами */
+  } /* Завершаем набор стилей */
+  nav { /* Применяем стили к указанным элементам */
+    gap: 20px; /* Задаём промежутки между элементами */
+  } /* Завершаем набор стилей */
+  .section-heading { /* Применяем стили к указанным элементам */
+    flex-wrap: wrap; /* Задаём перенос элементов */
+  } /* Завершаем набор стилей */
+} /* Завершаем набор стилей */
+@media (max-width: 480px) { /* Настраиваем вид для указанного размера экрана */
+  main { /* Применяем стили к указанным элементам */
+    padding: 15px; /* Задаём внутренние отступы */
+  } /* Завершаем набор стилей */
+  .metrics { /* Применяем стили к указанным элементам */
+    grid-template-columns: 1fr; /* Задаём столбцы сетки */
+  } /* Завершаем набор стилей */
+  .panel { /* Применяем стили к указанным элементам */
+    padding: 16px; /* Задаём внутренние отступы */
+  } /* Завершаем набор стилей */
+  nav { /* Применяем стили к указанным элементам */
+    gap: 14px; /* Задаём промежутки между элементами */
+    font-size: 14px; /* Задаём размер текста */
+  } /* Завершаем набор стилей */
+  .brand { /* Применяем стили к указанным элементам */
+    font-size: 17px; /* Задаём размер текста */
+  } /* Завершаем набор стилей */
+} /* Завершаем набор стилей */

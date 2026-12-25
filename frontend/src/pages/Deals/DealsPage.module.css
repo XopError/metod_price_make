@@ -1,17 +1,52 @@
-.formGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
-.wide{grid-column:1/-1}
-.inline{display:flex;gap:12px;align-items:flex-end;max-width:520px;margin-top:12px}
-.inline label{flex:1}
-.rowActions{display:flex;flex-wrap:wrap;gap:6px;min-width:115px}
-.rowActions button{font-size:12px;padding:6px 9px}
-.clientDetails{margin-top:18px;border-top:1px solid #edf0f2;padding-top:14px}
-.clientDetails > summary{cursor:pointer;font-size:14px}
+.formGrid { /* Применяем стили к указанным элементам */
+  display: grid; /* Задаём способ размещения */
+  grid-template-columns: repeat(4, 1fr); /* Задаём столбцы сетки */
+  gap: 15px; /* Задаём промежутки между элементами */
+} /* Завершаем набор стилей */
+.wide { /* Применяем стили к указанным элементам */
+  grid-column: 1/-1; /* Задаём положение в сетке */
+} /* Завершаем набор стилей */
+.inline { /* Применяем стили к указанным элементам */
+  display: flex; /* Задаём способ размещения */
+  gap: 12px; /* Задаём промежутки между элементами */
+  align-items: flex-end; /* Задаём выравнивание элементов */
+  max-width: 520px; /* Задаём максимальная ширина */
+  margin-top: 12px; /* Задаём верхний отступ */
+} /* Завершаем набор стилей */
+.inline label { /* Применяем стили к указанным элементам */
+  flex: 1; /* Задаём распределение свободного места */
+} /* Завершаем набор стилей */
+.rowActions { /* Применяем стили к указанным элементам */
+  display: flex; /* Задаём способ размещения */
+  flex-wrap: wrap; /* Задаём перенос элементов */
+  gap: 6px; /* Задаём промежутки между элементами */
+  min-width: 115px; /* Задаём минимальная ширина */
+} /* Завершаем набор стилей */
+.rowActions button { /* Применяем стили к указанным элементам */
+  font-size: 12px; /* Задаём размер текста */
+  padding: 6px 9px; /* Задаём внутренние отступы */
+} /* Завершаем набор стилей */
+.clientDetails { /* Применяем стили к указанным элементам */
+  margin-top: 18px; /* Задаём верхний отступ */
+  border-top: 1px solid #edf0f2; /* Задаём верхняя граница */
+  padding-top: 14px; /* Задаём верхний внутренний отступ */
+} /* Завершаем набор стилей */
+.clientDetails > summary { /* Применяем стили к указанным элементам */
+  cursor: pointer; /* Задаём вид курсора */
+  font-size: 14px; /* Задаём размер текста */
+} /* Завершаем набор стилей */
 
-@media (max-width: 850px) {
-  .formGrid{grid-template-columns:repeat(2,1fr)}
-}
+@media (max-width: 850px) { /* Настраиваем вид для указанного размера экрана */
+  .formGrid { /* Применяем стили к указанным элементам */
+    grid-template-columns: repeat(2, 1fr); /* Задаём столбцы сетки */
+  } /* Завершаем набор стилей */
+} /* Завершаем набор стилей */
 
-@media (max-width: 480px) {
-  .formGrid{grid-template-columns:1fr}
-  .inline{flex-wrap:wrap}
-}
+@media (max-width: 480px) { /* Настраиваем вид для указанного размера экрана */
+  .formGrid { /* Применяем стили к указанным элементам */
+    grid-template-columns: 1fr; /* Задаём столбцы сетки */
+  } /* Завершаем набор стилей */
+  .inline { /* Применяем стили к указанным элементам */
+    flex-wrap: wrap; /* Задаём перенос элементов */
+  } /* Завершаем набор стилей */
+} /* Завершаем набор стилей */

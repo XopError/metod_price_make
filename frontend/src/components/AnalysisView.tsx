@@ -1,39 +1,406 @@
-import {useEffect,useRef,useState} from 'react';
-import {Link} from 'react-router-dom';
-import {usePricing} from '../app/Provider';
-import {type PriceBin,type SegmentCode,segmentCodes,segmentNames} from '../domain/contracts';
-import {money,percent} from '../shared/format';
-
-function Chart({bins,counts}:{bins:PriceBin[];counts:boolean}){
-  const node=useRef<HTMLDivElement>(null);
-  const [error,setError]=useState('');
-  useEffect(()=>{
+// Подключаем состояние, эффекты и типы React
+import { useEffect, useRef, useState } from 'react';
+// Подключаем навигацию между страницами
+import { Link } from 'react-router-dom';
+// Подключаем доступ к общим данным приложения
+import { usePricing } from '../app/Provider';
+// Подключаем типы и названия сущностей проекта
+import { type PriceBin, type SegmentCode, segmentCodes, segmentNames } from '../domain/contracts';
+// Подключаем форматирование рублей и процентов
+import { money, percent } from '../shared/format';
+// Строим график по ценовым диапазонам
+function Chart({ bins, counts }: { bins: PriceBin[]; counts: boolean }) {
+  // Ссылка между рендерами: ссылка на область графика
+  const node = useRef<HTMLDivElement>(null);
+  // Состояние: сообщение об ошибке
+  const [error, setError] = useState('');
+  // Запускаем действие при изменении зависимостей
+  useEffect(() => {
+    // Обновляем сообщение об ошибке
     setError('');
-    const element=node.current;if(!element)return;let active=true;let purge:(()=>void)|undefined;
-    void import('plotly.js-basic-dist-min').then(async({default:plotly})=>{
-      if(!active)return;
-      const x=bins.map(b=>`${money(b.fromMinor)} — ${money(b.toMinor)}`);
-      const customdata=bins.map(b=>[b.dealsCount,b.purchasesCount,b.refusalsCount]);
-      const trace=(field:'purchaseRate'|'refusalRate'|'purchasesCount'|'refusalsCount',name:string,color:string)=>({x,y:bins.map(b=>b[field]===null?null:b[field]!*(counts?1:100)),type:'scatter',mode:'lines+markers',name,line:{color,width:2},marker:{size:8},connectgaps:false,customdata,hovertemplate:'%{x}<br>%{y:.1f}'+(counts?'':'%')+'<br>Сделок: %{customdata[0]}<br>Покупок: %{customdata[1]}<br>Отказов: %{customdata[2]}<extra>%{fullData.name}</extra>'});
-      await plotly.react(element,[trace(counts?'purchasesCount':'purchaseRate','Покупки','#345b76'),trace(counts?'refusalsCount':'refusalRate','Отказы','#8a8f98')],{margin:{l:50,r:20,t:20,b:90},height:330,paper_bgcolor:'white',plot_bgcolor:'white',font:{family:'Arial, sans-serif',color:'#414b56'},xaxis:{title:{text:'Предложенная цена, ₽'},tickangle:0},yaxis:{...(counts?{rangemode:'tozero'}:{range:[0,100]}),title:{text:counts?'Количество':'Доля, %'},gridcolor:'#edf0f3'},legend:{orientation:'h',y:1.14}}, {responsive:false,displayModeBar:false});
-      if(!active){plotly.purge(element);return;}
-      const observer=new ResizeObserver(()=>{
-        if(!active||!element.isConnected||!element.getClientRects().length)return;
-        void plotly.Plots.resize(element).catch(()=>{if(active&&element.isConnected)setError('Не удалось обновить график. Обновите страницу.');});
+    // Переменная: HTML-область графика
+    const element = node.current;
+    // Проверяем условие перед следующим действием
+    if (!element) {
+      // Заканчиваем функцию без результата
+      return;
+    // Завершаем текущий блок
+    }
+    // Переменная: актуальность запроса
+    let active = true;
+    // Переменная: очистка графика
+    let purge: (() => void) | undefined;
+    // Подгружаем библиотеку графиков по требованию
+    void import('plotly.js-basic-dist-min')
+      // Продолжаем обработку полученных данных
+      .then(async ({ default: plotly }) => {
+        // Проверяем, открыта ли ещё эта страница
+        if (!active) {
+          // Заканчиваем функцию без результата
+          return;
+        // Завершаем текущий блок
+        }
+        // Переменная: подписи ценовых диапазонов
+        const x = bins.map((second) => `${money(second.fromMinor)} — ${money(second.toMinor)}`);
+        // Переменная: данные всплывающей подсказки
+        const customdata = bins.map((second) => [
+          // Продолжаем вычисление: данные всплывающей подсказки
+          second.dealsCount,
+          // Продолжаем вычисление: данные всплывающей подсказки
+          second.purchasesCount,
+          // Продолжаем вычисление: данные всплывающей подсказки
+          second.refusalsCount,
+        // Завершаем список
+        ]);
+        // Переменная: линия графика
+        const trace = (
+          // Параметр: выбранный показатель
+          field: 'purchaseRate' | 'refusalRate' | 'purchasesCount' | 'refusalsCount',
+          // Параметр: название
+          name: string,
+          // Параметр: цвет линии
+          color: string,
+        // Завершаем описание или список параметров
+        ) => ({
+          // Поле: подписи ценовых диапазонов
+          x,
+          // Поле: значения графика
+          y: bins.map((second) => (second[field] === null ? null : second[field]! * (counts ? 1 : 100))),
+          // Описываем допустимую структуру данных
+          type: 'scatter',
+          // Поле: режим работы
+          mode: 'lines+markers',
+          // Поле: название
+          name,
+          // Поле: настройки линии
+          line: { color, width: 2 },
+          // Поле: настройки точек
+          marker: { size: 8 },
+          // Поле: соединение пропущенных значений
+          connectgaps: false,
+          // Поле: данные всплывающей подсказки
+          customdata,
+          // Поле: текст всплывающей подсказки
+          hovertemplate:
+            // Поле: текст всплывающей подсказки
+            '%{x}<br>%{y:.1f}' +
+            // Поле: текст всплывающей подсказки
+            (counts ? '' : '%') +
+            // Поле: текст всплывающей подсказки
+            '<br>Сделок: %{customdata[0]}<br>Покупок: %{customdata[1]}<br>Отказов: %{customdata[2]}<extra>%{fullData.name}</extra>',
+        // Завершаем текущий блок
+        });
+        // Ждём завершения операции
+        await plotly.react(
+          // Используем HTML-область графика
+          element,
+          // Завершаем текущую конструкцию
+          [
+            // Используем линия графика
+            trace(counts ? 'purchasesCount' : 'purchaseRate', 'Покупки', '#345b76'),
+            // Используем линия графика
+            trace(counts ? 'refusalsCount' : 'refusalRate', 'Отказы', '#8a8f98'),
+          // Завершаем список
+          ],
+          // Подставляем данные в интерфейс
+          {
+            // Поле: отступы графика
+            margin: { l: 50, r: 20, t: 20, b: 90 },
+            // Поле: высота
+            height: 330,
+            // Поле: фон области графика
+            paper_bgcolor: 'white',
+            // Поле: фон координат
+            plot_bgcolor: 'white',
+            // Поле: шрифт
+            font: { family: 'Arial, sans-serif', color: '#414b56' },
+            // Поле: горизонтальная ось
+            xaxis: { title: { text: 'Предложенная цена, ₽' }, tickangle: 0 },
+            // Поле: вертикальная ось
+            yaxis: {
+              // Добавляем ранее подготовленные поля
+              ...(counts ? { rangemode: 'tozero' } : { range: [0, 100] }),
+              // Поле: подпись
+              title: { text: counts ? 'Количество' : 'Доля, %' },
+              // Поле: цвет сетки
+              gridcolor: '#edf0f3',
+            // Завершаем текущий блок
+            },
+            // Поле: легенда графика
+            legend: { orientation: 'h', y: 1.14 },
+          // Завершаем текущий блок
+          },
+          // Подставляем данные в интерфейс
+          { responsive: false, displayModeBar: false },
+        // Завершаем вызов или выражение
+        );
+        // Проверяем, открыта ли ещё эта страница
+        if (!active) {
+          // Удаляем график и его обработчики
+          plotly.purge(element);
+          // Заканчиваем функцию без результата
+          return;
+        // Завершаем текущий блок
+        }
+        // Переменная: наблюдение за размером графика
+        const observer = new ResizeObserver(() => {
+          // Проверяем, открыта ли ещё эта страница
+          if (!active || !element.isConnected || !element.getClientRects().length) {
+            // Заканчиваем функцию без результата
+            return;
+          // Завершаем текущий блок
+          }
+          // Запускаем асинхронное действие без ожидания
+          void plotly.Plots.resize(element).catch(() => {
+            // Проверяем, открыта ли ещё эта страница
+            if (active && element.isConnected) {
+              // Обновляем сообщение об ошибке
+              setError('Не удалось обновить график. Обновите страницу.');
+            // Завершаем текущий блок
+            }
+          // Завершаем текущий блок
+          });
+        // Завершаем текущий блок
+        });
+        // Следим за изменением размера графика
+        observer.observe(element);
+        // Обновляем значение: очистка графика
+        purge = () => {
+          // Прекращаем наблюдение за размером
+          observer.disconnect();
+          // Удаляем график и его обработчики
+          plotly.purge(element);
+        // Завершаем текущий блок
+        };
+      // Завершаем текущий блок
+      })
+      // Продолжаем обработку полученных данных
+      .catch(() => {
+        // Проверяем, открыта ли ещё эта страница
+        if (active) {
+          // Обновляем сообщение об ошибке
+          setError('Не удалось загрузить график. Обновите страницу.');
+        // Завершаем текущий блок
+        }
+      // Завершаем текущий блок
       });
-      observer.observe(element);purge=()=>{observer.disconnect();plotly.purge(element);};
-    }).catch(()=>{if(active)setError('Не удалось загрузить график. Обновите страницу.');});
-    return()=>{active=false;purge?.();};
-  },[bins,counts]);
-  return <>{error&&<p role="alert" className="error">{error}</p>}<div ref={node} role="img" aria-label="График долей покупок и отказов по диапазонам цены"/></>;
+    // Задаём очистку при уходе со страницы
+    return () => {
+      // Обновляем значение: актуальность запроса
+      active = false;
+      // Освобождаем график, если он уже создан
+      purge?.();
+    // Завершаем текущий блок
+    };
+  // Используем результат выражения
+  }, [bins, counts]);
+  // Возвращаем результат текущей функции
+  return (
+    // Объединяем элементы страницы
+    <>
+      {/* Подставляем данные в интерфейс */}
+      {error && (
+        // Выводим пояснение
+        <p role="alert" className="error">
+          {/* Подставляем данные в интерфейс */}
+          {error}
+        {/* Завершаем пояснение */}
+        </p>
+      // Завершаем вызов или выражение
+      )}
+      {/* Выводим блок */}
+      <div ref={node} role="img" aria-label="График долей покупок и отказов по диапазонам цены" />
+    {/* Завершаем блок интерфейса */}
+    </>
+  // Завершаем вызов или выражение
+  );
+// Завершаем текущий блок
 }
-export function AnalysisView({compact=false}:{compact?:boolean}){
-  const {data}=usePricing();const [group,setGroup]=useState<'all'|SegmentCode>('all'),[counts,setCounts]=useState(false);if(!data)return null;const a=data.analysis;
-  const view=group==='all'?a:a.groupAnalyses.find(g=>g.code===group)!;
-  if(!a.summary.dealsCount)return <section className="panel"><h2>Нет данных для анализа</h2><p>Выберите другой пакет или период либо добавьте сделку.</p></section>;
-  return <section className="panel"><div className="section-heading"><h2>Реакция на цену</h2>{compact&&<Link to="/analytics">Подробнее →</Link>}</div>{!compact&&<div className="filters"><label>Группа для анализа<select value={group} onChange={e=>setGroup(e.target.value as 'all'|SegmentCode)}><option value="all">Все клиенты</option>{segmentCodes.map(code=><option key={code} value={code}>{segmentNames[code]}</option>)}</select></label><label>Показатель графика<select value={counts?'counts':'rates'} onChange={e=>setCounts(e.target.value==='counts')}><option value="rates">Доли покупок и отказов</option><option value="counts">Количество покупок и отказов</option></select></label></div>}
-    {view.summary.dealsCount?<><Chart bins={view.priceBins} counts={counts}/><p>{view.refusalCountIncreaseFromMinor===null?'Рост количества отказов между соседними диапазонами пока не обнаружен.':`Количество отказов начинает расти от ${money(view.refusalCountIncreaseFromMinor)}.`}</p><p>{view.refusalIncreaseFromMinor===null?'Рост доли отказов между соседними диапазонами пока не обнаружен.':`Доля отказов растёт от ${money(view.refusalIncreaseFromMinor)}.`}</p></>:<p>В выбранной группе нет данных.</p>}
-    <p className="muted">Оценки вероятности — наблюдаемые доли в выборке. Рост количества и рост доли отказов показаны отдельно. Для сигнала нужно минимум по две сделки в соседних диапазонах.</p>
-    {!compact&&<div className="table-wrap"><table><thead><tr><th>Диапазон цены</th><th>Сделки</th><th>Покупки</th><th>Отказы</th><th>Вероятность покупки, оценка</th></tr></thead><tbody>{view.priceBins.map(b=><tr key={b.index}><td>{money(b.fromMinor)} — {money(b.toMinor)} {b.upperInclusive?'(включительно)':'(верхняя граница исключена)'}</td><td>{b.dealsCount}</td><td>{b.purchasesCount}</td><td>{b.refusalsCount}</td><td>{percent(b.purchaseRate)}</td></tr>)}</tbody></table></div>}
-  </section>;
+// Показываем реакцию клиентов на цену
+export function AnalysisView({ compact = false }: { compact?: boolean }) {
+  // Получаем данные и действия приложения
+  const { data } = usePricing();
+  // Состояние: выбранная группа
+  const [group, setGroup] = useState<'all' | SegmentCode>('all');
+  // Состояние: режим графика количеств
+  const [counts, setCounts] = useState(false);
+  // Ожидаем загрузки общих данных
+  if (!data) {
+    // Пока ничего не выводим
+    return null;
+  // Завершаем текущий блок
+  }
+  // Переменная: первая сравниваемая запись
+  const first = data.analysis;
+  // Переменная: показатели выбранной группы
+  const view = group === 'all' ? first : first.groupAnalyses.find((g) => g.code === group)!;
+  // Проверяем условие перед следующим действием
+  if (!first.summary.dealsCount) {
+    // Возвращаем результат текущей функции
+    return (
+      // Выводим раздел
+      <section className="panel">
+        {/* Выводим заголовок раздела */}
+        <h2>Нет данных для анализа</h2>
+        {/* Выводим пояснение */}
+        <p>Выберите другой пакет или период либо добавьте сделку.</p>
+      {/* Завершаем раздел */}
+      </section>
+    // Завершаем вызов или выражение
+    );
+  // Завершаем текущий блок
+  }
+  // Возвращаем результат текущей функции
+  return (
+    // Выводим раздел
+    <section className="panel">
+      {/* Выводим блок */}
+      <div className="section-heading">
+        {/* Выводим заголовок раздела */}
+        <h2>Реакция на цену</h2>
+        {/* Подставляем данные в интерфейс */}
+        {compact && <Link to="/analytics">Подробнее →</Link>}
+      {/* Завершаем блок */}
+      </div>
+      {/* Подставляем данные в интерфейс */}
+      {!compact && (
+        // Выводим блок
+        <div className="filters">
+          {/* Выводим подпись поля */}
+          <label>Группа для анализа<select value={group} onChange={(e) => setGroup(e.target.value as 'all' | SegmentCode)}>
+              {/* Выводим вариант выбора */}
+              <option value="all">Все клиенты</option>
+              {/* Подставляем данные в интерфейс */}
+              {segmentCodes.map((code) => (
+                // Выводим вариант выбора
+                <option key={code} value={code}>
+                  {/* Подставляем данные в интерфейс */}
+                  {segmentNames[code]}
+                {/* Завершаем вариант выбора */}
+                </option>
+              // Завершаем вызов или выражение
+              ))}
+            {/* Завершаем список выбора */}
+            </select>
+          {/* Завершаем подпись поля */}
+          </label>
+          {/* Выводим подпись поля */}
+          <label>Показатель графика<select
+              // Связываем значение с состоянием
+              value={counts ? 'counts' : 'rates'}
+              // Обновляем состояние при вводе
+              onChange={(e) => setCounts(e.target.value === 'counts')}
+            // Завершаем настройки элемента
+            >
+              {/* Выводим вариант выбора */}
+              <option value="rates">Доли покупок и отказов</option>
+              {/* Выводим вариант выбора */}
+              <option value="counts">Количество покупок и отказов</option>
+            {/* Завершаем список выбора */}
+            </select>
+          {/* Завершаем подпись поля */}
+          </label>
+        {/* Завершаем блок */}
+        </div>
+      // Завершаем вызов или выражение
+      )}
+      {/* Подставляем данные в интерфейс */}
+      {view.summary.dealsCount ? (
+        // Объединяем элементы страницы
+        <>
+          {/* Выводим Строим график по ценовым диапазонам */}
+          <Chart bins={view.priceBins} counts={counts} />
+          {/* Выводим пояснение */}
+          <p>
+            {/* Подставляем данные в интерфейс */}
+            {view.refusalCountIncreaseFromMinor === null
+              // Выбираем значение при выполнении условия
+              ? 'Рост количества отказов между соседними диапазонами пока не обнаружен.'
+              // Выбираем значение для оставшегося варианта
+              : `Количество отказов начинает расти от ${money(view.refusalCountIncreaseFromMinor)}.`}
+          {/* Завершаем пояснение */}
+          </p>
+          {/* Выводим пояснение */}
+          <p>
+            {/* Подставляем данные в интерфейс */}
+            {view.refusalIncreaseFromMinor === null
+              // Выбираем значение при выполнении условия
+              ? 'Рост доли отказов между соседними диапазонами пока не обнаружен.'
+              // Выбираем значение для оставшегося варианта
+              : `Доля отказов растёт от ${money(view.refusalIncreaseFromMinor)}.`}
+          {/* Завершаем пояснение */}
+          </p>
+        {/* Завершаем блок интерфейса */}
+        </>
+      // Используем результат выражения
+      ) : (
+        // Выводим пояснение
+        <p>В выбранной группе нет данных.</p>
+      // Завершаем вызов или выражение
+      )}
+      {/* Выводим пояснение */}
+      <p className="muted">Оценки вероятности — наблюдаемые доли в выборке. Рост количества и рост доли отказов показаны отдельно. Для сигнала нужно минимум по две сделки в соседних диапазонах.</p>
+      {/* Подставляем данные в интерфейс */}
+      {!compact && (
+        // Выводим блок
+        <div className="table-wrap">
+          {/* Выводим таблицу */}
+          <table>
+            {/* Выводим заголовок таблицы */}
+            <thead>
+              {/* Выводим строку таблицы */}
+              <tr>
+                {/* Выводим заголовок столбца */}
+                <th>Диапазон цены</th>
+                {/* Выводим заголовок столбца */}
+                <th>Сделки</th>
+                {/* Выводим заголовок столбца */}
+                <th>Покупки</th>
+                {/* Выводим заголовок столбца */}
+                <th>Отказы</th>
+                {/* Выводим заголовок столбца */}
+                <th>Вероятность покупки, оценка</th>
+              {/* Завершаем строку таблицы */}
+              </tr>
+            {/* Завершаем заголовок таблицы */}
+            </thead>
+            {/* Выводим строки таблицы */}
+            <tbody>
+              {/* Подставляем данные в интерфейс */}
+              {view.priceBins.map((second) => (
+                // Выводим строку таблицы
+                <tr key={second.index}>
+                  {/* Выводим ячейку */}
+                  <td>
+                    {/* Подставляем данные в интерфейс */}
+                    {money(second.fromMinor)} — {money(second.toMinor)}{' '}
+                    {/* Подставляем данные в интерфейс */}
+                    {second.upperInclusive ? '(включительно)' : '(верхняя граница исключена)'}
+                  {/* Завершаем ячейку */}
+                  </td>
+                  {/* Выводим ячейку */}
+                  <td>{second.dealsCount}</td>
+                  {/* Выводим ячейку */}
+                  <td>{second.purchasesCount}</td>
+                  {/* Выводим ячейку */}
+                  <td>{second.refusalsCount}</td>
+                  {/* Выводим ячейку */}
+                  <td>{percent(second.purchaseRate)}</td>
+                {/* Завершаем строку таблицы */}
+                </tr>
+              // Завершаем вызов или выражение
+              ))}
+            {/* Завершаем строки таблицы */}
+            </tbody>
+          {/* Завершаем таблицу */}
+          </table>
+        {/* Завершаем блок */}
+        </div>
+      // Завершаем вызов или выражение
+      )}
+    {/* Завершаем раздел */}
+    </section>
+  // Завершаем вызов или выражение
+  );
+// Завершаем текущий блок
 }

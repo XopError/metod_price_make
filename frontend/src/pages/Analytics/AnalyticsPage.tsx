@@ -1,16 +1,278 @@
-import {useEffect,useState} from 'react';
-import {usePricing} from '../../app/Provider';
-import {type CompareOptions,type ComparisonRow,segmentCodes,segmentNames} from '../../domain/contracts';
-import {money,percent} from '../../shared/format';
-import {message} from '../../domain/validation';
-import {AnalysisSources} from './AnalysisSources';
-import {AnalysisView} from '../../components/AnalysisView';
-import {SummaryMetrics} from '../../components/SummaryMetrics';
+// Подключаем состояние, эффекты и типы React
+import { useEffect, useState } from 'react';
+// Подключаем доступ к общим данным приложения
+import { usePricing } from '../../app/Provider';
+// Подключаем типы и названия сущностей проекта
+import { type CompareOptions, type ComparisonRow, segmentCodes, segmentNames } from '../../domain/contracts';
+// Подключаем форматирование рублей и процентов
+import { money, percent } from '../../shared/format';
+// Подключаем проверки ввода и сообщения ошибок
+import { message } from '../../domain/validation';
+// Подключаем исходные сделки выбранного расчёта
+import { AnalysisSources } from './AnalysisSources';
+// Подключаем реакцию клиентов на цену
+import { AnalysisView } from '../../components/AnalysisView';
+// Подключаем карточки показателей
+import { SummaryMetrics } from '../../components/SummaryMetrics';
+// Подключаем стили этого компонента
 import styles from './AnalyticsPage.module.css';
-
-function Comparison(){
-  const {gateway,scope,data}=usePricing(),[options,setOptions]=useState<CompareOptions>({segmentCodes:[...segmentCodes],sortBy:'purchaseRate',direction:'desc'}),[rows,setRows]=useState<ComparisonRow[]>([]),[error,setError]=useState(''),[loading,setLoading]=useState(false);
-  useEffect(()=>{let active=true;setRows([]);setError('');if(!data)return;setLoading(true);void gateway.compareSegments(scope,options).then(result=>{if(active){if(result.dataRevision!==data.analysis.dataRevision)setError('Данные изменились. Нажмите «Обновить».');else setRows(result.items);}}).catch(e=>{if(active)setError(message(e));}).finally(()=>{if(active)setLoading(false);});return()=>{active=false;};},[gateway,scope,options,data]);
-  return <section className="panel"><h2>Сравнение сегментов</h2><div className="filters">{segmentCodes.map(code=><label className={styles.segmentOption} key={code}><input type="checkbox" checked={options.segmentCodes.includes(code)} onChange={e=>setOptions({...options,segmentCodes:e.target.checked?[...options.segmentCodes,code]:options.segmentCodes.filter(c=>c!==code)})}/>{segmentNames[code]}</label>)}<label>Сортировка<select value={options.sortBy} onChange={e=>setOptions({...options,sortBy:e.target.value as CompareOptions['sortBy']})}><option value="purchaseRate">Доля покупок</option><option value="averagePriceMinor">Средняя цена</option><option value="dealsCount">Число сделок</option></select></label><label>Порядок<select value={options.direction} onChange={e=>setOptions({...options,direction:e.target.value as 'asc'|'desc'})}><option value="desc">По убыванию</option><option value="asc">По возрастанию</option></select></label></div>{error&&<p role="alert" className="error">{error}</p>}{loading&&<p role="status">Сравниваем…</p>}<div className="table-wrap"><table><thead><tr><th>Место</th><th>Сегмент</th><th>Клиенты</th><th>Сделки</th><th>Средняя цена</th><th>Доля покупок</th></tr></thead><tbody>{rows.map(r=><tr key={r.code}><td>{r.rank??'—'}</td><td>{segmentNames[r.code]}</td><td>{r.clientsCount}</td><td>{r.dealsCount}</td><td>{money(r.averagePriceMinor)}</td><td>{percent(r.purchaseRate)}</td></tr>)}</tbody></table></div></section>;
+// Показываем сравнение выбранных сегментов
+function Comparison() {
+  // Получаем данные и действия приложения
+  const { gateway, scope, data } = usePricing();
+  // Состояние: настройки
+  const [options, setOptions] = useState<CompareOptions>({
+    // Поле: коды сегментов
+    segmentCodes: [...segmentCodes],
+    // Поле: поле сортировки
+    sortBy: 'purchaseRate',
+    // Поле: направление сортировки
+    direction: 'desc',
+  // Завершаем текущий блок
+  });
+  // Состояние: выбранные записи
+  const [rows, setRows] = useState<ComparisonRow[]>([]);
+  // Состояние: сообщение об ошибке
+  const [error, setError] = useState('');
+  // Состояние: признак загрузки
+  const [loading, setLoading] = useState(false);
+  // Запускаем действие при изменении зависимостей
+  useEffect(() => {
+    // Переменная: актуальность запроса
+    let active = true;
+    // Обновляем выбранные записи
+    setRows([]);
+    // Обновляем сообщение об ошибке
+    setError('');
+    // Ожидаем загрузки общих данных
+    if (!data) {
+      // Заканчиваем функцию без результата
+      return;
+    // Завершаем текущий блок
+    }
+    // Обновляем признак загрузки
+    setLoading(true);
+    // Запускаем асинхронное чтение данных
+    void gateway
+      // Продолжаем обработку полученных данных
+      .compareSegments(scope, options)
+      // Продолжаем обработку полученных данных
+      .then((result) => {
+        // Проверяем, открыта ли ещё эта страница
+        if (active) {
+          // Сверяем версии загруженных данных
+          if (result.dataRevision !== data.analysis.dataRevision) {
+            // Обновляем сообщение об ошибке
+            setError('Данные изменились. Нажмите «Обновить».');
+          // Обрабатываем оставшийся вариант
+          } else {
+            // Обновляем выбранные записи
+            setRows(result.items);
+          // Завершаем текущий блок
+          }
+        // Завершаем текущий блок
+        }
+      // Завершаем текущий блок
+      })
+      // Продолжаем обработку полученных данных
+      .catch((e) => {
+        // Проверяем, открыта ли ещё эта страница
+        if (active) {
+          // Обновляем сообщение об ошибке
+          setError(message(e));
+        // Завершаем текущий блок
+        }
+      // Завершаем текущий блок
+      })
+      // Продолжаем обработку полученных данных
+      .finally(() => {
+        // Проверяем, открыта ли ещё эта страница
+        if (active) {
+          // Обновляем признак загрузки
+          setLoading(false);
+        // Завершаем текущий блок
+        }
+      // Завершаем текущий блок
+      });
+    // Задаём очистку при уходе со страницы
+    return () => {
+      // Обновляем значение: актуальность запроса
+      active = false;
+    // Завершаем текущий блок
+    };
+  // Используем результат выражения
+  }, [gateway, scope, options, data]);
+  // Возвращаем результат текущей функции
+  return (
+    // Выводим раздел
+    <section className="panel">
+      {/* Выводим заголовок раздела */}
+      <h2>Сравнение сегментов</h2>
+      {/* Выводим блок */}
+      <div className="filters">
+        {/* Подставляем данные в интерфейс */}
+        {segmentCodes.map((code) => (
+          // Выводим подпись поля
+          <label className={styles.segmentOption} key={code}>
+            {/* Выводим поле ввода */}
+            <input
+              // Задаём тип поля или кнопки
+              type="checkbox"
+              // Связываем отметку с выбором
+              checked={options.segmentCodes.includes(code)}
+              // Обновляем состояние при вводе
+              onChange={(e) =>
+                // Обновляем состояние при вводе
+                setOptions({
+                  // Обновляем состояние при вводе
+                  ...options,
+                  // Обновляем состояние при вводе
+                  segmentCodes: e.target.checked
+                    // Обновляем состояние при вводе
+                    ? [...options.segmentCodes, code]
+                    // Обновляем состояние при вводе
+                    : options.segmentCodes.filter((client) => client !== code),
+                // Обновляем состояние при вводе
+                })
+              // Обновляем состояние при вводе
+              }
+            // Завершаем настройки элемента
+            />
+            {/* Подставляем данные в интерфейс */}
+            {segmentNames[code]}
+          {/* Завершаем подпись поля */}
+          </label>
+        // Завершаем вызов или выражение
+        ))}
+        {/* Выводим подпись поля */}
+        <label>Сортировка<select
+            // Связываем значение с состоянием
+            value={options.sortBy}
+            // Обновляем состояние при вводе
+            onChange={(e) => setOptions({ ...options, sortBy: e.target.value as CompareOptions['sortBy'] })}
+          // Завершаем настройки элемента
+          >
+            {/* Выводим вариант выбора */}
+            <option value="purchaseRate">Доля покупок</option>
+            {/* Выводим вариант выбора */}
+            <option value="averagePriceMinor">Средняя цена</option>
+            {/* Выводим вариант выбора */}
+            <option value="dealsCount">Число сделок</option>
+          {/* Завершаем список выбора */}
+          </select>
+        {/* Завершаем подпись поля */}
+        </label>
+        {/* Выводим подпись поля */}
+        <label>Порядок<select
+            // Связываем значение с состоянием
+            value={options.direction}
+            // Обновляем состояние при вводе
+            onChange={(e) => setOptions({ ...options, direction: e.target.value as 'asc' | 'desc' })}
+          // Завершаем настройки элемента
+          >
+            {/* Выводим вариант выбора */}
+            <option value="desc">По убыванию</option>
+            {/* Выводим вариант выбора */}
+            <option value="asc">По возрастанию</option>
+          {/* Завершаем список выбора */}
+          </select>
+        {/* Завершаем подпись поля */}
+        </label>
+      {/* Завершаем блок */}
+      </div>
+      {/* Подставляем данные в интерфейс */}
+      {error && (
+        // Выводим пояснение
+        <p role="alert" className="error">
+          {/* Подставляем данные в интерфейс */}
+          {error}
+        {/* Завершаем пояснение */}
+        </p>
+      // Завершаем вызов или выражение
+      )}
+      {/* Подставляем данные в интерфейс */}
+      {loading && <p role="status">Сравниваем…</p>}
+      {/* Выводим блок */}
+      <div className="table-wrap">
+        {/* Выводим таблицу */}
+        <table>
+          {/* Выводим заголовок таблицы */}
+          <thead>
+            {/* Выводим строку таблицы */}
+            <tr>
+              {/* Выводим заголовок столбца */}
+              <th>Место</th>
+              {/* Выводим заголовок столбца */}
+              <th>Сегмент</th>
+              {/* Выводим заголовок столбца */}
+              <th>Клиенты</th>
+              {/* Выводим заголовок столбца */}
+              <th>Сделки</th>
+              {/* Выводим заголовок столбца */}
+              <th>Средняя цена</th>
+              {/* Выводим заголовок столбца */}
+              <th>Доля покупок</th>
+            {/* Завершаем строку таблицы */}
+            </tr>
+          {/* Завершаем заголовок таблицы */}
+          </thead>
+          {/* Выводим строки таблицы */}
+          <tbody>
+            {/* Подставляем данные в интерфейс */}
+            {rows.map((r) => (
+              // Выводим строку таблицы
+              <tr key={r.code}>
+                {/* Выводим ячейку */}
+                <td>{r.rank ?? '—'}</td>
+                {/* Выводим ячейку */}
+                <td>{segmentNames[r.code]}</td>
+                {/* Выводим ячейку */}
+                <td>{r.clientsCount}</td>
+                {/* Выводим ячейку */}
+                <td>{r.dealsCount}</td>
+                {/* Выводим ячейку */}
+                <td>{money(r.averagePriceMinor)}</td>
+                {/* Выводим ячейку */}
+                <td>{percent(r.purchaseRate)}</td>
+              {/* Завершаем строку таблицы */}
+              </tr>
+            // Завершаем вызов или выражение
+            ))}
+          {/* Завершаем строки таблицы */}
+          </tbody>
+        {/* Завершаем таблицу */}
+        </table>
+      {/* Завершаем блок */}
+      </div>
+    {/* Завершаем раздел */}
+    </section>
+  // Завершаем вызов или выражение
+  );
+// Завершаем текущий блок
 }
-export function AnalyticsPage(){const {data}=usePricing();return <><h1>Аналитика цены</h1><p className="muted">Статистика по пакету, сроку и периоду. Фильтры таблицы сделок к ней не применяются.</p><SummaryMetrics/><AnalysisView/><Comparison/><AnalysisSources key={data?.analysis.id}/></>;}
+// Показываем аналитические результаты
+export function AnalyticsPage() {
+  // Получаем данные и действия приложения
+  const { data } = usePricing();
+  // Возвращаем результат текущей функции
+  return (
+    // Объединяем элементы страницы
+    <>
+      {/* Выводим заголовок страницы */}
+      <h1>Аналитика цены</h1>
+      {/* Выводим пояснение */}
+      <p className="muted">Статистика по пакету, сроку и периоду. Фильтры таблицы сделок к ней не применяются.</p>
+      {/* Выводим карточки показателей */}
+      <SummaryMetrics />
+      {/* Выводим реакцию клиентов на цену */}
+      <AnalysisView />
+      {/* Выводим сравнение выбранных сегментов */}
+      <Comparison />
+      {/* Выводим исходные сделки выбранного расчёта */}
+      <AnalysisSources key={data?.analysis.id} />
+    {/* Завершаем блок интерфейса */}
+    </>
+  // Завершаем вызов или выражение
+  );
+// Завершаем текущий блок
+}

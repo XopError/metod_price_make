@@ -1,8 +1,24 @@
-.segmentList{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:18px 0}
-.segmentList>div{border-left:2px solid #dce5eb;padding-left:12px}
-.segmentList strong{display:block;font-size:25px;font-weight:500}
-.segmentList span{font-size:13px}
+.segmentList { /* Применяем стили к указанным элементам */
+  display: grid; /* Задаём способ размещения */
+  grid-template-columns: repeat(4, 1fr); /* Задаём столбцы сетки */
+  gap: 15px; /* Задаём промежутки между элементами */
+  margin: 18px 0; /* Задаём внешние отступы */
+} /* Завершаем набор стилей */
+.segmentList > div { /* Применяем стили к указанным элементам */
+  border-left: 2px solid #dce5eb; /* Задаём левая граница */
+  padding-left: 12px; /* Задаём левый внутренний отступ */
+} /* Завершаем набор стилей */
+.segmentList strong { /* Применяем стили к указанным элементам */
+  display: block; /* Задаём способ размещения */
+  font-size: 25px; /* Задаём размер текста */
+  font-weight: 500; /* Задаём толщина текста */
+} /* Завершаем набор стилей */
+.segmentList span { /* Применяем стили к указанным элементам */
+  font-size: 13px; /* Задаём размер текста */
+} /* Завершаем набор стилей */
 
-@media (max-width: 850px) {
-  .segmentList{grid-template-columns:repeat(2,1fr)}
-}
+@media (max-width: 850px) { /* Настраиваем вид для указанного размера экрана */
+  .segmentList { /* Применяем стили к указанным элементам */
+    grid-template-columns: repeat(2, 1fr); /* Задаём столбцы сетки */
+  } /* Завершаем набор стилей */
+} /* Завершаем набор стилей */

@@ -1,2 +1,9 @@
-.segmentOption{flex-direction:row;align-items:center;gap:7px!important;min-width:170px!important}
-.segmentOption input{accent-color:#345b76}
+.segmentOption { /* Применяем стили к указанным элементам */
+  flex-direction: row; /* Задаём направление элементов */
+  align-items: center; /* Задаём выравнивание элементов */
+  gap: 7px !important; /* Задаём промежутки между элементами */
+  min-width: 170px !important; /* Задаём минимальная ширина */
+} /* Завершаем набор стилей */
+.segmentOption input { /* Применяем стили к указанным элементам */
+  accent-color: #345b76; /* Задаём цвет отметки */
+} /* Завершаем набор стилей */
